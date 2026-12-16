@@ -1,0 +1,838 @@
+{
+  "code": "en",
+  "label": "English",
+  "dir": "ltr",
+  "common": {
+    "loading": "Loading...",
+    "close": "Close",
+    "cancel": "Cancel",
+    "yes": "Yes",
+    "delete": "Delete",
+    "download": "Download",
+    "share": "Share",
+    "ayah": "Verse",
+    "surah": "Surah",
+    "confirm_delete": "Delete \"{name}\"?"
+  },
+  "surah": {
+    "verses": "verses",
+    "meccan": "Meccan",
+    "medinan": "Medinan"
+  },
+  "notif": {
+    "juz": "Juz {n}",
+    "hizb": "Hizb {n}",
+    "sajda": "Prostration"
+  },
+  "verse": {
+    "display_aria": "Visible items",
+    "display_title": "👁️ Visible items",
+    "tafsir_aria": "Explanation",
+    "bookmark_aria": "Add to bookmarks",
+    "listen_aria": "Listen",
+    "recite_aria": "Recite this verse",
+    "copy_original": "Original text",
+    "no_tafsir": "No explanation available for this verse"
+  },
+  "footer": {
+    "prev_surah": "Previous surah",
+    "next_surah": "Next surah",
+    "scroll_to_top": "Back to the start of the surah"
+  },
+  "menu": {
+    "title": "≡ Main menu",
+    "aria": "Main menu",
+    "surahs": "Surahs",
+    "juz": "Juz & Hizb",
+    "bookmarks": "Bookmarks",
+    "stats": "Statistics",
+    "go_to_ayah": "Go to verse",
+    "search": "Search text",
+    "audio": "Listen to Quran",
+    "memorize": "Repeat & memorize",
+    "tajweed_recite": "Recitation",
+    "settings": "Settings",
+    "about": "About"
+  },
+  "overlays": {
+    "surahs": {
+      "title": "📑 Surahs",
+      "pinned": "📌 Pinned",
+      "all": "📑 All surahs"
+    },
+    "juz": {
+      "title": "📘 Juz & Hizb",
+      "badge": "J{n}",
+      "hizb": "Hizb {n}"
+    },
+    "bookmarks": {
+      "title": "🔖 Bookmarks"
+    },
+    "stats": {
+      "title": "📊 Statistics"
+    },
+    "go_to_ayah": {
+      "title": "➡️ Go to verse",
+      "go": "Go"
+    },
+    "search": {
+      "title": "🔍 Search text"
+    },
+    "tafsir": {
+      "title": "📖 Explanation"
+    },
+    "audio": {
+      "title": "🎧 Listen to Quran"
+    },
+    "memorize": {
+      "title": "🧠 Repeat & memorize"
+    },
+    "tajweed_recite": {
+      "title": "🎙️ Recitation"
+    },
+    "settings": {
+      "title": "⚙️ Settings"
+    },
+    "about": {
+      "title": "ℹ️ About"
+    }
+  },
+  "bookmarks": {
+    "empty": "No bookmarks yet",
+    "tap_to_rename": "Tap to rename",
+    "name_placeholder": "Bookmark name",
+    "add": "Add",
+    "save": "Save",
+    "set_khatma": "Set khatma bookmark",
+    "move_title": "Replace position with current position",
+    "already_here": "⚠️ The bookmark is already at this position",
+    "confirm_move": "Move bookmark ({name}) from {from} to {to}?",
+    "confirm_delete": "Delete bookmark ({name})?",
+    "confirm_delete_khatma": "Delete khatma bookmark ({name}) 🏴?",
+    "confirm_duplicate": "This verse is already in bookmarks.\n\nDo you want to add it anyway?"
+  },
+  "stats": {
+    "goal_title": "🎯 Daily goal",
+    "goal_done": "Well done! ✅",
+    "remaining": "left {n} {unit}",
+    "disabled": "Disabled",
+    "edit": "⚙️ Edit",
+    "hizb": "hizb",
+    "last_7_days": "📅 Last 7 days",
+    "last_28_days": "🗓️ Last 28 days",
+    "total": "Total",
+    "average": "Average",
+    "completed": "Done",
+    "per_day": "hizb/day",
+    "minutes": "min",
+    "khatma_label": "Khatma",
+    "khatma_name": "Khatma {n}",
+    "khatma_in_days": "Khatma in {n} days",
+    "khatma_none": "Set bookmark position",
+    "khatma_completed": "✅ Completed khatmas",
+    "khatma_new": "🏁 New khatma",
+    "khatma_start_hint": "Set khatma mark ⚙️",
+    "khatma_last_rub3": "🏁 Last rub'",
+    "khatma_days_left": "left ≈{n} days",
+    "khatma_restart_desc": "A new khatma will start from the beginning.",
+    "khatma_done_plus1": "✅ I completed it (+1)",
+    "khatma_restart_no_count": "↻ Restart without counting",
+    "undo_restore": "↩️ Restore deleted stats",
+    "reset_stats": "🗑️ Reset stats",
+    "save_close": "OK",
+    "inc": "Increase",
+    "dec": "Decrease",
+    "streak_title": "🔥 Streak",
+    "day": "day(s)",
+    "next_goal": "Next goal: {n} day(s)",
+    "best_streak": "🏆 Best: {n}",
+    "days_completed": "{done} of {total}",
+    "days_short": [
+      "Sun",
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat"
+    ],
+    "reset_title": "⚠️ Reset statistics",
+    "reset_desc": "Will be deleted: reading history, streak and record, completed khatmas count, and current khatma bookmark. Will NOT be deleted: daily goal and other bookmarks.",
+    "reset_backup": "💾 Save a copy",
+    "reset_delete": "🗑️ Delete permanently"
+  },
+  "search": {
+    "placeholder": "Search in the Quran...",
+    "filter_title": "Search sources",
+    "filter_arabic": "Arabic text",
+    "filter_none": "No source",
+    "filter_n_selected": "{n} sources",
+    "no_filter_selected": "Check at least one source to start searching",
+    "no_local_sources": "No translation or transliteration downloaded.",
+    "clear": "Clear",
+    "no_results": "No results",
+    "stats_results": "Results:",
+    "stats_position": "matches",
+    "stats_in": "in",
+    "stats_surahs": "surahs"
+  },
+  "audio": {
+    "play": "Play",
+    "pause": "Pause",
+    "stop": "Stop",
+    "hide": "Hide",
+    "options": "Options",
+    "speed": "Speed",
+    "repeat": "Repeat",
+    "no_repeat": "No repeat",
+    "repeat_ayah": "Repeat verse",
+    "repeat_surah": "Repeat surah",
+    "prev_ayah": "Previous verse",
+    "next_ayah": "Next verse",
+    "prev_surah": "Previous surah",
+    "next_surah": "Next surah",
+    "reciter": "Reciter",
+    "choose_reciter": "Choose a reciter",
+    "reciters_favorites": "⭐ Favorite reciters",
+    "reciters_all": "🎙️ All reciters",
+    "rawiya_hafs": "🎙️ Riwayah Hafs (online)",
+    "open_player": "Open player",
+    "sleep_title": "Timer",
+    "sleep_off": "Off",
+    "sleep_surah": "End of surah",
+    "sleep_on_play": "on playback",
+    "sleep_cancelled": "Timer cancelled",
+    "sleep_stopped": "Playback stopped by timer",
+    "minutes": "min"
+  },
+  "memorize": {
+    "in_progress": "Memorization in progress",
+    "start_point": "Set start",
+    "end_point": "Set end",
+    "from": "From",
+    "to": "To",
+    "of": "of",
+    "each": "Repeats per verse",
+    "passage": "Passage repeats",
+    "pause": "Pause between repetitions",
+    "none": "None",
+    "pause_half": "0.5× verse",
+    "pause_same": "1× verse",
+    "pause_one_half": "1.5× verse",
+    "verses": "verses",
+    "reads": "recitations",
+    "start": "Start",
+    "verse": "Verse",
+    "pass": "Passage",
+    "done": "Passage complete",
+    "repeat_locked": "Unavailable during memorization",
+    "settings": "Repeat settings",
+    "edit": "Edit settings",
+    "invalid": "Invalid range"
+  },
+  "recite": {
+    "from": "From verse",
+    "to": "To verse",
+    "verse": "Verse",
+    "options": "Recitation options",
+    "start": "Start",
+    "strict": "Strictness",
+    "easy": "Easy",
+    "mid": "Medium",
+    "hard": "Strict",
+    "hide_verses": "Hide verses until recited",
+    "mic": "Microphone",
+    "pause": "Pause",
+    "resume": "Resume",
+    "stop": "Stop",
+    "collapse": "Collapse",
+    "hide": "Hide verses",
+    "show": "Show verses",
+    "done": "Recitation complete",
+    "stopped": "Stopped",
+    "words_ok": "Correct words",
+    "words_err": "Words to review",
+    "review": "Review mistakes",
+    "again": "Start over",
+    "nothing": "Nothing heard",
+    "fixed": "Word accepted · {n} to review",
+    "bg_paused": "Recitation paused. Tap to continue.",
+    "interrupted": "Interrupted (a call or another app).",
+    "err_mic": "Microphone access denied. Enable it in the phone settings.",
+    "err_mic_busy": "The microphone is in use by another app.",
+    "err_key": "The activation key isn't valid for this app.",
+    "err_storage": "Storage is full; free some space and try again.",
+    "help_title": "Instructions",
+    "help_ok": "The word appears in green if pronounced correctly.",
+    "help_err": "The word appears in red if mispronounced or skipped.",
+    "help_hide": "Hide the verses so words reveal progressively as you recite.",
+    "help_pause": "Pause keeps your position; stop ends the session.",
+    "help_flow": "Keep reciting without stopping between verses; the app advances automatically.",
+    "help_fix": "Tap a red word to accept it if it was correct (tap again to undo).",
+    "help_warn": "Automatic correction is only an assistant and may err; verify your recitation with a teacher.",
+    "help_download": "The model is downloaded once on first use (connection required), then works offline."
+  },
+  "settings": {
+    "section_general": "🛠️ General",
+    "section_appearance": "🎨 Appearance",
+    "section_audio": "🎙️ Audio",
+    "section_misc": "📦 Other",
+    "ui_language": "Interface language",
+    "confirm_delete_language": "Delete language \"{name}\"?",
+    "show_footer": "Bottom navigation",
+    "origine": "Show Arabic",
+    "tajweed": "Tajweed",
+    "phonetique": "Transliteration",
+    "translations": "Translations",
+    "tafsirs": "Explanations",
+    "quran_font": "Arabic text font",
+    "arabic_size": "Arabic text size",
+    "preview_arabic": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+    "trad_size": "Translation size",
+    "preview_translation": "In the name of Allah, the Most Gracious, the Most Merciful.",
+    "theme": "Theme",
+    "theme_light": "Light",
+    "theme_dark": "Dark",
+    "theme_sepia": "Sepia",
+    "keep_awake": "Keep screen on",
+    "downloads_manager": "Download Manager",
+    "stats_settings": "Statistics settings",
+    "import": "Import my data",
+    "export": "Export my data"
+  },
+  "downloads": {
+    "title": "Download Manager",
+    "empty": "No downloaded content",
+    "local_section": "AVAILABLE",
+    "remote_section": "TO DOWNLOAD",
+    "empty_local": "No local content",
+    "empty_remote": "No content available"
+  },
+  "tajweed": {
+    "legend_title": "Tajweed Legend",
+    "category_madd": "Madd (prolongations)",
+    "madda_necessary": "Necessary madd",
+    "madda_obligatory_mottasel": "Obligatory madd (connected)",
+    "madda_obligatory_monfasel": "Obligatory madd (separated)",
+    "madda_permissible": "Permissible madd",
+    "madda_normal": "Normal madd",
+    "category_ghunnah": "Ghunna & Idgham (nasalisation)",
+    "ikhafa": "Ikhfa",
+    "idgham_ghunnah": "Idgham with ghunna",
+    "ghunnah": "Ghunna",
+    "idgham_shafawi": "Idgham shafawi",
+    "ikhafa_shafawi": "Ikhfa shafawi",
+    "iqlab": "Iqlab",
+    "category_qalaqah": "Qalqalah (bounce)",
+    "qalaqah": "Qalqalah",
+    "category_silent": "Silent / assimilated letters",
+    "ham_wasl": "Hamzat al-wasl",
+    "slnt": "Silent",
+    "laam_shamsiyah": "Lam shamsiyya",
+    "idgham_wo_ghunnah": "Idgham without ghunna",
+    "idgham_mutajanisayn": "Idgham mutajanisayn",
+    "idgham_mutaqaribayn": "Idgham mutaqaribayn"
+  },
+  "about": {
+    "title": "The Holy Quran",
+    "description": "Quran app: reading, listening, memorization, AI recitation check and statistics. 25 translations, 26 UI languages, 44 reciters, tajweed, tafsir and offline search. 100% free, no ads.",
+    "website": "Website",
+    "stats_surahs": "Surahs",
+    "stats_ayahs": "Verses",
+    "stats_pages": "Pages",
+    "stats_juz": "Juz",
+    "stats_hizb": "Hizb",
+    "stats_sajda": "Prostration",
+    "copyright": "All rights reserved © 2026",
+    "credits_translations": "Translations:",
+    "credits_tajweed": "Tajweed & Tafsir:",
+    "credits_audio": "Audio:",
+    "credits_ai": "AI recitation:"
+  },
+  "toasts": {
+    "no_connection": "❌ No Internet connection",
+    "network_online": "✅ Connection restored",
+    "network_offline": "⚠️ You are offline",
+    "error_loading": "❌ Loading error",
+    "unexpected_error": "⚠️ An unexpected error occurred",
+    "copied": "📋 Copied",
+    "copy_failed": "❌ Copy failed",
+    "bookmark_added": "✅ Bookmark added",
+    "bookmark_removed": "✖️ Bookmark removed",
+    "khatma_set": "Khatma bookmark set at {ref} 🏴",
+    "bookmark_moved": "♻️ Bookmark moved from {from} to {to}",
+    "bookmark_move_failed": "❌ Failed to move",
+    "audio_error": "❌ Audio error",
+    "audio_switching": "🎙️ Switching to: {name}",
+    "download_failed": "❌ Download failed",
+    "delete_failed": "❌ Deletion failed",
+    "import_success": "✅ Import successful",
+    "import_failed": "❌ Import failed",
+    "export_success": "✅ Export successful",
+    "share_ok": "✅ Shared successfully",
+    "share_fail": "❌ Sharing failed",
+    "link_copied": "📋 Link copied",
+    "theme_day": "☀️ Light theme enabled",
+    "theme_night": "🌙 Dark theme enabled",
+    "theme_sepia": "📜 Sepia theme enabled",
+    "press_back_again": "↩️ Press back again to exit"
+  },
+  "surahs": {
+    "1": {
+      "latin": "Al-Fatihah",
+      "sens": "The Opening"
+    },
+    "2": {
+      "latin": "Al-Baqarah",
+      "sens": "The Cow"
+    },
+    "3": {
+      "latin": "Ali 'Imran",
+      "sens": "Family of Imran"
+    },
+    "4": {
+      "latin": "An-Nisa",
+      "sens": "The Women"
+    },
+    "5": {
+      "latin": "Al-Ma'idah",
+      "sens": "The Table Spread"
+    },
+    "6": {
+      "latin": "Al-An'am",
+      "sens": "The Cattle"
+    },
+    "7": {
+      "latin": "Al-A'raf",
+      "sens": "The Heights"
+    },
+    "8": {
+      "latin": "Al-Anfal",
+      "sens": "The Spoils of War"
+    },
+    "9": {
+      "latin": "At-Tawbah",
+      "sens": "The Repentance"
+    },
+    "10": {
+      "latin": "Yunus",
+      "sens": "Jonah"
+    },
+    "11": {
+      "latin": "Hud",
+      "sens": "Hud"
+    },
+    "12": {
+      "latin": "Yusuf",
+      "sens": "Joseph"
+    },
+    "13": {
+      "latin": "Ar-Ra'd",
+      "sens": "The Thunder"
+    },
+    "14": {
+      "latin": "Ibrahim",
+      "sens": "Abraham"
+    },
+    "15": {
+      "latin": "Al-Hijr",
+      "sens": "The Rocky Tract"
+    },
+    "16": {
+      "latin": "An-Nahl",
+      "sens": "The Bee"
+    },
+    "17": {
+      "latin": "Al-Isra",
+      "sens": "The Night Journey"
+    },
+    "18": {
+      "latin": "Al-Kahf",
+      "sens": "The Cave"
+    },
+    "19": {
+      "latin": "Maryam",
+      "sens": "Mary"
+    },
+    "20": {
+      "latin": "Taha",
+      "sens": "Ta-Ha"
+    },
+    "21": {
+      "latin": "Al-Anbya",
+      "sens": "The Prophets"
+    },
+    "22": {
+      "latin": "Al-Hajj",
+      "sens": "The Pilgrimage"
+    },
+    "23": {
+      "latin": "Al-Mu'minun",
+      "sens": "The Believers"
+    },
+    "24": {
+      "latin": "An-Nur",
+      "sens": "The Light"
+    },
+    "25": {
+      "latin": "Al-Furqan",
+      "sens": "The Criterion"
+    },
+    "26": {
+      "latin": "Ash-Shu'ara",
+      "sens": "The Poets"
+    },
+    "27": {
+      "latin": "An-Naml",
+      "sens": "The Ant"
+    },
+    "28": {
+      "latin": "Al-Qasas",
+      "sens": "The Stories"
+    },
+    "29": {
+      "latin": "Al-'Ankabut",
+      "sens": "The Spider"
+    },
+    "30": {
+      "latin": "Ar-Rum",
+      "sens": "The Romans"
+    },
+    "31": {
+      "latin": "Luqman",
+      "sens": "Luqman"
+    },
+    "32": {
+      "latin": "As-Sajdah",
+      "sens": "The Prostration"
+    },
+    "33": {
+      "latin": "Al-Ahzab",
+      "sens": "The Combined Forces"
+    },
+    "34": {
+      "latin": "Saba",
+      "sens": "Sheba"
+    },
+    "35": {
+      "latin": "Fatir",
+      "sens": "Originator"
+    },
+    "36": {
+      "latin": "Ya-Sin",
+      "sens": "Ya-Sin"
+    },
+    "37": {
+      "latin": "As-Saffat",
+      "sens": "Those who set the Ranks"
+    },
+    "38": {
+      "latin": "Sad",
+      "sens": "The Letter Sad"
+    },
+    "39": {
+      "latin": "Az-Zumar",
+      "sens": "The Troops"
+    },
+    "40": {
+      "latin": "Ghafir",
+      "sens": "The Forgiver"
+    },
+    "41": {
+      "latin": "Fussilat",
+      "sens": "Explained in Detail"
+    },
+    "42": {
+      "latin": "Ash-Shuraa",
+      "sens": "The Consultation"
+    },
+    "43": {
+      "latin": "Az-Zukhruf",
+      "sens": "The Ornaments of Gold"
+    },
+    "44": {
+      "latin": "Ad-Dukhan",
+      "sens": "The Smoke"
+    },
+    "45": {
+      "latin": "Al-Jathiyah",
+      "sens": "The Crouching"
+    },
+    "46": {
+      "latin": "Al-Ahqaf",
+      "sens": "The Wind-Curved Sandhills"
+    },
+    "47": {
+      "latin": "Muhammad",
+      "sens": "Muhammad"
+    },
+    "48": {
+      "latin": "Al-Fath",
+      "sens": "The Victory"
+    },
+    "49": {
+      "latin": "Al-Hujurat",
+      "sens": "The Rooms"
+    },
+    "50": {
+      "latin": "Qaf",
+      "sens": "The Letter Qaf"
+    },
+    "51": {
+      "latin": "Adh-Dhariyat",
+      "sens": "The Winnowing Winds"
+    },
+    "52": {
+      "latin": "At-Tur",
+      "sens": "The Mount"
+    },
+    "53": {
+      "latin": "An-Najm",
+      "sens": "The Star"
+    },
+    "54": {
+      "latin": "Al-Qamar",
+      "sens": "The Moon"
+    },
+    "55": {
+      "latin": "Ar-Rahman",
+      "sens": "The Beneficent"
+    },
+    "56": {
+      "latin": "Al-Waqi'ah",
+      "sens": "The Inevitable"
+    },
+    "57": {
+      "latin": "Al-Hadid",
+      "sens": "The Iron"
+    },
+    "58": {
+      "latin": "Al-Mujadila",
+      "sens": "The Pleading Woman"
+    },
+    "59": {
+      "latin": "Al-Hashr",
+      "sens": "The Exile"
+    },
+    "60": {
+      "latin": "Al-Mumtahanah",
+      "sens": "She that is to be examined"
+    },
+    "61": {
+      "latin": "As-Saff",
+      "sens": "The Ranks"
+    },
+    "62": {
+      "latin": "Al-Jumu'ah",
+      "sens": "The Congregation, Friday"
+    },
+    "63": {
+      "latin": "Al-Munafiqun",
+      "sens": "The Hypocrites"
+    },
+    "64": {
+      "latin": "At-Taghabun",
+      "sens": "The Mutual Disillusion"
+    },
+    "65": {
+      "latin": "At-Talaq",
+      "sens": "The Divorce"
+    },
+    "66": {
+      "latin": "At-Tahrim",
+      "sens": "The Prohibition"
+    },
+    "67": {
+      "latin": "Al-Mulk",
+      "sens": "The Sovereignty"
+    },
+    "68": {
+      "latin": "Al-Qalam",
+      "sens": "The Pen"
+    },
+    "69": {
+      "latin": "Al-Haqqah",
+      "sens": "The Reality"
+    },
+    "70": {
+      "latin": "Al-Ma'arij",
+      "sens": "The Ascending Stairways"
+    },
+    "71": {
+      "latin": "Nuh",
+      "sens": "Noah"
+    },
+    "72": {
+      "latin": "Al-Jinn",
+      "sens": "The Jinn"
+    },
+    "73": {
+      "latin": "Al-Muzzammil",
+      "sens": "The Enshrouded One"
+    },
+    "74": {
+      "latin": "Al-Muddaththir",
+      "sens": "The Cloaked One"
+    },
+    "75": {
+      "latin": "Al-Qiyamah",
+      "sens": "The Resurrection"
+    },
+    "76": {
+      "latin": "Al-Insan",
+      "sens": "Man"
+    },
+    "77": {
+      "latin": "Al-Mursalat",
+      "sens": "The Emissaries"
+    },
+    "78": {
+      "latin": "An-Naba",
+      "sens": "The Tidings"
+    },
+    "79": {
+      "latin": "An-Nazi'at",
+      "sens": "Those who drag forth"
+    },
+    "80": {
+      "latin": "'Abasa",
+      "sens": "He Frowned"
+    },
+    "81": {
+      "latin": "At-Takwir",
+      "sens": "The Overthrowing"
+    },
+    "82": {
+      "latin": "Al-Infitar",
+      "sens": "The Cleaving"
+    },
+    "83": {
+      "latin": "Al-Mutaffifin",
+      "sens": "The Defrauding"
+    },
+    "84": {
+      "latin": "Al-Inshiqaq",
+      "sens": "The Sundering"
+    },
+    "85": {
+      "latin": "Al-Buruj",
+      "sens": "The Mansions of the Stars"
+    },
+    "86": {
+      "latin": "At-Tariq",
+      "sens": "The Nightcomer"
+    },
+    "87": {
+      "latin": "Al-A'la",
+      "sens": "The Most High"
+    },
+    "88": {
+      "latin": "Al-Ghashiyah",
+      "sens": "The Overwhelming"
+    },
+    "89": {
+      "latin": "Al-Fajr",
+      "sens": "The Dawn"
+    },
+    "90": {
+      "latin": "Al-Balad",
+      "sens": "The City"
+    },
+    "91": {
+      "latin": "Ash-Shams",
+      "sens": "The Sun"
+    },
+    "92": {
+      "latin": "Al-Layl",
+      "sens": "The Night"
+    },
+    "93": {
+      "latin": "Ad-Duhaa",
+      "sens": "The Morning Hours"
+    },
+    "94": {
+      "latin": "Ash-Sharh",
+      "sens": "The Relief"
+    },
+    "95": {
+      "latin": "At-Tin",
+      "sens": "The Fig"
+    },
+    "96": {
+      "latin": "Al-'Alaq",
+      "sens": "The Clot"
+    },
+    "97": {
+      "latin": "Al-Qadr",
+      "sens": "The Power, Fate"
+    },
+    "98": {
+      "latin": "Al-Bayyinah",
+      "sens": "The Clear Proof"
+    },
+    "99": {
+      "latin": "Az-Zalzalah",
+      "sens": "The Earthquake"
+    },
+    "100": {
+      "latin": "Al-'Adiyat",
+      "sens": "The Courser"
+    },
+    "101": {
+      "latin": "Al-Qari'ah",
+      "sens": "The Calamity"
+    },
+    "102": {
+      "latin": "At-Takathur",
+      "sens": "The Rivalry in world increase"
+    },
+    "103": {
+      "latin": "Al-'Asr",
+      "sens": "The Declining Day, Epoch"
+    },
+    "104": {
+      "latin": "Al-Humazah",
+      "sens": "The Traducer"
+    },
+    "105": {
+      "latin": "Al-Fil",
+      "sens": "The Elephant"
+    },
+    "106": {
+      "latin": "Quraysh",
+      "sens": "Quraysh"
+    },
+    "107": {
+      "latin": "Al-Ma'un",
+      "sens": "The Small Kindnesses"
+    },
+    "108": {
+      "latin": "Al-Kawthar",
+      "sens": "The Abundance"
+    },
+    "109": {
+      "latin": "Al-Kafirun",
+      "sens": "The Disbelievers"
+    },
+    "110": {
+      "latin": "An-Nasr",
+      "sens": "The Divine Support"
+    },
+    "111": {
+      "latin": "Al-Masad",
+      "sens": "The Palm Fibre"
+    },
+    "112": {
+      "latin": "Al-Ikhlas",
+      "sens": "The Sincerity"
+    },
+    "113": {
+      "latin": "Al-Falaq",
+      "sens": "The Daybreak"
+    },
+    "114": {
+      "latin": "An-Nas",
+      "sens": "Mankind"
+    }
+  }
+}

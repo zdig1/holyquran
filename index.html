@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Holy Quran</title>
+    <meta name="description"
+        content="Read & Recite the Holy Quran, Arabic, French and English - with translations, tafsir and 40+ reciters.">
+    <meta name="author" content="zdig1">
+    <script src="./loader.js"></script>
+    <link rel="stylesheet" href="./style-h.css">
+    <link rel="icon" href="./media/icon-192.png" type="image/png">
+    <meta name="format-detection" content="telephone=no">
+
+    <!-- ---------- Sécurité (CSP) ---------- -->
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self';
+        script-src 'self' 'unsafe-inline' https://web.quranlab.ai https://web2.quranlab.ai https://*.tajweedformer.com blob:;
+        style-src 'self' 'unsafe-inline';
+        img-src 'self' data: blob:;
+        connect-src 'self' http://127.0.0.1:* http://localhost:* ws://127.0.0.1:* ws://localhost:* https://quran-58c7cd.gitlab.io https://everyayah.com https://web.quranlab.ai https://web2.quranlab.ai https://*.tajweedformer.com https://api.quranlab.ai https://*.r2.cloudflarestorage.com;
+        media-src 'self' https://everyayah.com blob:;
+        object-src 'none';
+        frame-src https://web.quranlab.ai https://web2.quranlab.ai https://*.tajweedformer.com;
+        base-uri 'self';
+        form-action 'none';">
+</head>
+
+<body>
+    <div id="app" class="app-shell">
+
+        <!-- ============================================================
+             HEADER
+             ============================================================ -->
+        <header class="header">
+            <button type="button" class="btn header-btn" id="menuBtn" aria-label="القائمة الرئيسية"
+                data-lang-aria="menu.aria">
+                <span id="menuIcon"><strong>≡</strong></span>
+            </button>
+
+            <div class="header-center">
+                <div class="header-title-ar" id="headerTitleAr" dir="rtl" lang="ar">1. الفاتحة - 7 آية</div>
+                <div class="header-title-tr hidden" id="headerTitleTr"></div>
+            </div>
+
+            <button type="button" class="btn header-btn" id="headerDisplayBtn" aria-label="خيارات العرض"
+                data-lang-aria="verse.display_aria">
+                <span class="header-lang-icon">🌐</span>
+            </button>
+        </header>
+
+        <!-- ============================================================
+             MAIN — Zone de lecture
+             ============================================================ -->
+        <main class="app-main">
+            <div class="scroll-area verses-scroll" id="versesScroll">
+                <div class="loading-placeholder">
+                    <div class="spinner"></div>
+                    <p data-lang="common.loading">جاري التحميل...</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- ============================================================
+             FOOTER — Navigation entre sourates
+             ============================================================ -->
+        <footer class="footer">
+            <button type="button" class="footer-nav footer-prev" id="prevSurahBtn" data-lang-aria="footer.prev_surah">
+                <span class="footer-arrow" id="prevSurahArrow">←</span>
+                <span class="footer-surah-label" id="prevSurahLabel">—</span>
+            </button>
+
+            <button type="button" class="footer-scroll-top" id="scrollToTopBtn" aria-label="بداية السورة"
+                data-lang-aria="footer.scroll_to_top" title="بداية السورة">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 15 12 9 18 15" />
+                </svg>
+            </button>
+
+            <button type="button" class="footer-nav footer-next" id="nextSurahBtn" data-lang-aria="footer.next_surah">
+                <span class="footer-surah-label" id="nextSurahLabel">—</span>
+                <span class="footer-arrow" id="nextSurahArrow">→</span>
+            </button>
+        </footer>
+
+        <!-- ============================================================
+             TOAST
+             ============================================================ -->
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+        <!-- ============================================================
+             MENU LATÉRAL
+             ============================================================ -->
+        <div id="menuOverlay" class="menu-overlay" role="dialog" aria-modal="true" aria-labelledby="menuOverlayTitle">
+            <div class="menu-content">
+                <div class="menu-header">
+                    <h2 id="menuOverlayTitle" data-lang="menu.title">≡ القائمة الرئيسية</h2>
+                    <button type="button" class="close-btn" id="closeMenuBtn" aria-label="إغلاق"
+                        data-lang-aria="common.close">✕</button>
+                </div>
+
+                <div class="menu-items">
+                    <button type="button" class="menu-item" id="surahsBtn">
+                        <svg class="menu-icon-svg" viewBox="0 0 24 24">
+                            <path
+                                d="M4 10.5c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5 1.5-.67 1.5-1.5-.67-1.5-1.5-1.5zm0-6c-.83 0-1.5.67-1.5 1.5S3.17 7.5 4 7.5 5.5 6.83 5.5 6 4.83 4.5 4 4.5zm0 12c-.83 0-1.5.68-1.5 1.5s.68 1.5 1.5 1.5 1.5-.68 1.5-1.5-.67-1.5-1.5-1.5zM7 19h14v-2H7v2zm0-6h14v-2H7v2zm0-8v2h14V5H7z" />
+                        </svg>
+                        <span class="menu-text" data-lang="menu.surahs">فهرس السور</span>
+                    </button>
+
+                    <button type="button" class="menu-item" id="juzHizbBtn">
+                        <svg class="menu-icon-svg" viewBox="0 0 24 24">
+                            <path
+                                d="M11 2v20c-5.07-.5-9-4.79-9-10s3.93-9.5 9-10zm2.03 0v8.99H22c-.47-4.74-4.24-8.52-8.97-8.99zm0 11.01V22c4.74-.47 8.5-4.25 8.97-8.99h-8.97z" />
+                        </svg>
+                        <span class="menu-text" data-lang="menu.juz">الأجزاء والأحزاب</span>
+                    </button>
+
+                    <button type="button" class="menu-item" id="goToMenuBtn">
+                        <svg class="menu-icon-svg" viewBox="0 0 24 24">
+                            <path
+                                d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z" />
+                        </svg>
+                        <span class="menu-text" data-lang="menu.go_to_ayah">الانتقال إلى آية</span>
+                    </button>
+
+                    <button type="button" class="menu-item" id="bookmarksBtn">
+                        <svg class="menu-icon-svg" viewBox="0 0 24 24">
+                            <path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z" />
+                        </svg>
+                        <span class="menu-text" data-lang="menu.bookmarks">العلامات المرجعية</span>
+                    </button>
+
+                    <button type="button" class="menu-item" id="statsBtn">
+                        <svg class="menu-icon-svg" viewBox="0 0 24 24">
+                            <path d="M3 13h2v8H3v-8zm4-6h2v14H7V7zm4-4h2v18h-2V3zm4 10h2v8h-2v-8zm4-4h2v12h-2V9z" />
+                        </svg>
+                        <span class="menu-text" data-lang="menu.stats">الإحصائيات</span>
+                    </button>
+
+                    <button type="button" class="menu-item" id="searchBtn">
+                        <svg class="menu-icon-svg" viewBox="0 0 24 24">
+                            <path
+                                d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                        </svg>
+                        <span class="menu-text" data-lang="menu.search">البحث في النص</span>
+                    </button>
+
+                    <button type="button" class="menu-item" id="audioBtn">
+                        <svg class="menu-icon-svg" viewBox="0 0 24 24">
+                            <path
+                                d="M12 3c-4.97 0-9 4.03-9 9v7c0 1.1.9 2 2 2h4v-8H5v-1c0-3.87 3.13-7 7-7s7 3.13 7 7v1h-4v8h4c1.1 0 2-.9 2-2v-7c0-4.97-4.03-9-9-9z" />
+                        </svg>
+                        <span class="menu-text" data-lang="menu.audio">الاستماع إلى القرآن</span>
+                    </button>
+
+                    <button type="button" class="menu-item" id="memorizeBtn">
+                        <svg class="menu-icon-svg" viewBox="18.2 50 113.5 113.5">
+                            <path
+                                d="M20.51 114.51a16 16 0 0 0 8.21 11.69c.604.335 1.237.616 1.89.84-.83 11 16.65 15 26.07 12.38l-3.5 12.24 9 .32 15.75-22.55c5.31 1.5 11.58 2.22 15.63-4.28a19 19 0 0 0 1-1.85c1.03.21 2.079.317 3.13.32 3 0 8-.9 10.54-2.66a12.9 12.9 0 0 0 4.61-5.41c5.41.74 10-.53 13-3.67 3.8-3.91 4.88-10.37 2.9-17.3-2.61-9.25-10.55-19.67-26.33-23.58a20 20 0 0 0-4.85-4.34c-9.91-6.35-26-6.9-38.21-.87a25.66 25.66 0 0 0-14.1 1.35c-8.78 3.29-15.16 10.17-16.36 17.16a13.2 13.2 0 0 0-5.58 5.52c-2.63 4.94-3 9.89-1.23 13.89a17.4 17.4 0 0 0-1.57 10.8m6.48-5.2a9.71 9.71 0 0 0 9.07 0l-.73-4.85c-3.08.3-5.59-.66-6.9-2.63-1.47-2.19-1.24-5.44.62-8.93 2.08-3.91 6.57-4.53 9.06-4.56h.16c6.24 0 12.6 3.55 15.17 8.18l3.74-1.79a17.1 17.1 0 0 0-3.66-6.43 10.65 10.65 0 0 0 3.56-10.16l-3.69-.34a7.46 7.46 0 0 1-5.55 6.39 23.1 23.1 0 0 0-9.79-2c-.48 0-.94.05-1.41.08A21 21 0 0 1 47.36 73c11.08-4.3 18.55 2.37 20.26 4.67 4.12 5.52 1.48 10.74-.53 14.13l3.3 3a16.5 16.5 0 0 0 5.46-9.63c4.23 1.27 9.91 1 13.09-4.43l-3-2.06c-3.37 2.52-8.72 2.3-11.26-.81A19 19 0 0 0 72.4 74a22.2 22.2 0 0 0-5.16-4.92c8.29-2.26 20-1.89 27.08 2.65a12.19 12.19 0 0 1 6.06 11c0 3.57-2.8 9.21-6.57 10.09L96 97.07a12.37 12.37 0 0 0 6.27-3.63l3.25 4.14 3.25-1.58-3.18-8.32a16.5 16.5 0 0 0 .79-5 20.4 20.4 0 0 0-.42-4c10 4.13 14.94 11 16.75 17.28 1.39 4.83.85 9.19-1.43 11.53-1.81 1.86-4.58 2.3-7.19 2.13l-7-5.45-2.3 1.94 2.08 6.82c-1.09 3.47-4.66 5.26-11.17 4a15.2 15.2 0 0 0-3.15-7.56 14.2 14.2 0 0 0-4.88-4.37l-3.42-9.21-3.42-.15.37 7.55c-5.75-.59-12.18.58-18.17-.32l-1.1 4c8.78 4.06 17.77-2.56 25.92 6.17 2.93 3.14 1.81 5.87 0 8.62-2.61 3.93-7.51 1.57-12.52 0-7.59-2.32-13.1-4-23.49-3.15 2.48-4.71 2.24-10.4-1.08-16.66l-4.89 1.93c3.43 7.91.22 12.49-2 14.51-3.43 3.12-8.59 4.06-12 2.18a9.74 9.74 0 0 1-4.92-7.06 11.7 11.7 0 0 1 .05-4.1z" />
+                        </svg>
+                        <span class="menu-text" data-lang="menu.memorize">التكرار والحفظ</span>
+                    </button>
+
+                    <button type="button" class="menu-item" id="reciteBtn">
+                        <svg class="menu-icon-svg" viewBox="0 0 24 24">
+                            <path
+                                d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z" />
+                        </svg>
+                        <span class="menu-text" data-lang="menu.tajweed_recite">تسميع وتجويد</span>
+                    </button>
+                    <button type="button" class="menu-item" id="settingsBtn">
+                        <svg class="menu-icon-svg" viewBox="0 0 24 24">
+                            <path
+                                d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" />
+                        </svg>
+                        <span class="menu-text" data-lang="menu.settings">الإعدادات</span>
+                    </button>
+
+                    <button type="button" class="menu-item" id="aboutBtn">
+                        <svg class="menu-icon-svg" viewBox="0 0 24 24">
+                            <path
+                                d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" />
+                        </svg>
+                        <span class="menu-text" data-lang="menu.about">عن التطبيق</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             OVERLAYS — dans l'ordre du menu
+             ============================================================ -->
+
+        <!-- 1. Sourates (fullscreen) -->
+        <div id="surahsOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="surahsOverlayTitle">
+            <div class="overlay-content fullscreen">
+                <div class="overlay-header">
+                    <h2 data-lang="overlays.surahs.title" id="surahsOverlayTitle">📑 فهرس السور</h2>
+                    <button type="button" class="close-btn" id="closeSurahsBtn" aria-label="إغلاق"
+                        data-lang-aria="common.close">✕</button>
+                </div>
+                <div id="surahsList" class="overlay-body"></div>
+            </div>
+        </div>
+
+        <!-- 2. Juz / Hizb (fullscreen) -->
+        <div id="juzHizbOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="juzHizbOverlayTitle">
+            <div class="overlay-content fullscreen">
+                <div class="overlay-header">
+                    <h2 data-lang="overlays.juz.title" id="juzHizbOverlayTitle">📘 الأجزاء والأحزاب</h2>
+                    <button type="button" class="close-btn" id="closeJuzHizbBtn" aria-label="إغلاق"
+                        data-lang-aria="common.close">✕</button>
+                </div>
+                <div id="juzHizbList" class="overlay-body"></div>
+            </div>
+        </div>
+
+        <!-- 3. Aller à un verset (fenêtre) -->
+        <div id="goToOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="goToOverlayTitle">
+            <div class="overlay-content">
+                <div class="overlay-header">
+                    <h2 data-lang="overlays.go_to_ayah.title" id="goToOverlayTitle">⬅️ الانتقال إلى آية</h2>
+                    <button type="button" class="close-btn" id="closeGoToBtn" aria-label="إغلاق"
+                        data-lang-aria="common.close">✕</button>
+                </div>
+                <div id="goToContent" class="overlay-body"></div>
+            </div>
+        </div>
+
+        <!-- 4. Favoris (fenêtre) -->
+        <div id="bookmarksOverlay" class="overlay" role="dialog" aria-modal="true"
+            aria-labelledby="bookmarksOverlayTitle">
+            <div class="overlay-content">
+                <div class="overlay-header">
+                    <h2 data-lang="overlays.bookmarks.title" id="bookmarksOverlayTitle">🔖 العلامات المرجعية</h2>
+                    <button type="button" class="close-btn" id="closeBookmarksBtn" aria-label="إغلاق"
+                        data-lang-aria="common.close">✕</button>
+                </div>
+                <div id="bookmarksList" class="overlay-body"></div>
+            </div>
+        </div>
+
+        <!-- 4.5 Statistiques (fullscreen) -->
+        <div id="statsOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="statsOverlayTitle">
+            <div class="overlay-content fullscreen">
+                <div class="overlay-header">
+                    <h2 data-lang="overlays.stats.title" id="statsOverlayTitle">📊 الإحصائيات</h2>
+                    <button type="button" class="close-btn" id="closeStatsBtn" aria-label="إغلاق"
+                        data-lang-aria="common.close">✕</button>
+                </div>
+                <div id="statsContent" class="overlay-body"></div>
+            </div>
+        </div>
+
+        <!-- 5. Recherche (fullscreen) -->
+        <div id="searchOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="searchOverlayTitle">
+            <div class="overlay-content fullscreen">
+                <div class="overlay-header">
+                    <h2 data-lang="overlays.search.title" id="searchOverlayTitle">🔍 البحث في النص</h2>
+                    <button type="button" class="close-btn" id="closeSearchBtn" aria-label="إغلاق"
+                        data-lang-aria="common.close">✕</button>
+                </div>
+                <div id="searchContent" class="overlay-body">
+                    <div class="search-input-wrap">
+                        <input type="text" id="searchInput" class="search-input" autocomplete="off"
+                            placeholder="ابحث في القرآن..." data-lang-placeholder="search.placeholder">
+                        <button type="button" id="clearSearchBtn" class="clear-search-btn hidden" aria-label="مسح"
+                            data-lang-aria="search.clear">✕</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5.5  OVERLAY CONTEXTUEL (hors menu) — Tafsir ====== -->
+        <div id="tafsirOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="tafsirOverlayTitle">
+            <div class="overlay-content fullscreen">
+                <div class="overlay-header">
+                    <h2 id="tafsirOverlayTitle" data-lang="overlays.tafsir.title">📖 تفسير</h2>
+                    <button type="button" class="close-btn" id="closeTafsirBtn" aria-label="إغلاق"
+                        data-lang-aria="common.close">✕</button>
+                </div>
+                <div id="tafsirContent" class="overlay-body"></div>
+            </div>
+        </div>
+
+        <!-- 6. Audio (fenêtre) -->
+        <div id="audioOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="audioOverlayTitle">
+            <div class="overlay-content">
+                <div class="overlay-header">
+                    <h2 data-lang="overlays.audio.title" id="audioOverlayTitle">🎧 الاستماع إلى القرآن</h2>
+                    <button type="button" class="close-btn" id="closeAudioOverlayBtn" aria-label="إغلاق"
+                        data-lang-aria="common.close">✕</button>
+                </div>
+                <div id="audioOverlayContent" class="overlay-body"></div>
+            </div>
+        </div>
+
+        <!-- 7. Mémorisation (fenêtre) -->
+        <div id="memorizeOverlay" class="overlay" role="dialog" aria-modal="true"
+            aria-labelledby="memorizeOverlayTitle">
+            <div class="overlay-content">
+                <div class="overlay-header">
+                    <h2 data-lang="overlays.memorize.title" id="memorizeOverlayTitle">🧠 التكرار والحفظ</h2>
+                    <button type="button" class="close-btn" id="closeMemorizeBtn" aria-label="إغلاق"
+                        data-lang-aria="common.close">✕</button>
+                </div>
+                <div id="memorizeContent" class="overlay-body"></div>
+            </div>
+        </div>
+
+        <!--7.5 تسميع وتجويد -->
+        <div id="reciteOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="reciteOverlayTitle">
+            <div class="overlay-content">
+                <div class="overlay-header">
+                    <h2 data-lang="overlays.tajweed_recite.title" id="reciteOverlayTitle">🎙️ تسميع وتجويد</h2>
+                    <button type="button" class="close-btn" id="closereciteBtn" aria-label="إغلاق"
+                        data-lang-aria="common.close">✕</button>
+                </div>
+                <div id="reciteContent" class="overlay-body"></div>
+            </div>
+        </div>
+
+        <!-- 8. Paramètres (fullscreen) -->
+        <div id="settingsOverlay" class="overlay" role="dialog" aria-modal="true"
+            aria-labelledby="settingsOverlayTitle">
+            <div class="overlay-content fullscreen">
+                <div class="overlay-header">
+                    <h2 data-lang="overlays.settings.title" id="settingsOverlayTitle">⚙️ الإعدادات</h2>
+                    <button type="button" class="close-btn" id="closeSettingsBtn" aria-label="إغلاق"
+                        data-lang-aria="common.close">✕</button>
+                </div>
+                <div id="settingsContent" class="overlay-body"></div>
+            </div>
+        </div>
+
+        <!-- 9. À propos (fenêtre) -->
+        <div id="aboutOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="aboutOverlayTitle">
+            <div class="overlay-content">
+                <div class="overlay-header">
+                    <h2 data-lang="overlays.about.title" id="aboutOverlayTitle">ℹ️ عن التطبيق</h2>
+                    <button type="button" class="close-btn" id="closeAboutBtn" aria-label="إغلاق"
+                        data-lang-aria="common.close">✕</button>
+                </div>
+                <div class="overlay-body">
+                    <div id="aboutContent" class="about-content"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Barre d'info Tajweed (mobile + desktop) -->
+        <div id="tajweedInfoBar" class="tajweed-info-bar" role="status" aria-live="polite"></div>
+
+        <!-- ============    FALLBACK — JavaScript désactivé =================== -->
+        <noscript>
+            <div class="noscript-fallback">
+                <h2 class="noscript-title">⚠️ JavaScript requis</h2>
+                <p>Cette application nécessite JavaScript pour fonctionner.</p>
+                <p>This application requires JavaScript to work.</p>
+            </div>
+        </noscript>
+
+        <!-- ---------- Cordova (absent sur le web : l'erreur 404 est sans conséquence) ---------- -->
+        <script src="cordova.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,354 @@
+{
+  "available": [
+    {
+      "code": "en_transliteration",
+      "lang": "en",
+      "label": "English - Transliteration",
+      "type": "phonetic",
+      "bundled": false
+    },
+    {
+      "code": "tr_transliteration",
+      "lang": "tr",
+      "label": "Türkçe - Transliteration",
+      "type": "phonetic",
+      "bundled": false
+    },
+    {
+      "code": "ar_baghawy",
+      "lang": "ar",
+      "label": "العربية - البغوي",
+      "type": "tafsir",
+      "bundled": false
+    },
+    {
+      "code": "ar_jalalayn",
+      "lang": "ar",
+      "label": "العربية - الجلالين",
+      "type": "tafsir",
+      "bundled": false
+    },
+    {
+      "code": "ar_mukhtasar",
+      "lang": "ar",
+      "label": "العربية - المختصر",
+      "type": "tafsir",
+      "bundled": false
+    },
+    {
+      "code": "ar_muyassar",
+      "lang": "ar",
+      "label": "العربية - الميسّر",
+      "type": "tafsir",
+      "bundled": false
+    },
+    {
+      "code": "ar_saadi",
+      "lang": "ar",
+      "label": "العربية - السعدي",
+      "type": "tafsir",
+      "bundled": false
+    },
+    {
+      "code": "ar_surainfo",
+      "lang": "ar",
+      "label": "بطاقة تعريف السور",
+      "type": "tafsir",
+      "bundled": false
+    },
+    {
+      "code": "en_jalalayn",
+      "lang": "en",
+      "label": "English - Al-Jalalayn",
+      "type": "tafsir",
+      "bundled": false
+    },
+    {
+      "code": "en_mukhtasar",
+      "lang": "en",
+      "label": "English - Al-Mukhtasar",
+      "type": "tafsir",
+      "bundled": false
+    },
+    {
+      "code": "en_surainfo",
+      "lang": "en",
+      "label": "English - surah infos",
+      "type": "tafsir",
+      "bundled": false
+    },
+    {
+      "code": "fr_mukhtasar",
+      "lang": "fr",
+      "label": "Français - Al-Mukhtasar",
+      "type": "tafsir",
+      "bundled": false
+    },
+    {
+      "code": "bn_mukhtasar",
+      "lang": "bn",
+      "label": "বাংলা - Al-Mukhtasar",
+      "type": "tafsir",
+      "bundled": false
+    },
+    {
+      "code": "zh_mukhtasar",
+      "lang": "zh",
+      "label": "中文 - Al-Mukhtasar",
+      "type": "tafsir",
+      "bundled": false
+    },
+    {
+      "code": "id_mukhtasar",
+      "lang": "id",
+      "label": "Indonesia - Al-Mukhtasar",
+      "type": "tafsir",
+      "bundled": false
+    },
+    {
+      "code": "id_surainfo",
+      "lang": "id",
+      "label": "Indonesia - surah infos",
+      "type": "tafsir",
+      "bundled": false
+    },
+    {
+      "code": "it_mukhtasar",
+      "lang": "it",
+      "label": "Italiano - Al-Mukhtasar",
+      "type": "tafsir",
+      "bundled": false
+    },
+    {
+      "code": "it_surainfo",
+      "lang": "it",
+      "label": "Italiano - surah infos",
+      "type": "tafsir",
+      "bundled": false
+    },
+    {
+      "code": "pr_mukhtasar",
+      "lang": "pr",
+      "label": "فارسی - المختصر",
+      "type": "tafsir",
+      "bundled": false
+    },
+    {
+      "code": "es_mukhtasar",
+      "lang": "es",
+      "label": "Español - Al-Mukhtasar",
+      "type": "tafsir",
+      "bundled": false
+    },
+    {
+      "code": "ta_mukhtasar",
+      "lang": "ta",
+      "label": "Tamil - Al-Mukhtasar",
+      "type": "tafsir",
+      "bundled": false
+    },
+    {
+      "code": "ta_surainfo",
+      "lang": "ta",
+      "label": "Tamil - surah infos",
+      "type": "tafsir",
+      "bundled": false
+    },
+    {
+      "code": "tr_mukhtasar",
+      "lang": "tr",
+      "label": "Türkçe - Al-Mukhtasar",
+      "type": "tafsir",
+      "bundled": false
+    },
+    {
+      "code": "ur_saadi",
+      "lang": "ur",
+      "label": "اردو - السعدي",
+      "type": "tafsir",
+      "bundled": false
+    },
+    {
+      "code": "ur_surainfo",
+      "lang": "ur",
+      "label": "اردو - surah infos",
+      "type": "tafsir",
+      "bundled": false
+    },
+    {
+      "code": "en_sahih",
+      "lang": "en",
+      "label": "English - Sahih International",
+      "type": "translation",
+      "bundled": false
+    },
+    {
+      "code": "fr_hamidullah",
+      "lang": "fr",
+      "label": "Français - Hamidullah",
+      "type": "translation",
+      "bundled": false
+    },
+    {
+      "code": "sq_nahi",
+      "lang": "sq",
+      "label": "Shqip - Nahi",
+      "type": "translation",
+      "bundled": false
+    },
+    {
+      "code": "bn_bengali",
+      "lang": "bn",
+      "label": "বাংলা - বাংলা",
+      "type": "translation",
+      "bundled": false
+    },
+    {
+      "code": "bs_korkut",
+      "lang": "bs",
+      "label": "Bosanski - Korkut",
+      "type": "translation",
+      "bundled": false
+    },
+    {
+      "code": "zh_jian",
+      "lang": "zh",
+      "label": "中文 - Jian",
+      "type": "translation",
+      "bundled": false
+    },
+    {
+      "code": "nl_siregar",
+      "lang": "nl",
+      "label": "Nederlands - Siregar",
+      "type": "translation",
+      "bundled": false
+    },
+    {
+      "code": "de_bubenheim",
+      "lang": "de",
+      "label": "Deutsch - Bubenheim",
+      "type": "translation",
+      "bundled": false
+    },
+    {
+      "code": "ha_gumi",
+      "lang": "ha",
+      "label": "Hausa - Gumi",
+      "type": "translation",
+      "bundled": false
+    },
+    {
+      "code": "id_indonesian",
+      "lang": "id",
+      "label": "Indonesia - Indonesian",
+      "type": "translation",
+      "bundled": false
+    },
+    {
+      "code": "it_piccardo",
+      "lang": "it",
+      "label": "Italiano - Piccardo",
+      "type": "translation",
+      "bundled": false
+    },
+    {
+      "code": "ku_asan",
+      "lang": "ku",
+      "label": "كوردى - Asan",
+      "type": "translation",
+      "bundled": false
+    },
+    {
+      "code": "ms_basmeih",
+      "lang": "ms",
+      "label": "Melayu - Basmeih",
+      "type": "translation",
+      "bundled": false
+    },
+    {
+      "code": "pr_tagi",
+      "lang": "pr",
+      "label": "فارسی - Tagi",
+      "type": "translation",
+      "bundled": false
+    },
+    {
+      "code": "pt_elhayek",
+      "lang": "pt",
+      "label": "Português - El-Hayek",
+      "type": "translation",
+      "bundled": false
+    },
+    {
+      "code": "ru_kuliev",
+      "lang": "ru",
+      "label": "Русский - Kuliev",
+      "type": "translation",
+      "bundled": false
+    },
+    {
+      "code": "so_abduh",
+      "lang": "so",
+      "label": "Soomaali - Abduh",
+      "type": "translation",
+      "bundled": false
+    },
+    {
+      "code": "es_navio",
+      "lang": "es",
+      "label": "Español - Navio",
+      "type": "translation",
+      "bundled": false
+    },
+    {
+      "code": "sw_barwani",
+      "lang": "sw",
+      "label": "Kiswahili - Barwani",
+      "type": "translation",
+      "bundled": false
+    },
+    {
+      "code": "sv_bernstrom",
+      "lang": "sv",
+      "label": "Svenska - Bernström",
+      "type": "translation",
+      "bundled": false
+    },
+    {
+      "code": "ta_tamil",
+      "lang": "ta",
+      "label": "தமிழ் - Tamil",
+      "type": "translation",
+      "bundled": false
+    },
+    {
+      "code": "th_thai",
+      "lang": "th",
+      "label": "ภาษาไทย - Thai",
+      "type": "translation",
+      "bundled": false
+    },
+    {
+      "code": "tr_diyanet",
+      "lang": "tr",
+      "label": "Türkçe - Diyanet",
+      "type": "translation",
+      "bundled": false
+    },
+    {
+      "code": "ur_jalandhry",
+      "lang": "ur",
+      "label": "اردو - جالندھری",
+      "type": "translation",
+      "bundled": false
+    },
+    {
+      "code": "uz_sodik",
+      "lang": "uz",
+      "label": "Oʻzbekcha - Sodik",
+      "type": "translation",
+      "bundled": false
+    }
+  ]
+}
