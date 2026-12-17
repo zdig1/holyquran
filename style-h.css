@@ -2765,56 +2765,6 @@
   }
 
   /* ---------- 3. RÉCITATION ---------- */
-  .recite-status {
-    color: var(--text-lighter);
-    font-size: var(--text-sm);
-    text-align: center;
-  }
-
-  .recite-progress {
-    height: 8px;
-    border-radius: 4px;
-    background: var(--surface-alt);
-    overflow: hidden;
-  }
-
-  .recite-progress.hidden {
-    display: none;
-  }
-
-  .recite-progress-fill {
-    height: 100%;
-    width: 0;
-    background: var(--primary);
-    transition: width 0.2s;
-  }
-
-  .recite-debug summary {
-    color: var(--text-lighter);
-    cursor: pointer;
-    list-style: none;
-  }
-
-  .recite-debug summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .recite-heard-text {
-    min-height: 3em;
-    padding: var(--space-md);
-    border: var(--border-default);
-    border-radius: 12px;
-    background: var(--surface-alt);
-    font-size: var(--text-lg);
-    line-height: 2;
-  }
-
-  .recite-notif-log {
-    max-height: 30vh;
-    overflow-y: auto;
-    color: var(--text-light);
-    font-size: var(--text-sm);
-  }
 
   /* Mini-barre de récitation */
   body.recite-active .footer {
@@ -2946,10 +2896,112 @@
   /* FAB réduit */
   .audio-fab.recite-audio-fab.playing .audio-fab-indicator {
     background-color: #d32f2f;
-    ;
   }
 
-  /* Styles d'aide (utilisés par la récitation) */
+  /* Ligne Options + résumé */
+  .recite-opts-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-md);
+  }
+
+  .recite-opts-row .mem-edit-btn {
+    margin: 0;
+    padding: 6px var(--space-sm);
+  }
+
+  .recite-opts-row .mem-summary {
+    margin-top: 0;
+    line-height: 1;
+  }
+
+  /* Bilan de fin de récitation */
+  .recite-sum {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-lg);
+    padding: var(--space-md) 0;
+    text-align: center;
+  }
+
+  .recite-sum-pct {
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1;
+    direction: ltr;
+    color: var(--primary);
+  }
+
+  .recite-sum-pct.mid {
+    color: #e68a00;
+  }
+
+  .recite-sum-pct.low {
+    color: var(--error);
+  }
+
+  .recite-sum-scope {
+    font-size: var(--text-sm);
+    color: var(--text-light);
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .recite-sum-stats {
+    display: flex;
+    gap: var(--space-md);
+    width: 100%;
+  }
+
+  .recite-sum-stat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+    background: var(--surface-alt);
+    font-size: var(--text-sm);
+    color: var(--text-light);
+  }
+
+  .recite-sum-stat span {
+    white-space: pre-line;
+  }
+
+  .recite-sum-stat b {
+    font-size: var(--text-xl);
+  }
+
+  .recite-sum-stat.ok b {
+    color: var(--success);
+  }
+
+  .recite-sum-stat.err b {
+    color: var(--error);
+  }
+
+  .recite-sum .mem-go {
+    max-width: none;
+  }
+
+  .recite-sum-btns {
+    display: flex;
+    gap: var(--space-sm);
+    width: 100%;
+    justify-content: center;
+  }
+
+  .recite-sum-btns .mem-go {
+    flex: 1;
+    max-width: none;
+  }
+
+  /* Aide */
   .recite-help-row {
     display: flex;
     align-items: center;
@@ -2967,12 +3019,99 @@
     color: var(--primary);
   }
 
-  .recite-help-btn {
-    align-self: center;
-    background: none;
-    border: 0;
+  /* Mini-overlay de téléchargement du modèle */
+  .recite-dl {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-md) var(--space-sm);
+    text-align: center;
+  }
+
+  .recite-dl-spinner {
+    width: 1.6rem;
+    height: 1.6rem;
+    border: 3px solid var(--border);
+    border-top-color: var(--primary);
+    border-radius: var(--radius-full);
+    animation: spin 1s linear infinite;
+  }
+
+  .recite-dl-model {
+    font-size: var(--text-md);
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .recite-dl-pct {
+    font-size: var(--text-sm);
     color: var(--text-light);
-    padding: 8px;
+    direction: ltr;
+  }
+
+  .recite-dl-bar {
+    width: 100%;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--surface-alt);
+    overflow: hidden;
+  }
+
+  .recite-dl-fill {
+    height: 100%;
+    width: 0;
+    background: var(--primary);
+    transition: width 0.2s;
+  }
+
+  .recite-dl-note {
+    font-size: var(--text-sm);
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  .recite-dl-ready {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .recite-dl-help-btn {
+    margin-top: var(--space-sm);
+  }
+
+  /* Surlignage des versets */
+  .verse-card.recite-current {
+    outline: 2px solid var(--primary);
+    background: var(--primary-light);
+  }
+
+  .verse-card.recite-done {
+    border-color: var(--text-lighter);
+  }
+
+  ::highlight(recite-cur) {
+    background-color: rgba(128, 128, 128, 0.3);
+  }
+
+  ::highlight(recite-ok) {
+    background-color: rgba(46, 160, 67, 0.4);
+  }
+
+  ::highlight(recite-err) {
+    background-color: rgba(229, 57, 53, 0.4);
+  }
+
+  body.recite-hiding .verse-card.recite-scope:not(.recite-done) .verse-origine,
+  body.recite-hiding .verse-card.recite-scope:not(.recite-done) .verse-origine * {
+    color: transparent !important;
+    text-shadow: none !important;
+  }
+
+  body.recite-hiding .verse-card.recite-scope:not(.recite-done) ::highlight(recite-ok),
+  body.recite-hiding .verse-card.recite-scope:not(.recite-done) ::highlight(recite-err) {
+    color: var(--text);
   }
 }
 
@@ -3913,103 +4052,5 @@
   .surah-khatma-icon,
   .hizb-khatma-icon {
     display: inline-block;
-  }
-
-  /* ---------- 12. RÉCITATION (Surlignage des versets) ---------- */
-  .verse-card.recite-current {
-    outline: 2px solid var(--primary);
-    background: var(--primary-light);
-  }
-
-  .verse-card.recite-done {
-    border-color: var(--text-lighter);
-  }
-
-  ::highlight(recite-cur) {
-    background-color: rgba(128, 128, 128, 0.3);
-  }
-
-  ::highlight(recite-ok) {
-    background-color: rgba(46, 160, 67, 0.4);
-  }
-
-  ::highlight(recite-err) {
-    background-color: rgba(229, 57, 53, 0.4);
-  }
-
-  /* Bilan de fin de récitation */
-  .recite-sum {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-lg);
-    padding: var(--space-md) 0;
-    text-align: center;
-  }
-
-  .recite-sum-pct {
-    font-size: 3rem;
-    font-weight: 800;
-    line-height: 1;
-    direction: ltr;
-    color: var(--primary);
-  }
-
-  .recite-sum-pct.mid {
-    color: #e68a00;
-  }
-
-  .recite-sum-pct.low {
-    color: var(--error);
-  }
-
-  .recite-sum-stats {
-    display: flex;
-    gap: var(--space-md);
-    width: 100%;
-  }
-
-  .recite-sum-stat {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-xs);
-    padding: var(--space-md);
-    border-radius: var(--radius-md);
-    background: var(--surface-alt);
-    font-size: var(--text-sm);
-    color: var(--text-light);
-  }
-
-  .recite-sum-stat span {
-    white-space: pre-line;
-  }
-
-  .recite-sum-stat b {
-    font-size: var(--text-xl);
-  }
-
-  .recite-sum-stat.ok b {
-    color: var(--success);
-  }
-
-  .recite-sum-stat.err b {
-    color: var(--error);
-  }
-
-  .recite-sum .mem-go {
-    max-width: none;
-  }
-
-  body.recite-hiding .verse-card.recite-scope:not(.recite-done) .verse-origine,
-  body.recite-hiding .verse-card.recite-scope:not(.recite-done) .verse-origine * {
-    color: transparent !important;
-    text-shadow: none !important;
-  }
-
-  body.recite-hiding .verse-card.recite-scope:not(.recite-done) ::highlight(recite-ok),
-  body.recite-hiding .verse-card.recite-scope:not(.recite-done) ::highlight(recite-err) {
-    color: var(--text);
   }
 }

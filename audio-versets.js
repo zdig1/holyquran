@@ -1250,7 +1250,7 @@ class QuranAudioPlayer {
     };
 
     box.body.replaceChildren(...this._reciterListNodes(makeRow));
-    box.open(`🎙️ ${UIKit.t("audio.choose_reciter")}`);
+    box.open(`� ${UIKit.t("audio.choose_reciter")}`);
 
     afterRender(() => {
       const selected = box.body.querySelector(".reciter-picker-row.selected");

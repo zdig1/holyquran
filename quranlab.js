@@ -348,6 +348,7 @@ const RECITE_ICONS = {
   mic: '<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/>',
   eye: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
   eyeOff: '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>',
+  repeat: '<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
 };
 const reciteIcon = (name, size = 22) =>
   `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${RECITE_ICONS[name]}</svg>`;
@@ -377,24 +378,13 @@ class reciteUI {
     this._vstat = new Map();
     this._done = new Set();
     this._bound = false;
+    this._dl = null;
   }
 
   _bindSdk() {
     if (this._bound || !window.TahfizSDK) return;
     this._bound = true;
-    window.addEventListener("quranlab:progress", (e) => {
-      const { done, total } = e.detail || {};
-      if (!(total > 0)) return;
-      const pct = Math.min(100, Math.round((done / total) * 100));
-      const bar = document.querySelector(".recite-progress");
-      if (bar) {
-        bar.classList.remove("hidden");
-        bar.firstElementChild.style.width = `${pct}%`;
-      }
-      if (this.elements.statusEl) this.elements.statusEl.textContent = `⏳ ${pct}%`;
-    });
     const sdk = window.TahfizSDK;
-
     this._unsubChunk = sdk.onChunk((chunk) => this._handleChunk(chunk));
     this._unsubState = sdk.onStateChange((status) => this._handleState(status));
     this._unsubError = sdk.onError((err) => this._handleError(err));
@@ -464,6 +454,8 @@ class reciteUI {
 
   _handleError(err) {
     if (err && err === this._lastErr) return; // même erreur reçue par onError puis par le catch : un seul toast
+    this._dl?.fail?.();
+    this._dl = null;
     this._lastErr = err;
     this._run = null;
     this._paused = null;
@@ -474,7 +466,6 @@ class reciteUI {
       ? `${c.code}: ${c.message}${c.fix ? " — " + c.fix : ""} [${c.stage || ""}/${c.reason || ""} ${c.http || ""} ${c.errorCode || ""}]`
       : (err?.messageAr || err?.messageFr || err?.message || "خطأ");
     this._pushNotification(`❌ ${msg}`);
-    if (this.elements.statusEl) this.elements.statusEl.textContent = "";
     document.querySelector(".recite-progress")?.classList.add("hidden");
     const key = this._errKey(err) || (navigator.onLine === false || (c?.code === "download_failed" && !c?.http) ? "toasts.no_connection" : null);
     if (key) UIKit.toast(key);
@@ -547,7 +538,6 @@ class reciteUI {
     const cfg = { from: pos.aya, to: total };
     c.innerHTML = `
       <div class="mem-overlay-body">
-        
         <div class="aya-pair">
           <div>
             <label style="font-size:var(--text-sm); color:var(--text-light); margin-bottom:4px; display:block;">${T("recite.from")}</label>
@@ -559,19 +549,15 @@ class reciteUI {
           </div>
         </div>
 
-        <div class="mem-summary recite-opts-sum"></div>
-          
-        <button type="button" class="mem-edit-btn recite-opts-btn">
-          ⚙ ${T("recite.options")}
-        </button>
+        <div class="recite-opts-row">
+          <button type="button" class="mem-edit-btn recite-opts-btn">
+            ⚙ ${T("recite.options")}
+          </button>
+          <div class="mem-summary recite-opts-sum"></div>
+        </div>
 
-        <button type="button" class="mem-go recite-start-btn">🎙️ ${T("recite.start")}</button>
+        <button type="button" class="mem-go recite-start-btn">${T("recite.start")}</button>
         <button type="button" class="mem-go recite-stop-btn" style="display:none; background:var(--surface-alt); border:var(--border-default); color:var(--text); margin-top: 10px;">⏹ ${T("recite.stop")}</button>
-              
-        <button type="button" class="mem-edit-btn recite-help-btn">❓ ${T("recite.help_title")}</button>
-
-        <div class="recite-status" style="text-align:center; font-size:var(--text-sm); color:var(--text-light); margin:14px 0 6px;"></div>
-        <div class="recite-progress hidden"><div class="recite-progress-fill"></div></div>
       </div>`;
 
     // --- Le reste de la méthode (les écouteurs d'événements) reste identique ---
@@ -596,19 +582,14 @@ class reciteUI {
       });
     });
     c.querySelector(".recite-opts-btn").addEventListener("click", () => this.showOptions());
-    c.querySelector(".recite-help-btn").addEventListener("click", () => this._openHelp());
     this._optsSummary();
 
-    this.elements.statusEl = c.querySelector(".recite-status");
     this.elements.startBtn = c.querySelector(".recite-start-btn");
     this.elements.stopBtn = c.querySelector(".recite-stop-btn");
-
     if (!window.TahfizSDK) {
-      this.elements.statusEl.textContent = "❌ TahfizSDK غير محمّل";
       this.elements.startBtn.disabled = true;
       return;
     }
-
     this.elements.startBtn.addEventListener("click", async () => {
       this._range = { sourate: pos.sourate, from: cfg.from, to: cfg.to };
       await this.startRecitation({ sourate: pos.sourate, aya: cfg.from });
@@ -651,6 +632,18 @@ class reciteUI {
     await this.startRecitation({ sourate, aya });
   }
 
+  async repeatVerse(pos) {
+    if (!pos) return;
+    if (this._run) await this.stopRecitation(true);
+    const key = `${pos.sourate}:${pos.aya}`;
+    this._vstat?.delete(key);
+    this._done?.delete(key);
+    (this._painted?.get(key) || []).forEach(([k, r]) => this._hl?.[k]?.delete(r));
+    this._painted?.delete(key);
+    this._cardOf(pos)?.classList.remove("recite-done");
+    await this._startTake(pos);
+  }
+
   async _startTake(targetPos, expectedText = null) {
     const sdk = window.TahfizSDK;
     const text = expectedText ?? this._getExpectedText(targetPos);
@@ -658,18 +651,28 @@ class reciteUI {
     this._abort = false;
     this._run = { pos: targetPos, expected: Math.max(3, Math.round(letters * 1.4)), heard: 0, consumed: 0, progress: 0 };
     this._syncButtons(true);
-    if (this.elements.statusEl) this.elements.statusEl.textContent = "⏳...";
     try {
+      if (!sdk.getStatus().isReady) {
+        const dl = this._showDownload();
+        this._dl = dl; // pour pouvoir appeler dl.finish() / dl.fail() depuis _handleState / _handleError
+      }
       if (!sdk.getStatus().isReady) await sdk.init({ apiKey: window.QURANLAB_KEY || "" });
-      if (this._abort) return;
-      if (this.elements.statusEl) this.elements.statusEl.textContent = "";
+      if (this._abort) {
+        this._dl?.fail?.();
+        this._dl = null;
+        return;
+      }
+      this._dl?.finish?.();
+      this._dl = null;
       if (!this._refTried) { this._refTried = true; await this._loadRef(targetPos); }
-      if (this._abort) return;
+      if (this._abort) { this._dl?.fail?.(); this._dl = null; return; }
       await sdk.startListening({ surah: targetPos.sourate, ayah: { number: targetPos.aya, text }, endOnSilenceMs: this._ref ? 4000 : 1500 });
       if (this._abort) return;
       this._markCard(targetPos);
-      this._closeSheet(); this.showBar(); // ferme la feuille, le bouton flottant apparaît
+      this._closeSheet(); this.showBar();
     } catch (e) {
+      this._dl?.fail?.();
+      this._dl = null;
       this._handleError(e);
     } finally {
       this._syncButtons();
@@ -1082,6 +1085,20 @@ class reciteUI {
     const box = UIKit.miniOverlay("reciteSummaryOverlay");
     const wrap = UIKit.el("div", "recite-sum");
     wrap.append(UIKit.el("div", "recite-sum-pct" + (pct >= 85 ? "" : pct >= 60 ? " mid" : " low"), `${pct}%`));
+
+    if (this._range) {
+      const surahName =
+        window.quranReader?.getSurahName?.(this._range.sourate) ||
+        window.quranCalculator?.getSurah?.(this._range.sourate)?.name ||
+        this._range.sourate;
+      wrap.append(
+        UIKit.el(
+          "div",
+          "recite-sum-scope",
+          T("recite.sum_scope", { surah: surahName, from: this._range.from, to: this._range.to })
+        )
+      );
+    }
     const stat = (cls, n, label) => {
       const d = UIKit.el("div", "recite-sum-stat " + cls);
       d.append(UIKit.el("b", "", String(n)), UIKit.el("span", "", label));
@@ -1093,11 +1110,12 @@ class reciteUI {
       stat("err", s.err, "❌\n" + T("recite.words_err"))
     );
     wrap.append(stats);
+    const btns = UIKit.el("div", "recite-sum-btns");
     const btn = (label, fn) => {
       const b = UIKit.el("button", "mem-go", label);
       b.type = "button";
       b.onclick = () => { box.close(); fn(); };
-      wrap.append(b);
+      btns.append(b);
     };
     if (s.firstErr) {
       const [sr, ay] = s.firstErr.split(":").map(Number);
@@ -1105,6 +1123,7 @@ class reciteUI {
     }
     const r = this._range;
     if (r) btn(T("recite.again"), () => this.startRecitation({ sourate: r.sourate, aya: r.from }));
+    wrap.append(btns);
     box.body.replaceChildren(wrap);
     box.open(title);
   }
@@ -1171,9 +1190,8 @@ class reciteUI {
         <button type="button" class="recite-bar-mic" data-act="mic" aria-label="${T("recite.mic")}">${reciteIcon("mic", 30)}</button>
         <div class="recite-bar-side">
           ${btn("pause", "", "")}
-     
-                    ${btn("options", reciteAudioIcon("options"), T("recite.options"))}
-
+          ${btn("repeat", reciteIcon("repeat"), T("recite.help_repeat"))}
+          ${btn("options", reciteAudioIcon("options"), T("recite.options"))}
         </div>
       </div>`;
     bar.addEventListener("click", (e) => {
@@ -1184,7 +1202,11 @@ class reciteUI {
         if (this._run) this.pauseRecitation();
         else if (this._paused) this.resumeRecitation();
         else this.startRecitation();
-      } else if (act === "stop") this.stopRecitation();
+      } else if (act === "repeat") {
+        const p = this._run?.pos || this._paused?.pos;
+        if (p) this.repeatVerse(p);
+      }
+      else if (act === "stop") this.stopRecitation();
       else if (act === "hide") { this._collapsed = true; this._syncBar(); }
       else if (act === "options") this.showOptions();
       else if (act === "eye") this._toggleHide();
@@ -1315,10 +1337,83 @@ class reciteUI {
           this._saveOpt({ hiding: on });
           this._syncBar();
         }),
+        UIKit.navRow("❓ " + T("recite.help_title"), () => {
+          box.close();
+          this._openHelp();
+        }),
       );
     };
     draw();
     box.open(T("recite.options"));
+  }
+
+  // Mini-overlay de téléchargement du modèle (1 seule ligne : le modèle, pas le texte)
+  _showDownload(onDone = null) {
+    const box = UIKit.miniOverlay("reciteDownloadOverlay");
+    const T = (k, f) => this._tr(k, f);
+    let finished = false;
+
+    const wrap = UIKit.el("div", "recite-dl");
+    const spinner = UIKit.el("div", "recite-dl-spinner");
+    const model = UIKit.el("div", "recite-dl-model", T("recite.dl_model"));
+    const pct = UIKit.el("div", "recite-dl-pct", T("recite.dl_progress", { pct: 0 }));
+    const bar = UIKit.el("div", "recite-dl-bar");
+    const fill = UIKit.el("div", "recite-dl-fill");
+    bar.appendChild(fill);
+    const note = UIKit.el("div", "recite-dl-note", T("recite.help_download"));
+
+    wrap.append(spinner, model, pct, bar, note);
+    box.body.replaceChildren(wrap);
+    box.open(T("recite.dl_title"));
+
+    const update = (p) => {
+      if (finished) return;
+      const v = Math.max(0, Math.min(100, Math.round(p)));
+      pct.textContent = T("recite.dl_progress", { pct: v });
+      fill.style.width = v + "%";
+    };
+
+    const onProgress = (e) => {
+      const { done, total } = e.detail || {};
+      if (total > 0) update((done / total) * 100);
+    };
+    window.addEventListener("quranlab:progress", onProgress);
+
+    const cleanup = () => {
+      window.removeEventListener("quranlab:progress", onProgress);
+      finished = true;
+    };
+
+    const finish = () => {
+      if (finished) return;
+      cleanup();
+      // état final : ✅ + bouton تعليمات
+      wrap.replaceChildren();
+      const ok = UIKit.el("div", "recite-dl-ready", T("recite.dl_ready"));
+      const btn = UIKit.el("button", "mem-go recite-dl-help-btn", T("recite.help_title"));
+      btn.type = "button";
+      btn.addEventListener("click", () => {
+        box.close();
+        this._openHelp();
+      });
+      wrap.append(ok, btn);
+      onDone?.();
+    };
+
+    const fail = () => {
+      if (finished) return;
+      cleanup();
+      box.close();
+      UIKit.toast("toasts.no_connection");
+    };
+
+    // si déjà prêt (ready reçu avant l'ouverture), on affiche directement l'état final
+    if (window.TahfizSDK?.getStatus?.().isReady) {
+      finish();
+      return { finish, fail };
+    }
+
+    return { finish, fail };
   }
 
   _openHelp() {
@@ -1331,14 +1426,16 @@ class reciteUI {
       ["🔴", T("recite.help_err")],
       ["👆", T("recite.help_fix")],
       [reciteIcon("eyeOff"), T("recite.help_hide")],
-      [reciteAudioIcon("pause"), T("recite.help_pause")],
+      [reciteAudioIcon("pause") + reciteAudioIcon("stop"), T("recite.help_pause")],
+      [reciteIcon("repeat"), T("recite.help_repeat")],
+      ["", T("recite.help_reset")],
       ["⚠️", T("recite.help_warn")],
     ];
     box.body.replaceChildren(
       ...rows.map(([icon, text]) => {
         const row = UIKit.el("div", "recite-help-row");
         const ico = UIKit.el("span", "recite-help-ico");
-        ico.innerHTML = icon;
+        ico.innerHTML = icon || "&#160;"; // espace insécable pour garder l'alignement
         row.append(ico, UIKit.el("span", "", text));
         return row;
       }),
