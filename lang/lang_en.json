@@ -88,7 +88,7 @@
       "title": "🧠 Repeat & memorize"
     },
     "tajweed_recite": {
-      "title": "🎙️ Recitation"
+      "title": "🗣️ Recitation"
     },
     "settings": {
       "title": "⚙️ Settings"
@@ -194,8 +194,8 @@
     "reciter": "Reciter",
     "choose_reciter": "Choose a reciter",
     "reciters_favorites": "⭐ Favorite reciters",
-    "reciters_all": "🎤 All reciters",
-    "rawiya_hafs": "🎤 Riwayah Hafs (online)",
+    "reciters_all": "🎙️ All reciters",
+    "rawiya_hafs": "🎙️ Riwayah Hafs (online)",
     "open_player": "Open player",
     "sleep_title": "Timer",
     "sleep_off": "Off",
@@ -369,7 +369,7 @@
     "bookmark_moved": "♻️ Bookmark moved from {from} to {to}",
     "bookmark_move_failed": "❌ Failed to move",
     "audio_error": "❌ Audio error",
-    "audio_switching": "🎤 Switching to: {name}",
+    "audio_switching": "🎙️ Switching to: {name}",
     "download_failed": "❌ Download failed",
     "delete_failed": "❌ Deletion failed",
     "import_success": "✅ Import successful",

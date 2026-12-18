@@ -3001,6 +3001,73 @@
     max-width: none;
   }
 
+  /* Fenêtre d'erreur de mot */
+  .recite-word-err {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: var(--space-sm) 0;
+  }
+
+  .recite-word-err-title {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--error);
+    text-align: center;
+  }
+
+  .recite-word-err-desc {
+    font-size: var(--text-sm);
+    color: var(--text-light);
+    line-height: 1.7;
+    text-align: center;
+  }
+
+  .recite-word-err-cmp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    background: var(--surface-alt);
+    border-radius: var(--radius-md);
+    border: var(--border-default);
+  }
+
+  .recite-word-err-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+    min-width: 0;
+  }
+
+  .recite-word-err-label {
+    font-size: var(--text-sm);
+    color: var(--text-light);
+    font-weight: 600;
+  }
+
+  .recite-word-err-value {
+    font-family: var(--font-quran-arabic) !important;
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--text);
+    text-align: center;
+    direction: rtl;
+  }
+
+  .recite-word-err-arrow {
+    font-size: var(--text-lg);
+    color: var(--text-lighter);
+    flex-shrink: 0;
+  }
+
+  .recite-word-err-retry {
+    margin-top: var(--space-sm);
+  }
+
   /* Aide */
   .recite-help-row {
     display: flex;

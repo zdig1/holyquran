@@ -379,6 +379,7 @@ class reciteUI {
     this._done = new Set();
     this._bound = false;
     this._dl = null;
+    this._tokenNames = null;
   }
 
   _bindSdk() {
@@ -415,6 +416,10 @@ class reciteUI {
 
   _handleChunk(chunk) {
     if (!chunk) return;
+    if (!this._tokenNames) this._tokenNames = new Map();
+    (chunk.tokens || []).forEach((t) => {
+      if (t.id != null && t.name) this._tokenNames.set(t.id, t.name);
+    });
     if (this._abort) return;
     if (chunk.text && this.elements.heardEl) this.elements.heardEl.textContent = chunk.text;
     const run = this._run;
@@ -848,7 +853,7 @@ class reciteUI {
     return words.filter((w) => w.letters).map((w) => w.r);
   }
 
-  _paintVerse(pos, status, cur) {
+  _paintVerse(pos, status, cur, lastAll = null) {
     if (!window.CSS?.highlights || typeof Highlight === "undefined") {
       if (!this._hlWarned) { this._hlWarned = true; this._pushNotification("ℹ️ CSS highlights non supporté"); }
       return;
@@ -859,7 +864,7 @@ class reciteUI {
       this._painted = new Map();
     }
     const key = `${pos.sourate}:${pos.aya}`;
-    this._vstat?.set(key, { status, cur });
+    this._vstat?.set(key, { status, cur, lastAll });
     (this._painted.get(key) || []).forEach(([k, r]) => this._hl[k].delete(r));
     this._painted.set(key, []);
     const info = this._ref?.words?.[pos.aya];
@@ -889,7 +894,7 @@ class reciteUI {
     const info = this._ref?.words?.[pos.aya];
     if (!exp || !info || !run.lastAll) return;
     const a = this._align(run.lastAll.slice(start), exp, "end");
-    this._paintVerse(pos, this._judge(a.lab, info, exp.length, true).status, -1);
+    this._paintVerse(pos, this._judge(a.lab, info, exp.length, true).status, -1, run.lastAll);
   }
 
   // Appelée à chaque morceau d'audio : fait défiler dès que le verset est fini + surligne les mots
@@ -918,7 +923,7 @@ class reciteUI {
     if (exp && info) {
       const b = this._align(sAll.slice(run.consumed), exp);
       const { status, cur } = this._judge(b.lab, info, b.j, false);
-      this._paintVerse(run.pos, status, cur);
+      this._paintVerse(run.pos, status, cur, all);
     }
     this.lastNotification = `${run.pos.sourate}:${run.pos.aya} · ${Math.round((run.progress || 0) * 100)}%`;
   }
@@ -964,7 +969,7 @@ class reciteUI {
     }
   }
 
-  // Toucher un mot rouge = le valider (faux rouge) ; le retoucher annule
+  // Toucher un mot rouge = ouvrir la fenêtre d'erreur
   _onWordTap(e) {
     if (this._run || !this._vstat?.size) return;
     const card = e.target.closest?.(".verse-origine")?.closest(".verse-card");
@@ -973,17 +978,86 @@ class reciteUI {
     const key = `${pos.sourate}:${pos.aya}`;
     const v = this._vstat.get(key);
     if (!v) return;
-    const idx = this._wordRanges(card).findIndex((r) => [...r.getClientRects()].some((b) =>
-      e.clientX >= b.left - 2 && e.clientX <= b.right + 2 && e.clientY >= b.top - 6 && e.clientY <= b.bottom + 6));
-    if (idx < 0) return;
-    const fixed = v.fixed || new Set();
-    if (v.status[idx] === "err") { v.status[idx] = "ok"; fixed.add(idx); }
-    else if (fixed.has(idx)) { v.status[idx] = "err"; fixed.delete(idx); }
-    else return;
-    this._paintVerse(pos, v.status, v.cur);
-    this._vstat.get(key).fixed = fixed;
+
+    const ranges = this._wordRanges(card);
+    const idx = ranges.findIndex((r) =>
+      [...r.getClientRects()].some(
+        (b) =>
+          e.clientX >= b.left - 2 &&
+          e.clientX <= b.right + 2 &&
+          e.clientY >= b.top - 6 &&
+          e.clientY <= b.bottom + 6
+      )
+    );
+    if (idx < 0 || v.status[idx] !== "err") return;
+
     e.stopPropagation();
-    UIKit.toast("recite.fixed", { n: this._summary().err });
+    this._showWordError(pos, idx);
+  }
+
+  _showWordError(pos, wordIndex) {
+    const T = (k, f) => this._tr(k, f);
+    const box = UIKit.miniOverlay("reciteWordOverlay");
+
+    // Le mot attendu : le texte arabe du mot dans la carte
+    const card = this._cardOf(pos);
+    const ranges = card ? this._wordRanges(card) : [];
+    const expected = ranges[wordIndex] ? ranges[wordIndex].toString() : "";
+
+    // Le mot entendu : ids de sons → noms
+    let heard = "—";
+    try {
+      const ref = this._ref;
+      const info = ref?.words?.[pos.aya];
+      const key = `${pos.sourate}:${pos.aya}`;
+      const v = this._vstat?.get(key);
+      const lastAll = v?.lastAll || [];
+      if (info && this._tokenNames && lastAll.length) {
+        const span = info.span[wordIndex]; // [s, e] (1-indexé)
+        if (span) {
+          const [s, e] = span;
+          const ids = lastAll.slice(s - 1, e);
+          if (ids.length) {
+            heard = ids.map((id) => this._tokenNames.get?.(id) || "").filter(Boolean).join(" ");
+          }
+        }
+      }
+    } catch { /* ignoré */ }
+    if (!heard) heard = "—";
+
+    const wrap = UIKit.el("div", "recite-word-err");
+
+    const title = UIKit.el("div", "recite-word-err-title", T("recite.word_err_title"));
+    wrap.appendChild(title);
+
+    const desc = UIKit.el("div", "recite-word-err-desc", T("recite.word_err_desc"));
+    wrap.appendChild(desc);
+
+    const cmp = UIKit.el("div", "recite-word-err-cmp");
+    const left = UIKit.el("div", "recite-word-err-col");
+    left.append(
+      UIKit.el("div", "recite-word-err-label", T("recite.word_err_expected")),
+      UIKit.el("div", "recite-word-err-value", expected)
+    );
+    const arrow = UIKit.el("div", "recite-word-err-arrow", "←");
+    const right = UIKit.el("div", "recite-word-err-col");
+    right.append(
+      UIKit.el("div", "recite-word-err-label", T("recite.word_err_heard")),
+      UIKit.el("div", "recite-word-err-value", heard)
+    );
+    cmp.append(left, arrow, right);
+    wrap.appendChild(cmp);
+
+    const retryBtn = UIKit.el("button", "mem-go recite-word-err-retry", T("recite.word_err_retry"));
+    retryBtn.type = "button";
+    retryBtn.addEventListener("click", () => {
+      box.close();
+      this.repeatVerse(pos);
+    });
+    wrap.appendChild(retryBtn);
+
+    box.body.replaceChildren(wrap);
+    box.open(T("recite.word_err_title"));
   }
 
   // Verdict du modèle : un mot est rouge s'il dépasse le seuil de la sévérité, ou s'il n'a pas été dit
@@ -1215,7 +1289,7 @@ class reciteUI {
     const fab = UIKit.el("button", "audio-fab recite-audio-fab hidden");
     fab.type = "button";
     fab.id = "reciteFab";
-    fab.innerHTML = '<span class="audio-fab-icon">🎙️</span><span class="audio-fab-indicator"></span>';
+    fab.innerHTML = '<span class="audio-fab-icon">🗣️</span><span class="audio-fab-indicator"></span>';
     fab.addEventListener("click", () => { this._collapsed = false; this._syncBar(); });
 
     (document.getElementById("app") || document.body).append(bar, fab);
@@ -1458,7 +1532,7 @@ class reciteUI {
     });
     this._vstat?.forEach((v, key) => {
       const [s, a] = key.split(":").map(Number);
-      this._paintVerse({ sourate: s, aya: a }, v.status, v.cur);
+      this._paintVerse({ sourate: s, aya: a }, v.status, v.cur, v.lastAll);
     });
     const p = this._run?.pos || this._paused?.pos;
     if (withCursor && p) {

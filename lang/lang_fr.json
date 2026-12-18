@@ -88,7 +88,7 @@
       "title": "🧠 Répéter et mémoriser"
     },
     "tajweed_recite": {
-      "title": "🎙️ Récitation"
+      "title": "🗣️ Récitation"
     },
     "settings": {
       "title": "⚙️ Paramètres"
@@ -194,8 +194,8 @@
     "reciter": "Récitant",
     "choose_reciter": "Choisir un récitant",
     "reciters_favorites": "⭐ Récitants favoris",
-    "reciters_all": "🎤 Tous les récitants",
-    "rawiya_hafs": "🎤 Riwaya de Hafs (en ligne)",
+    "reciters_all": "🎙️ Tous les récitants",
+    "rawiya_hafs": "🎙️ Riwaya de Hafs (en ligne)",
     "open_player": "Ouvrir le lecteur",
     "sleep_title": "Minuterie",
     "sleep_off": "Désactivée",
@@ -369,7 +369,7 @@
     "bookmark_moved": "♻️ Favori déplacé de {from} vers {to}",
     "bookmark_move_failed": "❌ Échec du déplacement",
     "audio_error": "❌ Erreur audio",
-    "audio_switching": "� Passage à : {name}",
+    "audio_switching": "🎙️ Passage à : {name}",
     "download_failed": "❌ Échec du téléchargement",
     "delete_failed": "❌ Échec de la suppression",
     "import_success": "✅ Importation réussie",
