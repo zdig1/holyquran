@@ -37,7 +37,7 @@
 
 | Reading | Recitation | Statistics |
 |---|---|---|
-| ![Reading](images/h2.webp) | ![Recitation](images/h4.webp) | ![Statistics](images/h3.webp) |
+| ![Reading](https://quran-58c7cd.gitlab.io/images/h2.webp) | ![Recitation](https://quran-58c7cd.gitlab.io/images/h4.webp) | ![Statistics](https://quran-58c7cd.gitlab.io/images/h3.webp) |
 
 ## 🎤 AI recitation check — how it works
 
