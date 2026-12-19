@@ -1,8 +1,4 @@
-Voici **uniquement** le fichier `CONTRIBUTING.md`, propre, prêt à copier-coller.
 
----
-
-```markdown
 # Contributing to Holy Quran
 
 Thanks for your interest in improving Holy Quran! This document explains how to report issues, propose changes and submit pull requests.
