@@ -1,45 +1,41 @@
 # Contributing to Holy Quran
 
-Contributions are welcome to help improve Holy Quran.
+Thanks for your interest in improving Holy Quran! This document explains how to report issues, propose changes and submit pull requests.
 
-## How to Contribute
+## 🐛 Reporting bugs
 
-You can contribute by:
+Before opening a new issue, please:
 
-- Reporting bugs and technical issues.
-- Suggesting new features and improvements.
-- Improving documentation and translations.
-- Submitting code changes and bug fixes.
+1. **Search existing issues** — your bug may already be reported.
+2. **Check the latest release** — it may already be fixed.
+3. **Reproduce the bug** on the latest version (PWA or APK).
 
-## Reporting Bugs
+When opening an issue, include:
 
-Please open a GitHub issue and include:
+- **Environment**: Android version / browser + version, device model.
+- **Steps to reproduce**: what you did, what you expected, what happened.
+- **Screenshots or screen recording** if relevant.
+- **Console logs** if possible (for PWA: DevTools → Console).
+- **App version** (visible in *About*).
 
-- A clear description of the problem.
-- Steps to reproduce it.
-- The affected application version.
-- Screenshots, if relevant.
+### Issue templates (suggested)
 
-## Submitting Changes
+- 🐞 **Bug report** — what broke, how to reproduce.
+- ✨ **Feature request** — what you want, why it matters.
+- 🌍 **Translation / tafsir** — language, source, license.
+- 🎨 **UI / UX** — screenshot + suggestion.
 
-1. Fork the repository.
-2. Create a branch for your changes.
-3. Make your modifications.
-4. Test your changes.
-5. Submit a pull request with a clear description.
+## 💡 Proposing changes
 
-## Code Guidelines
+For **small fixes** (typos, CSS tweaks, small bugs): open a pull request directly.
 
-- Keep the code clear and maintainable.
-- Avoid unnecessary dependencies.
-- Preserve offline functionality whenever possible.
-- Maintain compatibility with supported browsers and Android devices.
-- Do not modify Quranic text or translations without verifying their accuracy and licensing.
+For **larger changes** (new features, refactors, new translations/tafsirs): **open an issue first** to discuss the approach. This avoids wasted work and ensures the change fits the project's direction.
 
-## Third-Party Resources
+## 🔧 Development setup
 
-Any contribution involving Quranic text, translations, audio recordings, fonts or other external resources must respect their respective licenses and copyrights.
+### PWA (web)
 
-## Thank You
-
-Thank you for contributing to Holy Quran.
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/zdig1/holyquran.git
+   cd holyquran
