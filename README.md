@@ -1,43 +1,88 @@
 # Holy Quran
 
-A comprehensive Quran application designed for reading, understanding, listening to and memorizing the Holy Quran.
+**The Quran app that listens to you.** Read aloud and get word-by-word feedback, track your progress, and listen offline — free, no ads.
 
-Holy Quran offers a text-based Quran reading experience with multilingual translations, transliteration, explanations, audio recitations and memorization tools.
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![Platform: Android](https://img.shields.io/badge/Platform-Android-green.svg)](https://apkpure.com/p/com.gdz.holyquran)
+[![PWA](https://img.shields.io/badge/PWA-ready-purple.svg)](https://quran-58c7cd.gitlab.io/holyquran.html)
+[![UI languages: 26](https://img.shields.io/badge/UI%20languages-26-orange.svg)](#features)
+[![Translations: 25+](https://img.shields.io/badge/Translations-25%2B-teal.svg)](#features)
+
+🌐 **Website**: https://quran-58c7cd.gitlab.io/holyquran.html
+📥 **Android APK**: https://apkpure.com/p/com.gdz.holyquran
+
+---
+
+## ✨ Highlights
+
+- 🎤 **AI recitation check** — read aloud; get word-by-word feedback (green/red), a % summary and a review of mistakes. Powered by an on-device model.
+- 📊 **Complete reading statistics** — hizb/rub3 progress, khatma, daily goals, streaks and reading time. Rarely found in Quran apps.
+- 🎧 **Offline audio** — download a surah and listen without connection, 40+ reciters.
+- 🧠 **Memorization mode** — loop a verse, a range or a whole surah with passes, pauses and speed control.
 
 ## Features
 
-- Complete Quran in Arabic text.
-- 26 translations.
-- Transliteration and explanations.
-- Audio recitations from more than 40 reciters.
-- Quran search.
-- Memorization mode.
-- AI-powered recitation checking.
-- Tajweed color coding.
-- Reading statistics and Khatma tracking.
-- Multilingual interface.
-- Offline reading support.
+- Complete Quran in Arabic text
+- 25+ translations, tafsir and transliteration
+- Audio recitations from 40+ reciters
+- Quran search (Arabic text with/without diacritics, translations, transliteration)
+- Tajweed color coding
+- 26 UI languages
+- Bookmarks, pinned surahs, sajda markers, go to verse
+- Light / dark / sepia themes, adjustable text size
+- Export / import your data
+- Offline reading support
 
-## Platforms
+## 📸 Screenshots
 
-- Progressive Web App (PWA).
-- Android application.
+| Reading | Recitation | Statistics |
+|---|---|---|
+| ![Reading](https://quran-58c7cd.gitlab.io/images/h2.webp) | ![Recitation](https://quran-58c7cd.gitlab.io/images/h4.webp) | ![Statistics](https://quran-58c7cd.gitlab.io/images/h3.webp) |
 
-## Project Website
+## 🎤 AI recitation check — how it works
 
-https://quran-58c7cd.gitlab.io/holyquran.html
+1. **Download once** — the on-device model (one-time, requires a connection).
+2. **Read aloud** — the app recognizes each word.
+3. **Get feedback** — green/red words, % summary, review of mistakes.
+4. **Works offline** after the first download.
 
-## Source Code
+## 📦 Installation
 
-This repository contains the PWA source code, based on the `www` directory of the original application.
+### Android (APK)
 
-## Installation
+1. Download the APK from [APKPure](https://apkpure.com/p/com.gdz.holyquran) or [GitHub Releases](https://github.com/zdig1/holyquran/releases/latest).
+2. Allow installation from unknown sources if prompted.
+3. Install and open.
 
-Open the project website in a compatible browser and install the PWA using the browser's installation option.
+### Progressive Web App (PWA)
 
-## License
+1. Open https://quran-58c7cd.gitlab.io/holyquran.html in a compatible browser (Chrome, Edge, …).
+2. Use the browser's **Install app** option (menu → *Install app* / *Add to Home screen*).
 
-See the LICENSE file for licensing information.
+## 🔒 Privacy
+
+- No account, no ads.
+- Your bookmarks, settings and statistics stay on your device.
+- **Microphone**: only used during AI recitation sessions; audio is processed on-device and not stored.
+
+## 🛠️ Tech stack
+
+- Vanilla JavaScript (no framework), modular (`core.js`, `loader.js`, `reader-versets.js`, `quranlab.js`, …).
+- CSS with custom properties, themes (light / dark / sepia).
+- IndexedDB for offline data, `localStorage` for settings.
+- Cordova plugin for AI recitation (`CordovaQuranLab`, QuranLab.ai).
+
+## 🤝 Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## 🔐 Security
+
+See [SECURITY.md](SECURITY.md).
+
+## 📄 License
+
+GNU General Public License v3 — see [LICENSE](LICENSE).
 
 ## Disclaimer
 
