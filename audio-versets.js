@@ -141,6 +141,7 @@ class QuranAudioPlayer {
 
     this.elements = {};
     this.overlayElements = {};
+    this.offline = window.offlineAudio;
   }
 
   // ---------- Getters ----------
@@ -233,6 +234,8 @@ class QuranAudioPlayer {
 
     this._applyRate();
     document.addEventListener("deviceready", () => this._initMusicControls(), { once: true });
+    window.addEventListener("offlineaudio:change", () => this._updateOfflineUI());
+    window.addEventListener("offlineaudio:progress", () => this._updateOfflineUI());
     return this;
   }
 
@@ -402,15 +405,29 @@ class QuranAudioPlayer {
   }
 
   _play() {
-    if (!navigator.onLine) {
+    // Hors ligne autorisé si la sourate/verset est en cache local
+    const rec = this.reciter?.id;
+    const hasLocal = rec && this.offline?.has(rec, this.currentSurah, this.currentAyah);
+    if (!navigator.onLine && !hasLocal) {
       this._notifyError("no_connection");
       return;
     }
     this._playCurrentAyah();
   }
 
-  _playCurrentAyah() {
-    const url = this._buildAyahUrl(this.currentSurah, this.currentAyah);
+  async _resolveSrc(surah, ayah) {
+    const rec = this.reciter?.id;
+    if (rec && this.offline) {
+      try {
+        const local = await this.offline.getUrl(rec, surah, ayah);
+        if (local) return local;
+      } catch { /* ignoré */ }
+    }
+    return this._buildAyahUrl(surah, ayah);
+  }
+
+  async _playCurrentAyah() {
+    const url = await this._resolveSrc(this.currentSurah, this.currentAyah);
     const other = this._otherAudio;
 
     if (other.src === url && other.readyState >= 2) {
@@ -429,22 +446,23 @@ class QuranAudioPlayer {
 
     this.isPlaying = true;
     this.isStopped = false;
-    if (window.recite?.isActive) window.recite.stopRecitation(); // l'audio démarre : la récitation s'arrête
+    if (window.recite?.isActive) window.recite.stopRecitation();
     this._pendingPos = null;
     this._preloadNext();
     this._syncReaderHighlight();
     this._app?.updateCurrentPosition(this.currentSurah, this.currentAyah);
     this._updateUI();
     this._updateMediaNotification();
+    this._updateOfflineUI();
   }
 
-  _preloadNext() {
+  async _preloadNext() {
     if (this.mode === "single" || this.repeatMode === 1) return;
     if (this._mem && this._memNext()?.kind === "verse") return;
     const next = this._nextPosition(true);
     if (!next) return;
     const buffer = this._otherAudio;
-    const url = this._buildAyahUrl(next.s, next.a);
+    const url = await this._resolveSrc(next.s, next.a);
     if (buffer.src !== url) {
       buffer.src = url;
       buffer.load();
@@ -589,10 +607,17 @@ class QuranAudioPlayer {
     this._updateMediaNotification();
   }
 
-  _resume() {
+  async _resume() {
     if (this._mem?.waiting) {
       this.isPlaying = true;
       this._memPlayTarget();
+      return;
+    }
+    // Si online → reprendre tel quel ; si offline → re-résoudre l'URL (blob possible)
+    const rec = this.reciter?.id;
+    const hasLocal = rec && this.offline?.has(rec, this.currentSurah, this.currentAyah);
+    if (!navigator.onLine && !hasLocal) {
+      this._notifyError("no_connection");
       return;
     }
     this._startPlayback();
@@ -1152,6 +1177,7 @@ class QuranAudioPlayer {
     else {
       this._updateUI();
       this._updateMediaNotification();
+      this._updateOfflineUI();
     }
   }
 
@@ -1250,7 +1276,7 @@ class QuranAudioPlayer {
     };
 
     box.body.replaceChildren(...this._reciterListNodes(makeRow));
-    box.open(`� ${UIKit.t("audio.choose_reciter")}`);
+    box.open(`${UIKit.t("audio.choose_reciter")}`);
 
     afterRender(() => {
       const selected = box.body.querySelector(".reciter-picker-row.selected");
@@ -1520,10 +1546,13 @@ class QuranAudioPlayer {
           <div id="memBox" class="audio-mem-display" style="display:none;"></div>
           </div>
 
-        <div class="audio-sleep-row">
+        <div class="audio-offline-row">
           <button type="button" class="audio-sleep-pill" id="sleepBtn">${audioIcon("sleep", 18)}<span id="sleepBtnLabel"></span></button>
-        </div>
-      </div>`;
+          <button type="button" class="audio-sleep-pill" id="offlineBtn">
+            <span id="offlineBtnLabel">⬇️ ${tt("audio.download_surah")}</span>
+          </button>
+          <button type="button" class="audio-sleep-pill" id="offlineManageBtn" aria-label="${tt("audio.manage_downloads")}">📥</button>
+        </div>`;
   }
 
   attachOverlayEvents(contentEl) {
@@ -1566,7 +1595,8 @@ class QuranAudioPlayer {
         this._chooseStart(surah, val);
       });
     });
-
+    $("offlineBtn")?.addEventListener("click", () => this._onOfflineClick());
+    $("offlineManageBtn")?.addEventListener("click", () => this.offline?.openManager());
     this._syncOverlayUI();
   }
 
@@ -1635,9 +1665,60 @@ class QuranAudioPlayer {
     this._updateMemBox();
     this._updateSleepPill();
     this._updateProgress(true);
+    this._updateOfflineUI();
   }
 
   // ---------- Music controls (Cordova) ----------
+  // ---------- Hors ligne ----------
+
+  _surahOfflineState() {
+    const rec = this.reciter?.id;
+    const s = this.currentSurah;
+    const count = UIKit.totalAyahsOf(s);
+    if (!rec || !s || !count || !this.offline) return null;
+    const list = this.offline.surahList(s, count);
+    return { rec, s, list, ...this.offline.status(rec, list) };
+  }
+
+  async _onOfflineClick() {
+    const off = this.offline;
+    if (!off) return;
+    if (off.job) {
+      off.cancel();
+      return;
+    }
+    const st = this._surahOfflineState();
+    if (!st) return;
+
+    if (st.have === st.total && st.manual === st.total) {
+      if (await UIKit.confirm(UIKit.t("audio.confirm_delete_download"))) off.removeSurah(st.rec, st.s);
+      return;
+    }
+    if (st.missing.length && !navigator.onLine) {
+      window.quranApp?.showToast(UIKit.t("toasts.no_connection"));
+      return;
+    }
+    const res = await off.download(st.rec, st.list, "manual");
+    off.toastResult(res);
+  }
+
+  _updateOfflineUI() {
+    const label = document.getElementById("offlineBtnLabel");
+    if (!label || !this.offline) return;
+    const btn = document.getElementById("offlineBtn");
+    const job = this.offline.job;
+    btn?.classList.toggle("is-progress", !!job);
+    if (job) {
+      label.textContent = `⏸ ${job.done} / ${job.total}`;
+      btn?.style.setProperty("--p", `${job.total ? Math.round((job.done / job.total) * 100) : 0}%`);
+      return;
+    }
+    const st = this._surahOfflineState();
+    if (!st || st.have === 0) label.textContent = `⬇️ ${UIKit.t("audio.download_surah")}`;
+    else if (st.have < st.total) label.textContent = `⬇️ ${UIKit.t("audio.download_resume")} (${st.have} / ${st.total})`;
+    else if (st.manual < st.total) label.textContent = `📌 ${UIKit.t("audio.download_pin")}`;
+    else label.textContent = `✅ ${UIKit.t("audio.downloaded_delete")}`;
+  }
 
   _initMusicControls() {
     if (this._musicControlsInitDone && this._musicControlsReady) return;

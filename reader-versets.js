@@ -13,8 +13,6 @@ const VERSE_AUDIO_ICONS = {
   pause:
     '<svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true"><rect x="7" y="6" width="3" height="12"/><rect x="14" y="6" width="3" height="12"/></svg>',
 };
-const VERSE_RECITE_ICON =
-  '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>';
 const bookmarkIcon = (on) => (on ? "⭐" : "🔖");
 
 // ---------- Constantes Tajweed ----------
@@ -611,7 +609,7 @@ class QuranReader {
     );
     // 4. Réciter  🎙
     actions.appendChild(
-      this._actionButton("verse-recite-btn", VERSE_RECITE_ICON, "verse.recite_aria", () =>
+      this._actionButton("verse-recite-btn",  "🎤", "verse.recite_aria", () =>
         window.recite?.startVerse(verset.s, verset.a),
       ),
     );

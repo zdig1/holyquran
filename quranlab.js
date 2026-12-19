@@ -1289,7 +1289,7 @@ class reciteUI {
     const fab = UIKit.el("button", "audio-fab recite-audio-fab hidden");
     fab.type = "button";
     fab.id = "reciteFab";
-    fab.innerHTML = '<span class="audio-fab-icon">🗣️</span><span class="audio-fab-indicator"></span>';
+    fab.innerHTML = '<span class="audio-fab-icon">🎤</span><span class="audio-fab-indicator"></span>';
     fab.addEventListener("click", () => { this._collapsed = false; this._syncBar(); });
 
     (document.getElementById("app") || document.body).append(bar, fab);

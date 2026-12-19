@@ -18,6 +18,7 @@
     "./settings-h.js",
     "./download-manager.js",
     "./search.js",
+    "./audio-offline-h.js",
     "./audio-versets.js",
     "./stats-h.js",
     "./quranlab.js",

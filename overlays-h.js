@@ -15,6 +15,7 @@ const OVERLAY_CONFIG = {
   tafsir: { element: "tafsirOverlay", closeBtn: "closeTafsirBtn", content: "tafsirContent" },
   audio: { element: "audioOverlay", closeBtn: "closeAudioOverlayBtn", content: "audioOverlayContent" },
   memorize: { element: "memorizeOverlay", closeBtn: "closeMemorizeBtn", content: "memorizeContent" },
+  offline: { element: "offlineOverlay", closeBtn: "closeOfflineBtn", content: "offlineContent" },
   recite: { element: "reciteOverlay", closeBtn: "closereciteBtn", content: "reciteContent" },
   settings: { element: "settingsOverlay", closeBtn: "closeSettingsBtn", content: "settingsContent" },
   about: { element: "aboutOverlay", closeBtn: "closeAboutBtn", content: "aboutContent" },
@@ -183,6 +184,13 @@ class OverlayManager {
 
     for (const [id, action] of Object.entries(actions)) this.elements[id]?.addEventListener("click", action);
     this.elements.headerDisplayBtn?.addEventListener("click", () => this._showDisplayMenu());
+    const surahSearch = document.getElementById("surahSearchInput");
+    if (surahSearch) {
+      surahSearch.addEventListener("input", () => this._filterSurahs(surahSearch.value));
+      surahSearch.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") surahSearch.blur();
+      });
+    }
     if (this._globalBound) return;
     this._globalBound = true;
     window.addEventListener(APP_EVENTS.bookmarkChanged, () => this._refreshActiveListOverlay());
@@ -336,6 +344,8 @@ class OverlayManager {
 
   async showSurahs() {
     await this._ensureNames();
+    const search = document.getElementById("surahSearchInput");
+    if (search) search.value = "";
     this._open("surahs", () => this.renderSurahsList());
   }
 
@@ -503,6 +513,54 @@ class OverlayManager {
     if (scrollToCurrent && el) {
       requestAnimationFrame(() => el.scrollIntoView({ block: "center", behavior: "auto" }));
     }
+    // Ré-applique le filtre en cours (ex. : après un toggle d'épingle)
+    this._filterSurahs(document.getElementById("surahSearchInput")?.value || "");
+  }
+
+  // Filtre la liste des sourates selon la saisie (numéro ou nom normalisé)
+  _filterSurahs(raw = "") {
+    const container = this.overlays.surahs?.content;
+    const calc = window.quranCalculator;
+    if (!container || !calc) return;
+
+    // Normalise : diacritiques retirés, préfixe "سوره" retiré, chiffres arabes → latins
+    const norm = (txt) => {
+      const stripped = UIKit.stripArabic(String(txt ?? "").toLowerCase());
+      return stripped.replace(/^سوره\s+/, "").trim();
+    };
+
+    // Chiffres arabes/indiens → latins
+    const toLatin = (s) =>
+      String(s).replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 1632));
+
+    const q = norm(toLatin(raw));
+    const isNumber = /^\d+$/.test(q);
+
+    let shown = 0;
+    container.querySelectorAll('.item-container[data-type="surah"]').forEach((el) => {
+      const id = Number(el.dataset.id);
+      const ok =
+        !q ||
+        (isNumber
+          ? String(id).startsWith(String(Number(q)))
+          : norm(calc.getSurah(id)?.name || "").includes(q));
+      el.style.display = ok ? "" : "none";
+      if (ok && el.closest(".surah-section-all")) shown++;
+    });
+
+    // Masque la section épinglée quand on filtre (évite les doublons)
+    const pinned = container.querySelector(".surah-section-pinned");
+    if (pinned) pinned.style.display = q ? "none" : "";
+
+    // Message "aucun résultat"
+    let empty = container.querySelector(".surah-empty");
+    if (!empty) {
+      empty = UIKit.el("div", "surah-empty", UIKit.t("overlays.surahs.no_results"));
+      container.appendChild(empty);
+    }
+    empty.style.display = q && !shown ? "" : "none";
+
+    if (q) container.scrollTop = 0;
   }
 
   // ---------- Juz / Hizb ----------

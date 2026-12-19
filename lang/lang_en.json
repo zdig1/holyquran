@@ -57,8 +57,10 @@
   "overlays": {
     "surahs": {
       "title": "📑 Surahs",
-      "pinned": "📌 Pinned",
-      "all": "📑 All surahs"
+      "pinned": "🌟 Pinned",
+      "all": "📑 All surahs",
+      "search_placeholder": "Search a surah",
+      "no_results": "No results"
     },
     "juz": {
       "title": "📘 Juz & Hizb",
@@ -87,8 +89,11 @@
     "memorize": {
       "title": "🧠 Repeat & memorize"
     },
+    "offline": {
+      "title": "📥 Audio downloads"
+    },
     "tajweed_recite": {
-      "title": "🗣️ Recitation"
+      "title": "🎤 Recitation"
     },
     "settings": {
       "title": "⚙️ Settings"
@@ -203,7 +208,36 @@
     "sleep_on_play": "on playback",
     "sleep_cancelled": "Timer cancelled",
     "sleep_stopped": "Playback stopped by timer",
-    "minutes": "min"
+    "minutes": "min",
+    "download_surah": "Download surah",
+    "download_resume": "Resume",
+    "download_pin": "Pin surah",
+    "downloaded_delete": "Downloaded — delete",
+    "manage_downloads": "Manage downloads",
+    "confirm_delete_download": "Delete this surah's download?",
+    "offline_downloads": "Audio downloads",
+    "offline_empty": "No downloads",
+    "offline_verses": "verses",
+    "offline_usage": "Used by the app: {used} of {total}",
+    "offline_current": "Current",
+    "offline_manual": "Manual",
+    "offline_auto": "Auto",
+    "offline_mixed": "Mixed",
+    "offline_other_surahs": "Download other surahs ({n})",
+    "offline_clear_auto": "Delete auto downloads ({n} verses)",
+    "offline_clear_all": "Delete all downloads",
+    "offline_hint": "Auto downloads (memorization) are deleted after 15 days without listening.",
+    "offline_delete_surah": "Delete download of « {name} » ?",
+    "offline_delete_reciter": "Delete all downloads of « {name} » ?",
+    "offline_confirm_auto": "Delete all auto downloads?",
+    "offline_confirm_all": "Delete all audio downloads?",
+    "offline_downloading": "⏳ {mode}{name}: {done} / {total}",
+    "offline_paused": "⏸ Paused « {name} »: {done} / {total}",
+    "offline_pause": "⏸ Pause",
+    "offline_resume": "▶ Resume",
+    "offline_download_auto": "Auto download",
+    "offline_download_manual": "Download",
+    "offline_player_unavailable": "⚠️ Player unavailable"
   },
   "memorize": {
     "in_progress": "Memorization in progress",
@@ -381,7 +415,9 @@
     "theme_day": "☀️ Light theme enabled",
     "theme_night": "🌙 Dark theme enabled",
     "theme_sepia": "📜 Sepia theme enabled",
-    "press_back_again": "↩️ Press back again to exit"
+    "press_back_again": "↩️ Press back again to exit",
+    "download_complete": "✅ Downloaded",
+    "download_in_progress": "⏳ Another download is in progress"
   },
   "surahs": {
     "1": {

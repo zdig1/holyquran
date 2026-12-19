@@ -710,6 +710,53 @@
     font-size: 2.5rem;
   }
 
+  /* ---------- Recherche de sourate ---------- */
+
+  .surah-search {
+    position: relative;
+    flex-shrink: 0;
+    padding: var(--space-sm) var(--space-lg);
+    background: var(--surface);
+    border-bottom: var(--border-default);
+  }
+
+  .surah-search-icon {
+    position: absolute;
+    inset-inline-start: calc(var(--space-lg) + 0.75rem);
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    font-size: 1rem;
+    line-height: 1;
+    z-index: 2;
+  }
+
+  .surah-search-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: var(--space-sm) var(--space-md);
+    padding-inline-start: 2.5rem;
+    border: var(--border-default);
+    border-radius: var(--radius-sm);
+    background: var(--surface-alt);
+    color: var(--text);
+    font: inherit;
+    font-size: var(--text-md);
+    text-align: start;
+  }
+
+  .surah-search-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: var(--shadow-focus);
+  }
+
+  .surah-empty {
+    padding: var(--space-lg);
+    text-align: center;
+    color: var(--text-light);
+  }
+
   .aya-text {
     display: block;
     color: var(--color-red);
@@ -2764,6 +2811,291 @@
     margin-top: var(--space-md);
   }
 
+  /* ---------- Audio hors ligne ---------- */
+
+  .audio-offline-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 0.4rem 0;
+  }
+
+  .audio-offline-row .audio-sleep-pill {
+    padding: 6px 10px;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 380px) {
+    .audio-offline-row .audio-sleep-pill {
+      padding: 6px 8px;
+      font-size: 0.8rem;
+    }
+  }
+
+  .offline-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .offline-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: start;
+    padding: 12px;
+    background: var(--surface-alt);
+    border: var(--border-default);
+    border-radius: var(--radius-lg);
+  }
+
+  .offline-usage {
+    font-weight: 700;
+    color: var(--primary);
+    text-align: start;
+  }
+
+  .offline-free,
+  .offline-hint {
+    margin: 0;
+    text-align: start;
+    font-size: var(--text-sm);
+    color: var(--text-lighter);
+  }
+
+  .offline-job {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    background: var(--surface);
+    border: var(--border-default);
+    border-radius: var(--radius-lg);
+  }
+
+  .offline-job[hidden] {
+    display: none;
+  }
+
+  .offline-job-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .offline-job-text {
+    min-width: 0;
+    text-align: start;
+  }
+
+  .offline-job.is-paused .offline-bar span {
+    background: var(--text-lighter);
+  }
+
+  .offline-btn {
+    padding: 10px 14px;
+    font: inherit;
+    color: var(--text);
+    cursor: pointer;
+    background: var(--surface-alt);
+    border: var(--border-default);
+    border-radius: var(--radius-full);
+    text-align: start;
+  }
+
+  .offline-btn.compact {
+    padding: 6px 12px;
+    min-height: 36px;
+    font-size: var(--text-sm);
+    white-space: nowrap;
+  }
+
+  .offline-btn.danger {
+    color: var(--color-red);
+  }
+
+  .offline-btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  .offline-bar {
+    width: 100%;
+    height: 8px;
+    overflow: hidden;
+    background: var(--surface-alt);
+    border-radius: var(--radius-full);
+  }
+
+  .offline-bar span {
+    display: block;
+    height: 100%;
+    background: var(--active-green);
+    transition: width 0.2s ease;
+  }
+
+  .offline-bar.mini {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 4px;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .offline-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: start;
+  }
+
+  .offline-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .offline-row {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    background: var(--surface);
+    border: var(--border-default);
+    border-radius: var(--radius-lg);
+  }
+
+  .offline-row.is-running {
+    background: var(--primary-light);
+    border-color: var(--primary);
+  }
+
+  .offline-row-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .offline-row-name {
+    font-weight: 600;
+    color: var(--text);
+    text-align: start;
+  }
+
+  .offline-row-meta {
+    font-size: var(--text-sm);
+    color: var(--text-lighter);
+    text-align: start;
+    unicode-bidi: isolate;
+  }
+
+  .offline-tag {
+    padding: 2px 8px;
+    font-size: 0.75rem;
+    color: var(--primary);
+    background: var(--primary-light);
+    border-radius: var(--radius-full);
+  }
+
+  .offline-tag.auto {
+    color: var(--text-light);
+    background: var(--surface-alt);
+  }
+
+  .offline-del,
+  .offline-play,
+  .offline-resume {
+    background: none;
+    border: none;
+    padding: 4px;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+
+  .offline-reciter-block {
+    flex-shrink: 0;
+    overflow: hidden;
+    background: var(--surface);
+    border: var(--border-default);
+    border-radius: var(--radius-lg);
+  }
+
+  .offline-reciter-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    cursor: pointer;
+    list-style: none;
+    background: var(--surface-alt);
+  }
+
+  .offline-reciter-head::-webkit-details-marker {
+    display: none;
+  }
+
+  .offline-reciter-head::before {
+    content: "▾";
+    color: var(--text-lighter);
+  }
+
+  .offline-reciter-block:not([open]) .offline-reciter-head::before {
+    content: "◂";
+  }
+
+  .offline-reciter-name {
+    flex: 1;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .offline-reciter-block .offline-list {
+    padding: 8px;
+  }
+
+  .offline-remote {
+    margin-top: 6px;
+    border-top: var(--border-default);
+  }
+
+  .offline-remote-head {
+    padding: 10px 12px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-light);
+    list-style: none;
+  }
+
+  .offline-remote-head::-webkit-details-marker {
+    display: none;
+  }
+
+  .offline-danger {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: var(--space-md);
+    padding-top: var(--space-md);
+    border-top: var(--border-default);
+    text-align: start;
+    align-items: stretch;
+  }
+
+  .audio-sleep-pill.is-progress {
+    background: linear-gradient(to left, var(--primary-light) var(--p, 0%), var(--surface-alt) var(--p, 0%));
+    border-color: var(--primary);
+  }
+
   /* ---------- 3. RÉCITATION ---------- */
 
   /* Mini-barre de récitation */
@@ -2874,7 +3206,7 @@
   }
 
   .recite-bar-mic.listening {
-    background: var(--active-green);
+    background: var(--error);
     border-color: var(--error);
     animation: recite-mic-pulse 1.6s ease-out infinite;
   }
@@ -3557,6 +3889,35 @@
       --primary: #4caf50;
       --primary-light: rgba(76, 175, 80, 0.2);
       --verse-card-bg: #1e1e1e;
+    }
+  }
+
+  /* ---------- Tablettes / grands écrans : colonne centrée ---------- */
+
+  @media (min-width: 820px) {
+
+    /* Overlays fullscreen : contenu centré dans une colonne de 780px */
+    .overlay-content.fullscreen .overlay-body {
+      padding-inline: max(var(--space-md), calc((100% - 780px) / 2));
+    }
+
+    /* Barre de recherche de sourate : centrée */
+    .surah-search {
+      padding-inline: max(var(--space-lg), calc((100% - 780px) / 2));
+    }
+
+    /* Icône de recherche : repositionnée selon le padding centré */
+    .surah-search-icon {
+      inset-inline-start: calc(max(var(--space-lg), calc((100% - 780px) / 2)) + 0.75rem);
+    }
+
+    /* Feuilles du bas (audio, mémorisation, récitation, offline) : max 780px + centrées */
+    #audioOverlay .overlay-content,
+    #memorizeOverlay .overlay-content,
+    #reciteOverlay .overlay-content,
+    #offlineOverlay .overlay-content {
+      max-width: 780px;
+      margin-inline: auto;
     }
   }
 }

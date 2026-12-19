@@ -57,8 +57,10 @@
   "overlays": {
     "surahs": {
       "title": "📑 فهرس السور",
-      "pinned": "📌 المثبتة",
-      "all": "📑 جميع السور"
+      "pinned": "🌟 السور المفضلة",
+      "all": "📑 جميع السور",
+      "search_placeholder": "بحث عن سورة",
+      "no_results": "لا توجد نتائج"
     },
     "juz": {
       "title": "📘 الأجزاء والأحزاب",
@@ -87,8 +89,11 @@
     "memorize": {
       "title": "🧠 التكرار والحفظ"
     },
+    "offline": {
+      "title": "📥 التحميلات الصوتية"
+    },
     "tajweed_recite": {
-      "title": "🗣️ الاستظهار"
+      "title": "🎤 الاستظهار"
     },
     "settings": {
       "title": "⚙️ الإعدادات"
@@ -203,7 +208,38 @@
     "sleep_on_play": "عند التشغيل",
     "sleep_cancelled": "تم إلغاء الإيقاف التلقائي",
     "sleep_stopped": "تم إيقاف التشغيل بواسطة المؤقت",
-    "minutes": "دقيقة"
+    "minutes": "دقيقة",
+    "download_surah": "تحميل السورة",
+    "download_resume": "تكملة",
+    "download_pin": "تثبيت السورة",
+    "downloaded_delete": "محفوظة — حذف",
+    "manage_downloads": "إدارة التحميلات",
+    "confirm_delete_download": "حذف تحميل هذه السورة؟",
+    "offline_downloads": "التحميلات الصوتية",
+    "offline_empty": "لا توجد تحميلات",
+    "offline_verses": "آية",
+    "offline_usage": "المستخدم من التطبيق: {used} من {total}",
+    "offline_current": "الحالي",
+    "offline_manual": "يدوي",
+    "offline_auto": "تلقائي",
+    "offline_mixed": "مختلط",
+    "offline_other_surahs": "تحميل سور أخرى ({n})",
+    "offline_clear_auto": "حذف التحميلات التلقائية ({n} آية)",
+    "offline_clear_all": "حذف كل التحميلات",
+    "offline_hint": "التحميلات التلقائية (الحفظ) تُحذف بعد 15 يومًا من عدم الاستماع إليها.",
+    "offline_delete_surah": "حذف تحميل «{name}»؟",
+    "offline_delete_reciter": "حذف كل تحميلات «{name}»؟",
+    "offline_confirm_auto": "حذف كل التحميلات التلقائية؟",
+    "offline_confirm_all": "حذف كل التحميلات الصوتية؟",
+    "offline_downloading": "⏳ {mode}{name}: {done} / {total}",
+    "offline_paused": "⏸ متوقف «{name}»: {done} / {total}",
+    "offline_pause": "⏸ تعليق",
+    "offline_resume": "▶ استئناف",
+    "offline_download_auto": "تحميل تلقائي",
+    "offline_download_manual": "تحميل",
+    "offline_player_unavailable": "⚠️ المشغل غير متاح",
+    "download_complete": "✅ تم التحميل",
+    "download_in_progress": "⏳ تحميل آخر قيد التنفيذ"
   },
   "memorize": {
     "in_progress": "التكرار قيد التشغيل",

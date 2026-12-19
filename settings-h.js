@@ -148,11 +148,23 @@ Object.assign(OverlayManager.prototype, {
         else if (window.quranAudio && !window.quranAudio.isStopped) window.quranAudio.requestWakeLock?.();
       }),
       UIKit.navRow(t("memorize.settings"), audio?.memSummary?.() || "", () => audio?.showMemSettings()),
+      UIKit.navRow(t("audio.offline_downloads"), this._offlineSummary(), () => window.offlineAudio?.openManager()),
       UIKit.navRow(t("recite.options"), window.recite?.optsSummaryText?.() || "", () =>
         window.recite?.showOptions(() => this.renderSettingsKeepScroll()),
       ),
     );
     return section;
+  },
+
+  // Résumé court des téléchargements audio pour le récitateur courant
+  _offlineSummary() {
+    const audio = window.quranAudio;
+    const rec = audio?.reciter?.id;
+    const off = window.offlineAudio;
+    if (!rec || !off) return "";
+    const sum = off.summary?.(rec);
+    if (!sum?.verses) return UIKit.t("audio.offline_empty");
+    return `${sum.verses} ${UIKit.t("audio.offline_verses")} • ${UIKit.formatBytes(sum.bytes)}`;
   },
 
   _settingsMiscSection() {
@@ -464,4 +476,9 @@ Object.assign(OverlayManager.prototype, {
     const index = await window.quranApp.loadLangIndex();
     return index.available.map((code) => ({ code, label: index.labels?.[code] || code }));
   },
+});
+
+window.addEventListener("offlineaudio:change", () => {
+  const om = window.overlayManager;
+  if (om?.currentOverlay === "settings") om.renderSettingsKeepScroll?.();
 });

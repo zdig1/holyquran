@@ -453,15 +453,17 @@ class UIKit {
 
   static formatBytes(bytes) {
     const n = Number(bytes);
-    if (!Number.isFinite(n) || n <= 0) return "0 o";
-    const units = ["o", "Ko", "Mo", "Go"];
+    const isAr = (window.quranApp?.getSetting?.("langue") || "ar") === "ar";
+    const units = isAr ? ["بايت", "ك.ب", "م.ب", "غ.ب"] : ["o", "Ko", "Mo", "Go"];
+    if (!Number.isFinite(n) || n <= 0) return `${0} ${units[0]}`;
     let i = 0;
     let val = n;
     while (val >= 1024 && i < units.length - 1) {
       val /= 1024;
       i++;
     }
-    return `${val >= 10 || i === 0 ? Math.round(val) : val.toFixed(1)} ${units[i]}`;
+    const formatted = val >= 10 || i === 0 ? Math.round(val) : val.toFixed(1);
+    return `${formatted} ${units[i]}`;
   }
 
   static dateStamp(d = new Date()) {

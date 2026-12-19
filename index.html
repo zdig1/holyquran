@@ -165,11 +165,21 @@
                     </button>
 
                     <button type="button" class="menu-item" id="reciteBtn">
-                        <svg class="menu-icon-svg" viewBox="0 0 24 24">
+                        <svg class="menu-icon-svg" viewBox="0 0 256 256" fill="currentColor">
                             <path
-                                d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z" />
+                                d="M184 24.18c37.4 24.87 37.2 59.82 19 87.2s-47.19 38-80.68 19-41.47-58.13-22.99-89.45c17.81-30.18 58.2-34.34 84.67-16.75" />
+                            <path
+                                d="M155.38 148c-11.89 0-24.42-3.51-37.05-10.66-17.27-9.72-29.47-25.15-34.33-43.39-5.07-19-2.07-39.23 8.47-57.08A62.78 62.78 0 0 1 133 7.56a72.53 72.53 0 0 1 55.4 10c18.3 12.16 29.83 27.87 33.36 45.42 3.44 17.16-.88 35.93-12.17 52.87C195.44 137.07 176.4 148 155.38 148m-6.51-126.22a55 55 0 0 0-12.27 1.37A46.93 46.93 0 0 0 106.22 45c-8.33 14.12-10.75 30-6.79 44.81 3.82 14.27 13.08 25.9 26.77 33.65 10.92 6.17 20.58 8.62 29 8.63 20.46 0 33.88-14.36 41.06-25.14 8.92-13.38 12.39-27.89 9.79-40.85-2.71-13.49-11.63-25.35-26.53-35.25a55.87 55.87 0 0 0-30.65-9.07" />
+                            <path
+                                d="M101.2 101.95c-5.24 8.5-42.92 84.45-45.38 94.88-3.39 14.35 26.17 35.79 40.4 22.52 9.72-9.07 55.26-80.21 59.32-87.24 5.99-10.41-48.03-40.38-54.34-30.16" />
+                            <path
+                                d="M85 231.5a37.17 37.17 0 0 1-18.48-5.44C55.6 219.7 45.13 207.26 48 195c2.84-12 41.44-89.27 46.36-97.24 3.73-6 11.3-7.44 22.5-4.13a108.4 108.4 0 0 1 23.42 10.68c19.7 11.76 27.36 22.76 22.14 31.81-3 5.21-49.74 78.78-60.79 89.09A23.9 23.9 0 0 1 85 231.5m22-123.64c-3.41 6.15-12.52 24.05-22.37 44.3-13.5 27.84-20.3 43.41-21.03 46.51-.61 2.58 3.37 9.14 11 13.56 5.23 3 12.22 5 16.17 1.27 7.77-7.25 47.85-68.93 56.68-83.44-1.93-2.56-7.73-7.92-18.59-13.91-11.05-6.09-18.74-8.09-21.86-8.3z" />
+                            <path
+                                d="M62.59 209.18c-2.15 3.05-10.74 21.1-12.8 25.29s13.09 14 16.16 9.33S79 223.89 80.86 220.45c1.65-3.14-16.29-14.08-18.27-11.27" />
+                            <path
+                                d="M63.19 253.06a21.6 21.6 0 0 1-10.55-3.25c-9.16-5.22-13.1-12.63-10-18.87l1.63-3.36c6.12-12.65 10-20.47 11.81-23 5.8-8.23 17.36-1.17 21.15 1.16 10.23 6.26 13.84 12.46 10.71 18.43-1.46 2.83-6.6 10.73-13.86 21.83l-1.44 2.2a10.91 10.91 0 0 1-9.45 4.86m-4.58-18.44a18.4 18.4 0 0 0 2.68 1.69c2.5-3.81 7-10.73 9.94-15.37a45 45 0 0 0-4.5-2.78c-2.65 5.15-6.51 13.13-8.09 16.39z" />
                         </svg>
-                        <span class="menu-text" data-lang="menu.tajweed_recite">تسميع وتجويد</span>
+                        <span class="menu-text" data-lang="menu.tajweed_recite">الاستظهار</span>
                     </button>
                     <button type="button" class="menu-item" id="settingsBtn">
                         <svg class="menu-icon-svg" viewBox="0 0 24 24">
@@ -201,6 +211,12 @@
                     <h2 data-lang="overlays.surahs.title" id="surahsOverlayTitle">📑 فهرس السور</h2>
                     <button type="button" class="close-btn" id="closeSurahsBtn" aria-label="إغلاق"
                         data-lang-aria="common.close">✕</button>
+                </div>
+                <div class="surah-search">
+                    <span class="surah-search-icon" aria-hidden="true">🔍</span>
+                    <input type="search" id="surahSearchInput" class="surah-search-input"
+                        data-lang-placeholder="overlays.surahs.search_placeholder" placeholder="بحث عن سورة"
+                        autocomplete="off" enterkeyhint="search">
                 </div>
                 <div id="surahsList" class="overlay-body"></div>
             </div>
@@ -311,11 +327,23 @@
             </div>
         </div>
 
-        <!--7.5 تسميع وتجويد -->
+        <!-- 7.5 Gestion des téléchargements audio (plein écran) -->
+        <div id="offlineOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="offlineOverlayTitle">
+            <div class="overlay-content fullscreen">
+                <div class="overlay-header">
+                    <h2 data-lang="overlays.offline.title" id="offlineOverlayTitle">📥 التحميلات الصوتية</h2>
+                    <button type="button" class="close-btn" id="closeOfflineBtn" aria-label="إغلاق"
+                        data-lang-aria="common.close">✕</button>
+                </div>
+                <div id="offlineContent" class="overlay-body"></div>
+            </div>
+        </div>
+
+        <!--7.8 الاستظهار -->
         <div id="reciteOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="reciteOverlayTitle">
             <div class="overlay-content">
                 <div class="overlay-header">
-                    <h2 data-lang="overlays.tajweed_recite.title" id="reciteOverlayTitle">🗣️ تسميع وتجويد</h2>
+                    <h2 data-lang="overlays.tajweed_recite.title" id="reciteOverlayTitle">🎤 الاستظهار</h2>
                     <button type="button" class="close-btn" id="closereciteBtn" aria-label="إغلاق"
                         data-lang-aria="common.close">✕</button>
                 </div>
