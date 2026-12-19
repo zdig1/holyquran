@@ -1,4 +1,3 @@
-
 # Contributing to Holy Quran
 
 Thanks for your interest in improving Holy Quran! This document explains how to report issues, propose changes and submit pull requests.
@@ -142,4 +141,3 @@ By contributing, you agree that your contributions will be licensed under the **
 ## 🙏 Thanks
 
 Every contribution — bug report, translation, tafsir, reciter, UI tweak — makes the app better. Thank you!
-```
