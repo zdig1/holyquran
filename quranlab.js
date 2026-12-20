@@ -603,8 +603,8 @@ class ReciteUI {
     ).find((v) => v.a === pos.aya);
     return verse?.t
       ? UIKit.stripTrailingAyahNumber(verse.t)
-          .replace(/[\u06DE\u06E9]/g, "")
-          .trim()
+        .replace(/[\u06DE\u06E9]/g, "")
+        .trim()
       : "";
   }
 
@@ -858,7 +858,7 @@ class ReciteUI {
     }
     let enough = this._ref
       ? (run.progress || 0) >=
-        ({ easy: 0.6, mid: 0.75, hard: 0.9 }[this._cfg?.strict] ?? 0.75)
+      ({ easy: 0.6, mid: 0.75, hard: 0.9 }[this._cfg?.strict] ?? 0.75)
       : heard >= expected * (this._ratio || 0.65);
     if (!enough && this._ref) {
       // verset dit en entier mais dernier mot mal entendu : on passe, il reste en rouge
@@ -936,7 +936,7 @@ class ReciteUI {
       if (
         i > 0 &&
         c ===
-          D[(i - 1) * W + j - 1] + (heard[i - 1] === expected[j - 1] ? 0 : 1)
+        D[(i - 1) * W + j - 1] + (heard[i - 1] === expected[j - 1] ? 0 : 1)
       ) {
         lab[j] = heard[i - 1] === expected[j - 1] ? "m" : "x";
         i--;
@@ -1758,6 +1758,9 @@ class ReciteUI {
   _showDownload(onDone = null) {
     const box = UIKit.miniOverlay("reciteDownloadOverlay");
     const T = (k, f) => this._tr(k, f);
+    // « N% » isolé : il reste lisible dans une phrase écrite de droite à gauche
+    const dlText = (v) =>
+      T("recite.dl_progress", { pct: v }).replace(/(\d+)\s*%/, "\u2066$1%\u2069");
     let finished = false;
 
     const wrap = UIKit.el("div", "recite-dl");
@@ -1766,7 +1769,7 @@ class ReciteUI {
     const pct = UIKit.el(
       "div",
       "recite-dl-pct",
-      T("recite.dl_progress", { pct: 0 }),
+      dlText(0),
     );
     const bar = UIKit.el("div", "recite-dl-bar");
     const fill = UIKit.el("div", "recite-dl-fill");
@@ -1780,7 +1783,7 @@ class ReciteUI {
     const update = (p) => {
       if (finished) return;
       const v = Math.max(0, Math.min(100, Math.round(p)));
-      pct.textContent = T("recite.dl_progress", { pct: v });
+      pct.textContent = dlText(v);
       fill.style.width = v + "%";
     };
 

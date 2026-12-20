@@ -35,11 +35,6 @@ class StatsManager {
     return Math.round((n + Number.EPSILON) * 100) / 100;
   }
 
-  _rub3ToHizb(rub3) {
-    return this._round2((rub3 || 0) / 4);
-  }
-
-  // 1 unité = 1/4 hizb ; affichage : ¼ ½ ¾ 1 1¼ ...
   _fmtHizb(rub3) {
     const q = Math.round(rub3 || 0);
     const w = Math.floor(q / 4);

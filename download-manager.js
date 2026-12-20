@@ -40,12 +40,15 @@ class DownloadManager {
   }
 
   async _doRefresh() {
-    await Promise.allSettled([this._refreshContents(), this._refreshLanguages()]);
+    await Promise.allSettled([
+      this._refreshContents(),
+      this._refreshLanguages(),
+    ]);
   }
 
   async _refreshStatus(key, path, bundled) {
     const cur = this._status.get(key);
-    if (cur === "bundled" || cur === "downloaded") return;   // ← ajout "downloaded"
+    if (cur === "bundled" || cur === "downloaded") return;
     const st = await this._detectStatus(path, bundled);
     if (this._status.get(key) !== "downloading") this._status.set(key, st);
   }
@@ -53,7 +56,9 @@ class DownloadManager {
   async _refreshContents() {
     const index = await window.quranApp.loadTranslationsIndex();
     await Promise.all(
-      (index.available || []).map((tr) => this._refreshStatus(tr.code, `data/${tr.code}.json`, tr.bundled)),
+      (index.available || []).map((tr) =>
+        this._refreshStatus(tr.code, `data/${tr.code}.json`, tr.bundled),
+      ),
     );
   }
 
@@ -76,11 +81,15 @@ class DownloadManager {
   async _detectStatus(path, bundled) {
     try {
       if (bundled === true) return "bundled";
-      if (bundled === undefined && (await window.quranDataSource.isBundled(path))) return "bundled";
+      if (
+        bundled === undefined &&
+        (await window.quranDataSource.isBundled(path))
+      )
+        return "bundled";
       if (await window.quranDataSource.isDownloaded(path)) return "downloaded";
       return "available";
     } catch {
-      return "available";   // ← au lieu de "error"
+      return "available";
     }
   }
 
@@ -106,31 +115,60 @@ class DownloadManager {
   // ---------- Actions publiques ----------
 
   download(code) {
-    return this._downloadGeneric(code, `data/${code}.json`, APP_EVENTS.downloadComplete);
+    return this._downloadGeneric(
+      code,
+      `data/${code}.json`,
+      APP_EVENTS.downloadComplete,
+    );
   }
 
   remove(code) {
-    return this._removeGeneric(code, `data/${code}.json`, APP_EVENTS.translationRemoved);
+    return this._removeGeneric(
+      code,
+      `data/${code}.json`,
+      APP_EVENTS.translationRemoved,
+    );
   }
 
   downloadLanguage(code) {
-    return this._downloadGeneric(`lang_${code}`, `lang/lang_${code}.json`, APP_EVENTS.downloadComplete, "lang");
+    return this._downloadGeneric(
+      `lang_${code}`,
+      `lang/lang_${code}.json`,
+      APP_EVENTS.downloadComplete,
+      "lang",
+    );
   }
 
   async removeLanguage(code) {
-    if (window.quranApp?.currentLang === code && !this.isBundled(`lang_${code}`) && this.isDownloaded(`lang_${code}`)) {
+    if (
+      window.quranApp?.currentLang === code &&
+      !this.isBundled(`lang_${code}`) &&
+      this.isDownloaded(`lang_${code}`)
+    ) {
       throw new Error("lang_active");
     }
-    return this._removeGeneric(`lang_${code}`, `lang/lang_${code}.json`, APP_EVENTS.languageRemoved, "lang", code);
+    return this._removeGeneric(
+      `lang_${code}`,
+      `lang/lang_${code}.json`,
+      APP_EVENTS.languageRemoved,
+      "lang",
+      code,
+    );
   }
 
   // ---------- Implémentation téléchargement / suppression ----------
 
   async _downloadGeneric(key, path, eventName, kind = "content") {
     if (this.getStatus(key) === "bundled") throw new Error(`${kind}_bundled`);
-    if (this.getStatus(key) === "downloading") throw new Error("download_in_progress");
+    if (this.getStatus(key) === "downloading")
+      throw new Error("download_in_progress");
     this._status.set(key, "downloading");
-    emit(APP_EVENTS.downloadProgress, { code: key, loaded: 0, total: 0, percent: 0 });
+    emit(APP_EVENTS.downloadProgress, {
+      code: key,
+      loaded: 0,
+      total: 0,
+      percent: 0,
+    });
 
     try {
       await window.quranDataSource.download(path, (progress) => {
@@ -146,9 +184,17 @@ class DownloadManager {
     }
   }
 
-  async _removeGeneric(key, path, eventName, kind = "content", eventCode = key) {
-    if (this.getStatus(key) === "bundled") throw new Error(`${kind}_remove_bundled`);
-    if (this.getStatus(key) !== "downloaded") throw new Error(`${kind}_not_downloaded`);
+  async _removeGeneric(
+    key,
+    path,
+    eventName,
+    kind = "content",
+    eventCode = key,
+  ) {
+    if (this.getStatus(key) === "bundled")
+      throw new Error(`${kind}_remove_bundled`);
+    if (this.getStatus(key) !== "downloaded")
+      throw new Error(`${kind}_not_downloaded`);
 
     await window.quranDataSource.remove(path);
     this._status.set(key, "available");
@@ -161,7 +207,8 @@ class DownloadManager {
   async getLanguagesGrouped() {
     const index = await window.quranApp.loadLangIndex();
     const labels = index.labels || {};
-    const isLocal = (c) => this.isBundled(`lang_${c}`) || this.isDownloaded(`lang_${c}`);
+    const isLocal = (c) =>
+      this.isBundled(`lang_${c}`) || this.isDownloaded(`lang_${c}`);
     const makeItem = (code) => ({
       code,
       label: labels[code] || code,
@@ -180,7 +227,12 @@ class DownloadManager {
 
     const { local } = await this.getLanguagesGrouped();
     for (const lang of local.filter((l) => l.status === "downloaded")) {
-      items.push({ code: `lang_${lang.code}`, label: lang.label, type: "language", icon: "🌐" });
+      items.push({
+        code: `lang_${lang.code}`,
+        label: lang.label,
+        type: "language",
+        icon: "🌐",
+      });
     }
 
     const index = await window.quranApp.loadTranslationsIndex();
@@ -199,14 +251,18 @@ class DownloadManager {
 
   async getCategoryContents(type) {
     const index = await window.quranApp.loadTranslationsIndex();
-    const available = (index.available || []).filter((tr) => (tr.type || "translation") === type);
+    const available = (index.available || []).filter(
+      (tr) => (tr.type || "translation") === type,
+    );
 
     const local = [];
     const remote = [];
     for (const tr of available) {
       const status = this.getStatus(tr.code);
       const item = { code: tr.code, label: tr.label, status };
-      (status === "bundled" || status === "downloaded" ? local : remote).push(item);
+      (status === "bundled" || status === "downloaded" ? local : remote).push(
+        item,
+      );
     }
     return { local, remote };
   }
@@ -222,7 +278,9 @@ window.downloadManager = new DownloadManager();
 
 // ---------- Auto-init ----------
 
-window.addEventListener(APP_EVENTS.appReady, () => window.downloadManager.init());
+window.addEventListener(APP_EVENTS.appReady, () =>
+  window.downloadManager.init(),
+);
 
 // ============================================================
 //  EXTENSION : OverlayManager — pickers de contenu / langue
@@ -236,7 +294,8 @@ Object.assign(OverlayManager.prototype, {
     this._boundPickers.set(boxId, render);
     if (alreadyBound) return;
     const handler = () => {
-      if (document.getElementById(boxId)?.classList.contains("show")) this._boundPickers.get(boxId)();
+      if (document.getElementById(boxId)?.classList.contains("show"))
+        this._boundPickers.get(boxId)();
     };
     events.forEach((ev) => window.addEventListener(ev, handler));
   },
@@ -253,7 +312,12 @@ Object.assign(OverlayManager.prototype, {
 
   _pickerLocalRow(item, { checked, onToggle, onDelete }) {
     const del = this._deleteButton(async () => {
-      if (!(await UIKit.confirm(UIKit.t("common.confirm_delete", { name: item.label })))) return;
+      if (
+        !(await UIKit.confirm(
+          UIKit.t("common.confirm_delete", { name: item.label }),
+        ))
+      )
+        return;
       await onDelete();
     });
     return UIKit.checkRow({
@@ -306,9 +370,8 @@ Object.assign(OverlayManager.prototype, {
       }
     };
 
-    window.addEventListener(APP_EVENTS.downloadProgress, onProgress);
-
     dl.addEventListener("click", async () => {
+      window.addEventListener(APP_EVENTS.downloadProgress, onProgress);
       dl.disabled = true;
       dl.textContent = "⏳";
       progressWrap.style.display = "";
@@ -361,7 +424,9 @@ Object.assign(OverlayManager.prototype, {
         );
       }
       if (item.type === "phonetic") {
-        const codes = (app.getSetting("affichage.phonetiqueCodes") || []).filter((c) => c !== item.code);
+        const codes = (
+          app.getSetting("affichage.phonetiqueCodes") || []
+        ).filter((c) => c !== item.code);
         app.setSetting("affichage.phonetiqueCodes", codes);
         app.setSetting("affichage.phonetique", codes.length > 0);
       }
@@ -377,7 +442,12 @@ Object.assign(OverlayManager.prototype, {
       del.title = UIKit.t("common.delete");
 
       del.addEventListener("click", async () => {
-        if (!(await UIKit.confirm(UIKit.t("common.confirm_delete", { name: item.label })))) return;
+        if (
+          !(await UIKit.confirm(
+            UIKit.t("common.confirm_delete", { name: item.label }),
+          ))
+        )
+          return;
         try {
           await removeItem(item);
           render();
@@ -395,7 +465,9 @@ Object.assign(OverlayManager.prototype, {
       box.body.replaceChildren();
 
       if (!items.length) {
-        box.body.appendChild(UIKit.el("p", "empty-message", UIKit.t("downloads.empty")));
+        box.body.appendChild(
+          UIKit.el("p", "empty-message", UIKit.t("downloads.empty")),
+        );
         return;
       }
 
@@ -418,19 +490,34 @@ Object.assign(OverlayManager.prototype, {
   // ---------- Pickers de contenu ----------
 
   _showContentPicker(type) {
-    return type === "phonetic" ? this._showPhoneticPicker() : this._showStandardPicker(type);
+    return type === "phonetic"
+      ? this._showPhoneticPicker()
+      : this._showStandardPicker(type);
   },
 
-  async _renderContentPicker(box, { getContents, isSelected, setSelected, rerenderOnToggle = false }) {
+  async _renderContentPicker(
+    box,
+    { getContents, isSelected, setSelected, rerenderOnToggle = false },
+  ) {
     const dm = window.downloadManager;
     const { local, remote } = await getContents();
     const nodes = [];
 
-    const render = () => this._renderContentPicker(box, { getContents, isSelected, setSelected, rerenderOnToggle });
+    const render = () =>
+      this._renderContentPicker(box, {
+        getContents,
+        isSelected,
+        setSelected,
+        rerenderOnToggle,
+      });
 
-    nodes.push(UIKit.el("div", "trad-section-label", UIKit.t("downloads.local_section")));
+    nodes.push(
+      UIKit.el("div", "trad-section-label", UIKit.t("downloads.local_section")),
+    );
     if (!local.length) {
-      nodes.push(UIKit.el("p", "empty-message", UIKit.t("downloads.empty_local")));
+      nodes.push(
+        UIKit.el("p", "empty-message", UIKit.t("downloads.empty_local")),
+      );
     } else {
       local.forEach((item) => {
         nodes.push(
@@ -452,9 +539,17 @@ Object.assign(OverlayManager.prototype, {
       });
     }
 
-    nodes.push(UIKit.el("div", "trad-section-label", UIKit.t("downloads.remote_section")));
+    nodes.push(
+      UIKit.el(
+        "div",
+        "trad-section-label",
+        UIKit.t("downloads.remote_section"),
+      ),
+    );
     if (!remote.length) {
-      nodes.push(UIKit.el("p", "empty-message", UIKit.t("downloads.empty_remote")));
+      nodes.push(
+        UIKit.el("p", "empty-message", UIKit.t("downloads.empty_remote")),
+      );
     } else {
       remote.forEach((item) => {
         nodes.push(
@@ -476,7 +571,11 @@ Object.assign(OverlayManager.prototype, {
     const boxId = `contentPicker_${type}`;
     const box = UIKit.miniOverlay(boxId);
     box.body.replaceChildren(UIKit.loading());
-    box.open(type === "tafsir" ? `📖 ${UIKit.t("settings.tafsirs")}` : `📚 ${UIKit.t("settings.translations")}`);
+    box.open(
+      type === "tafsir"
+        ? `📖 ${UIKit.t("settings.tafsirs")}`
+        : `📚 ${UIKit.t("settings.translations")}`,
+    );
 
     const settingKey = type === "tafsir" ? "tafsirs" : "traductions";
     const config = {
@@ -491,7 +590,9 @@ Object.assign(OverlayManager.prototype, {
     };
 
     await this._renderContentPicker(box, config);
-    this._refreshWhenOpen(boxId, () => this._renderContentPicker(box, config), [APP_EVENTS.downloadComplete]);
+    this._refreshWhenOpen(boxId, () => this._renderContentPicker(box, config), [
+      APP_EVENTS.downloadComplete,
+    ]);
   },
 
   async _showPhoneticPicker() {
@@ -504,7 +605,8 @@ Object.assign(OverlayManager.prototype, {
     const config = {
       rerenderOnToggle: true,
       getContents: () => dm.getCategoryContents("phonetic"),
-      isSelected: (code) => (app.getSetting("affichage.phonetiqueCodes") || []).includes(code),
+      isSelected: (code) =>
+        (app.getSetting("affichage.phonetiqueCodes") || []).includes(code),
       setSelected: (code, on) => {
         const list = new Set(app.getSetting("affichage.phonetiqueCodes") || []);
         if (on) list.add(code);
@@ -515,7 +617,11 @@ Object.assign(OverlayManager.prototype, {
     };
 
     await this._renderContentPicker(box, config);
-    this._refreshWhenOpen("phoneticPicker", () => this._renderContentPicker(box, config), [APP_EVENTS.downloadComplete]);
+    this._refreshWhenOpen(
+      "phoneticPicker",
+      () => this._renderContentPicker(box, config),
+      [APP_EVENTS.downloadComplete],
+    );
   },
 
   // ---------- Picker de langue ----------
@@ -535,7 +641,11 @@ Object.assign(OverlayManager.prototype, {
     this._refreshWhenOpen(
       "langPickerOverlay",
       () => this._renderLanguagePicker(UIKit.miniOverlay("langPickerOverlay")),
-      [APP_EVENTS.downloadComplete, APP_EVENTS.languageRemoved, APP_EVENTS.downloadError],
+      [
+        APP_EVENTS.downloadComplete,
+        APP_EVENTS.languageRemoved,
+        APP_EVENTS.downloadError,
+      ],
     );
   },
 
@@ -545,18 +655,40 @@ Object.assign(OverlayManager.prototype, {
     const nodes = [];
 
     if (groups.local.length) {
-      nodes.push(UIKit.el("div", "trad-section-label", UIKit.t("downloads.local_section")));
+      nodes.push(
+        UIKit.el(
+          "div",
+          "trad-section-label",
+          UIKit.t("downloads.local_section"),
+        ),
+      );
       groups.local.forEach((lang) => {
-        nodes.push(this._makeLanguageRow(lang, currentLang, box, lang.status === "bundled"));
+        nodes.push(
+          this._makeLanguageRow(
+            lang,
+            currentLang,
+            box,
+            lang.status === "bundled",
+          ),
+        );
       });
     }
 
     if (groups.remote.length) {
-      nodes.push(UIKit.el("div", "trad-section-label", UIKit.t("downloads.remote_section")));
-      groups.remote.forEach((lang) => nodes.push(this._makeLanguageRow(lang, currentLang, box, false)));
+      nodes.push(
+        UIKit.el(
+          "div",
+          "trad-section-label",
+          UIKit.t("downloads.remote_section"),
+        ),
+      );
+      groups.remote.forEach((lang) =>
+        nodes.push(this._makeLanguageRow(lang, currentLang, box, false)),
+      );
     }
 
-    if (!nodes.length) nodes.push(UIKit.el("p", "empty-message", UIKit.t("common.loading")));
+    if (!nodes.length)
+      nodes.push(UIKit.el("p", "empty-message", UIKit.t("common.loading")));
 
     box.body.replaceChildren(...nodes);
   },
@@ -567,9 +699,13 @@ Object.assign(OverlayManager.prototype, {
     const isActive = lang.code === currentLang;
     const isDownloaded = lang.status === "downloaded";
 
-    const row = UIKit.el("div", "settings-row settings-checkbox-row settings-option-row");
+    const row = UIKit.el(
+      "div",
+      "settings-row settings-checkbox-row settings-option-row",
+    );
     const actions = UIKit.el("div", "settings-row-actions");
-    if (isActive) actions.appendChild(UIKit.el("span", "lang-active-badge", "🟢"));
+    if (isActive)
+      actions.appendChild(UIKit.el("span", "lang-active-badge", "🟢"));
 
     let delBtn = null;
     let dlBtn = null;
@@ -604,7 +740,12 @@ Object.assign(OverlayManager.prototype, {
       delBtn.addEventListener("click", async (e) => {
         e.stopPropagation();
         e.preventDefault();
-        if (!(await UIKit.confirm(UIKit.t("settings.confirm_delete_language", { name: lang.label })))) return;
+        if (
+          !(await UIKit.confirm(
+            UIKit.t("settings.confirm_delete_language", { name: lang.label }),
+          ))
+        )
+          return;
         try {
           await dm.removeLanguage(lang.code);
           await this._renderLanguagePicker(box);
@@ -618,7 +759,9 @@ Object.assign(OverlayManager.prototype, {
       dlBtn.addEventListener("click", async (e) => {
         e.stopPropagation();
         e.preventDefault();
-        const labelEl = row.querySelector(".lang-name") || row.querySelector(".settings-row-title");
+        const labelEl =
+          row.querySelector(".lang-name") ||
+          row.querySelector(".settings-row-title");
         const originalLabel = labelEl?.textContent ?? "";
         if (labelEl) labelEl.textContent = `⏳ ${originalLabel}`;
         dlBtn.disabled = true;

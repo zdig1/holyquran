@@ -28,7 +28,8 @@ const APP_EVENTS = new Proxy(
   }),
   {
     get(target, key) {
-      if (typeof key === "string" && !(key in target)) throw new Error(`APP_EVENTS : événement inconnu « ${key} »`);
+      if (typeof key === "string" && !(key in target))
+        throw new Error(`APP_EVENTS : événement inconnu « ${key} »`);
       return target[key];
     },
   },
@@ -36,15 +37,31 @@ const APP_EVENTS = new Proxy(
 const KNOWN_APP_EVENTS = new Set(Object.values(APP_EVENTS));
 
 const emit = (name, detail) => {
-  if (typeof name === "string" && name.startsWith("quran:") && !KNOWN_APP_EVENTS.has(name)) {
+  if (
+    typeof name === "string" &&
+    name.startsWith("quran:") &&
+    !KNOWN_APP_EVENTS.has(name)
+  ) {
     console.warn(`emit : événement inconnu « ${name} »`);
   }
   window.dispatchEvent(new CustomEvent(name, { detail }));
 };
-const afterRender = (fn) => requestAnimationFrame(() => requestAnimationFrame(fn));
+const afterRender = (fn) =>
+  requestAnimationFrame(() => requestAnimationFrame(fn));
 
 const DEFAULT_RTL_LANGS = new Set([
-  "ar", "ur", "fa", "pr", "ps", "sd", "ug", "he", "dv", "yi", "ku", "ckb"
+  "ar",
+  "ur",
+  "fa",
+  "pr",
+  "ps",
+  "sd",
+  "ug",
+  "he",
+  "dv",
+  "yi",
+  "ku",
+  "ckb",
 ]);
 
 class UIKit {
@@ -132,7 +149,9 @@ class UIKit {
     requestAnimationFrame(() => {
       if (!UIKit._stack.includes(entry) || !entry.el) return;
       const sel = '[role="dialog"], [role="alertdialog"]';
-      const panel = entry.el.matches(sel) ? entry.el : entry.el.querySelector(sel);
+      const panel = entry.el.matches(sel)
+        ? entry.el
+        : entry.el.querySelector(sel);
       if (!panel || panel.contains(document.activeElement)) return;
       if (!panel.hasAttribute("tabindex")) panel.setAttribute("tabindex", "-1");
       panel.focus({ preventScroll: true });
@@ -187,12 +206,20 @@ class UIKit {
     if (!el) return;
 
     const prevId = UIKit._screens[UIKit._screens.length - 1];
-    if (prevId && prevId !== id) document.getElementById(prevId)?.classList.remove("show");
+    if (prevId && prevId !== id)
+      document.getElementById(prevId)?.classList.remove("show");
 
-    const existing = UIKit._stack.find((e) => e.kind === "screen" && e.id === id);
+    const existing = UIKit._stack.find(
+      (e) => e.kind === "screen" && e.id === id,
+    );
     if (existing) UIKit._remove(existing);
     el.classList.add("show");
-    UIKit._push({ kind: "screen", id, el, dismiss: () => UIKit._popScreenById(id) });
+    UIKit._push({
+      kind: "screen",
+      id,
+      el,
+      dismiss: () => UIKit._popScreenById(id),
+    });
   }
 
   static _popScreenById(id) {
@@ -245,7 +272,9 @@ class UIKit {
       el.addEventListener("click", (e) => {
         if (e.target === el) el._api.close();
       });
-      el.querySelector(".close-btn").addEventListener("click", () => el._api.close());
+      el.querySelector(".close-btn").addEventListener("click", () =>
+        el._api.close(),
+      );
     }
 
     if (!el._api) {
@@ -255,7 +284,10 @@ class UIKit {
         body: el.querySelector(".mini-overlay-body"),
         open(title) {
           el.querySelector(".mini-overlay-title").textContent = title || "";
-          el.querySelector(".close-btn").setAttribute("aria-label", UIKit.t("common.close"));
+          el.querySelector(".close-btn").setAttribute(
+            "aria-label",
+            UIKit.t("common.close"),
+          );
           el.classList.add("show");
           if (!UIKit._layers.includes(layer)) UIKit._push(layer);
           else document.body.style.overflow = "hidden";
@@ -293,8 +325,16 @@ class UIKit {
       const buttons = UIKit.el("div", "confirm-buttons");
       const isRtl = UIKit.isRTL();
       buttons.dir = isRtl ? "rtl" : "ltr";
-      const okBtn = UIKit.el("button", "confirm-btn ok", isPrompt ? "✔" : tr("common.yes"));
-      const cancelBtn = UIKit.el("button", "confirm-btn cancel", tr("common.cancel"));
+      const okBtn = UIKit.el(
+        "button",
+        "confirm-btn ok",
+        isPrompt ? "✔" : tr("common.yes"),
+      );
+      const cancelBtn = UIKit.el(
+        "button",
+        "confirm-btn cancel",
+        tr("common.cancel"),
+      );
       okBtn.type = cancelBtn.type = "button";
       buttons.append(okBtn, cancelBtn);
       dialog.appendChild(buttons);
@@ -359,7 +399,10 @@ class UIKit {
   static isRtlLang(code) {
     if (!code) return false;
     const base = String(code).split(/[-_]/)[0].toLowerCase();
-    const set = typeof RTL_LANGS !== "undefined" && RTL_LANGS instanceof Set ? RTL_LANGS : DEFAULT_RTL_LANGS;
+    const set =
+      typeof RTL_LANGS !== "undefined" && RTL_LANGS instanceof Set
+        ? RTL_LANGS
+        : DEFAULT_RTL_LANGS;
     return set.has(base);
   }
 
@@ -396,12 +439,39 @@ class UIKit {
     const doc = new DOMParser().parseFromString(String(html), "text/html");
 
     const ALLOWED = new Set([
-      "P", "BR", "B", "STRONG", "I", "EM", "U", "SPAN", "DIV",
-      "UL", "OL", "LI", "BLOCKQUOTE", "H1", "H2", "H3", "H4", "H5", "H6",
-      "A", "SUP", "SUB", "HR",
+      "P",
+      "BR",
+      "B",
+      "STRONG",
+      "I",
+      "EM",
+      "U",
+      "SPAN",
+      "DIV",
+      "UL",
+      "OL",
+      "LI",
+      "BLOCKQUOTE",
+      "H1",
+      "H2",
+      "H3",
+      "H4",
+      "H5",
+      "H6",
+      "A",
+      "SUP",
+      "SUB",
+      "HR",
     ]);
 
-    const ALLOWED_ATTRS = new Set(["href", "title", "dir", "lang", "target", "rel"]);
+    const ALLOWED_ATTRS = new Set([
+      "href",
+      "title",
+      "dir",
+      "lang",
+      "target",
+      "rel",
+    ]);
 
     const walk = (node) => {
       for (const child of [...node.childNodes]) {
@@ -454,7 +524,9 @@ class UIKit {
   static formatBytes(bytes) {
     const n = Number(bytes);
     const isAr = (window.quranApp?.getSetting?.("langue") || "ar") === "ar";
-    const units = isAr ? ["بايت", "ك.ب", "م.ب", "غ.ب"] : ["o", "Ko", "Mo", "Go"];
+    const units = isAr
+      ? ["بايت", "ك.ب", "م.ب", "غ.ب"]
+      : ["B", "KB", "MB", "GB"];
     if (!Number.isFinite(n) || n <= 0) return `${0} ${units[0]}`;
     let i = 0;
     let val = n;
@@ -492,7 +564,10 @@ class UIKit {
 
   static storageSet(key, value) {
     try {
-      localStorage.setItem(key, typeof value === "string" ? value : JSON.stringify(value));
+      localStorage.setItem(
+        key,
+        typeof value === "string" ? value : JSON.stringify(value),
+      );
     } catch {
       /* ignoré */
     }
@@ -515,7 +590,8 @@ class UIKit {
   // ---------- Téléchargement de fichier ----------
 
   static downloadFile(filename, content, mime = "application/json") {
-    const blob = content instanceof Blob ? content : new Blob([content], { type: mime });
+    const blob =
+      content instanceof Blob ? content : new Blob([content], { type: mime });
     const url = URL.createObjectURL(blob);
     const a = UIKit.el("a");
     a.href = url;
@@ -525,7 +601,11 @@ class UIKit {
   }
 
   static cssVar(name, fallback = "") {
-    return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+    return (
+      getComputedStyle(document.documentElement)
+        .getPropertyValue(name)
+        .trim() || fallback
+    );
   }
 
   static cssMs(name, fallbackMs) {
@@ -535,14 +615,6 @@ class UIKit {
     return /ms$/.test(v) ? n : n * 1000;
   }
 
-  static debounce(fn, delay = 300) {
-    let timer = null;
-    return (...args) => {
-      clearTimeout(timer);
-      timer = setTimeout(() => fn(...args), delay);
-    };
-  }
-
   // ---------- Sourates ----------
 
   static totalAyahsOf(surahId) {
@@ -550,12 +622,24 @@ class UIKit {
   }
 
   static surahName(id) {
-    return window.quranReader?.getSurahName?.(id) || window.quranCalculator?.getSurah?.(id)?.name || "";
+    return (
+      window.quranReader?.getSurahName?.(id) ||
+      window.quranCalculator?.getSurah?.(id)?.name ||
+      ""
+    );
   }
 
   // ---------- Partage / copie ----------
 
-  static async share({ title, text, url, subject, chooserTitle, files, webFile }) {
+  static async share({
+    title,
+    text,
+    url,
+    subject,
+    chooserTitle,
+    files,
+    webFile,
+  }) {
     const plugin = window.plugins?.socialsharing;
     if (plugin) {
       const options = { subject: subject ?? title };
@@ -613,7 +697,7 @@ class UIKit {
   // ---------- Swipe ----------
 
   static onSwipe(el, { onNext, onPrev, threshold = 70, cooldown = 0 } = {}) {
-    if (!el) return () => { };
+    if (!el) return () => {};
     let startX = 0;
     let startY = 0;
     let valid = false;
@@ -634,7 +718,8 @@ class UIKit {
       valid = false;
       const dx = e.changedTouches[0].clientX - startX;
       const dy = e.changedTouches[0].clientY - startY;
-      if (Math.abs(dx) <= Math.abs(dy) * 1.5 || Math.abs(dx) < threshold) return;
+      if (Math.abs(dx) <= Math.abs(dy) * 1.5 || Math.abs(dx) < threshold)
+        return;
 
       const now = Date.now();
       if (now - lastSwipe < cooldown) return;
@@ -663,7 +748,13 @@ class UIKit {
   }
 
   static toggleRow(label, checked, onChange) {
-    return UIKit.checkRow({ title: label, checked, onChange, className: "display-toggle-row", toggleOnLabel: true });
+    return UIKit.checkRow({
+      title: label,
+      checked,
+      onChange,
+      className: "display-toggle-row",
+      toggleOnLabel: true,
+    });
   }
 
   static langLabel(text) {
@@ -694,14 +785,22 @@ class UIKit {
     buttonsAfter = false,
     toggleOnLabel = false,
   }) {
-    const row = UIKit.el("div", `settings-row settings-checkbox-row ${className}`.trim());
+    const row = UIKit.el(
+      "div",
+      `settings-row settings-checkbox-row ${className}`.trim(),
+    );
 
     const cb = UIKit.el("input", "settings-checkbox");
     cb.type = "checkbox";
     cb.checked = checked;
     cb.addEventListener("change", () => onChange(cb.checked));
 
-    const label = UIKit._labelBlock(title, desc, "settings-row-desc", toggleOnLabel ? "label" : "div");
+    const label = UIKit._labelBlock(
+      title,
+      desc,
+      "settings-row-desc",
+      toggleOnLabel ? "label" : "div",
+    );
     if (toggleOnLabel) {
       cb.id = `toggle-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
       label.htmlFor = cb.id;
@@ -716,7 +815,13 @@ class UIKit {
   }
 
   static checkboxRow(title, desc, checked, onChange, extraButtons = []) {
-    return UIKit.checkRow({ title, desc, checked, onChange, buttons: extraButtons });
+    return UIKit.checkRow({
+      title,
+      desc,
+      checked,
+      onChange,
+      buttons: extraButtons,
+    });
   }
 
   static navRow(title, subtitleOrOnClick, maybeOnClick) {
@@ -745,7 +850,16 @@ class UIKit {
     return row;
   }
 
-  static sliderRow(title, value, min, max, onChange, unit = "px", previewText = null, previewClass = "") {
+  static sliderRow(
+    title,
+    value,
+    min,
+    max,
+    onChange,
+    unit = "px",
+    previewText = null,
+    previewClass = "",
+  ) {
     const row = UIKit.el("div", "settings-row settings-row-slider");
     let current = Number(value);
 
@@ -756,7 +870,11 @@ class UIKit {
 
     let previewEl = null;
     if (previewText) {
-      previewEl = UIKit.el("div", `settings-slider-preview ${previewClass}`.trim(), previewText);
+      previewEl = UIKit.el(
+        "div",
+        `settings-slider-preview ${previewClass}`.trim(),
+        previewText,
+      );
       previewEl.style.fontSize = current + "px";
     }
 
@@ -786,8 +904,14 @@ class UIKit {
 
   // ---------- Sélecteurs ----------
 
-  static optionRow(text, { current = false, className = "", onClick = null } = {}) {
-    const row = UIKit.el("div", `settings-row settings-option-row ${className}`.trim());
+  static optionRow(
+    text,
+    { current = false, className = "", onClick = null } = {},
+  ) {
+    const row = UIKit.el(
+      "div",
+      `settings-row settings-option-row ${className}`.trim(),
+    );
     if (current) row.classList.add("choice-current");
     row.appendChild(UIKit._labelBlock(text));
     if (current) row.appendChild(UIKit.el("span", "choice-check", "🟢"));
@@ -819,21 +943,31 @@ class UIKit {
   }
 
   static centerIn(container, el, ratio) {
-    const relativeTop = el.getBoundingClientRect().top - container.getBoundingClientRect().top + container.scrollTop;
-    const top = relativeTop - container.clientHeight * ratio + el.clientHeight / 2;
+    const relativeTop =
+      el.getBoundingClientRect().top -
+      container.getBoundingClientRect().top +
+      container.scrollTop;
+    const top =
+      relativeTop - container.clientHeight * ratio + el.clientHeight / 2;
     container.scrollTo({ top: Math.max(0, top), behavior: "auto" });
   }
 
   static surahPicker(id, title, current, onSelect) {
     const surahs = window.quranCalculator?.getAllSurahs?.() || [];
-    const items = surahs.map((s) => ({ value: s.s_id, label: `${s.s_id}. ${UIKit.surahName(s.s_id)}` }));
+    const items = surahs.map((s) => ({
+      value: s.s_id,
+      label: `${s.s_id}. ${UIKit.surahName(s.s_id)}`,
+    }));
     UIKit.picker(id, title, items, current, onSelect);
   }
 
   static ayahPicker(id, title, surahId, current, onSelect) {
     const label = UIKit.t("common.ayah");
     const total = UIKit.totalAyahsOf(surahId) || 1;
-    const items = Array.from({ length: total }, (_, i) => ({ value: i + 1, label: `${label} ${i + 1}` }));
+    const items = Array.from({ length: total }, (_, i) => ({
+      value: i + 1,
+      label: `${label} ${i + 1}`,
+    }));
     UIKit.picker(id, title, items, current, onSelect);
   }
 
@@ -865,19 +999,30 @@ class UIKit {
       a.val.textContent = `${ayahLabel} ${p.a}`;
     };
     s.btn.addEventListener("click", () => {
-      UIKit.surahPicker(`${idPrefix}SurahPicker`, `${titlePrefix} ${UIKit.t("common.surah")}`.trim(), p.s, (val) => {
-        p.s = val;
-        p.a = 1;
-        show();
-        onChange?.();
-      });
+      UIKit.surahPicker(
+        `${idPrefix}SurahPicker`,
+        `${titlePrefix} ${UIKit.t("common.surah")}`.trim(),
+        p.s,
+        (val) => {
+          p.s = val;
+          p.a = 1;
+          show();
+          onChange?.();
+        },
+      );
     });
     a.btn.addEventListener("click", () => {
-      UIKit.ayahPicker(`${idPrefix}AyahPicker`, `${titlePrefix} ${ayahLabel}`.trim(), p.s, p.a, (val) => {
-        p.a = val;
-        show();
-        onChange?.();
-      });
+      UIKit.ayahPicker(
+        `${idPrefix}AyahPicker`,
+        `${titlePrefix} ${ayahLabel}`.trim(),
+        p.s,
+        p.a,
+        (val) => {
+          p.a = val;
+          show();
+          onChange?.();
+        },
+      );
     });
     const row = UIKit.el("div", "aya-pair");
     row.append(s.wrap, a.wrap);
@@ -887,15 +1032,23 @@ class UIKit {
 
   // ---------- Recherche ----------
 
-  static highlightArabic(text, query, { normalize = (s) => s, diacritics = false } = {}) {
+  static highlightArabic(
+    text,
+    query,
+    { normalize = (s) => s, diacritics = false } = {},
+  ) {
     if (!text || !query) return UIKit.esc(text);
     const escaped = UIKit.esc(text);
     const nq = normalize(String(query).toLowerCase());
     if (!nq) return escaped;
 
-    const VARIANTS = { "ا": "[اأإآٱ]", "ي": "[يى]", "ه": "[هة]" };
-    const DIAC = diacritics ? "[\u064B-\u065F\u0670\u06D6-\u06ED\u0610-\u061A]*" : "";
-    const parts = [...nq].map((ch) => VARIANTS[ch] || ch.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    const VARIANTS = { ا: "[اأإآٱ]", ي: "[يى]", ه: "[هة]" };
+    const DIAC = diacritics
+      ? "[\u064B-\u065F\u0670\u06D6-\u06ED\u0610-\u061A]*"
+      : "";
+    const parts = [...nq].map(
+      (ch) => VARIANTS[ch] || ch.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+    );
     let regex;
     try {
       regex = new RegExp(`(${parts.join(DIAC)}${DIAC})`, "gi");

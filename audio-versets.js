@@ -1500,7 +1500,7 @@ class QuranAudioPlayer {
     overlay.content.innerHTML = this.buildOverlayUI();
     this.attachOverlayEvents(overlay.content.querySelector(".audio-body") || overlay.content);
     this._hideBar();
-    this.elements.fab?.classList.add("hidden");   // ← AJOUT
+    this.elements.fab?.classList.add("hidden");
     om.showOverlay("audio");
   }
 

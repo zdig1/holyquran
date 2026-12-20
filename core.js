@@ -370,7 +370,8 @@ class QuranApp {
     const { available } = index;
     const saved = localStorage.getItem("quran_langue");
     if (saved && available.includes(saved)) return saved;
-    const sysLang = (navigator.language || "en").split("-")[0].toLowerCase();
+    const raw = (navigator.language || "en").split("-")[0].toLowerCase();
+    const sysLang = { fa: "pr", ckb: "ku" }[raw] || raw; // pr = persan, ku = kurde dans l'app
     if (available.includes(sysLang)) return sysLang;
     return index.default || available[0] || "ar";
   }
@@ -434,7 +435,7 @@ class QuranApp {
     this.settings.langue = this.currentLang;
     UIKit.storageSet("quran_langue", this.currentLang);
     document.documentElement.dir = this.lang.dir || "rtl";
-    document.documentElement.lang = this.lang.code || "ar";
+    document.documentElement.lang = this.lang.code === "pr" ? "fa" : this.lang.code || "ar";
   }
 
   t(path, vars = null) {

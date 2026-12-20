@@ -2429,12 +2429,6 @@
     margin: 0.2rem 0;
   }
 
-  .audio-sleep-row {
-    display: flex;
-    justify-content: center;
-    margin-top: 10px;
-  }
-
   .audio-sleep-pill {
     display: inline-flex;
     align-items: center;
@@ -3454,7 +3448,6 @@
   .recite-dl-pct {
     font-size: var(--text-sm);
     color: var(--text-light);
-    direction: ltr;
   }
 
   .recite-dl-bar {
@@ -3927,6 +3920,36 @@
       max-width: 780px;
       margin-inline: auto;
     }
+
+    /* Éléments fixes alignés sur la colonne centrale */
+    .header,
+    .footer {
+      inset-inline: max(5px, calc((100% - 780px) / 2));
+    }
+
+    .audio-bar,
+    .recite-bar {
+      inset-inline: max(0px, calc((100% - 780px) / 2));
+    }
+
+    .audio-fab {
+      inset-inline-end: max(var(--space-lg), calc((100% - 780px) / 2 + var(--space-lg)));
+    }
+
+    .toast {
+      max-width: min(80%, 32rem);
+    }
+  }
+
+  /* Cibles tactiles minimales */
+  :is(#editGoalsBtn, #sleepBtn, #offlineBtn, #set_reset, .stats-edit-btn) {
+    min-height: 2.25rem;
+  }
+
+  :is(.about-footer a, .about-credits-line a) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
   }
 }
 
@@ -4268,11 +4291,6 @@
     font-size: var(--text-sm);
     color: var(--text-light);
     margin-top: 2px;
-  }
-
-  .confirm-dialog.stats-settings-dialog {
-    max-width: var(--content-max);
-    max-height: 80vh;
   }
 
   .stats-set-card {

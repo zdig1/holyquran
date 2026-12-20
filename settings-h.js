@@ -168,7 +168,6 @@ Object.assign(OverlayManager.prototype, {
   },
 
   _settingsMiscSection() {
-    const app = window.quranApp;
     const t = UIKit.t;
     const section = UIKit.section(t("settings.section_misc"));
 

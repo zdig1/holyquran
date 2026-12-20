@@ -10,7 +10,7 @@
 
   // SECTION À MODIFIER
   const APP_ID = "holyquran";
-  const APP_VERSION = "1.0.4";
+  const APP_VERSION = "1.0.5";
   const APP_NAME = "Holy Quran";
   // Textes de secours
   const TEXTS = {
