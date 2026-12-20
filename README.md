@@ -1,4 +1,10 @@
-# Holy Quran
+<p align="center">
+  <img src="media/icon-192.png" width="120" alt="Quran Reader">
+</p>
+
+
+
+<h1 align="center">Holy Quran</h1>
 
 **The Quran app that listens to you.** Read aloud and get word-by-word feedback, track your progress, and listen offline — free, no ads.
 
