@@ -1,4 +1,10 @@
-# Holy Quran
+<p align="center">
+  <img src="media/icon-192.png" width="120" alt="Quran Reader">
+</p>
+
+
+
+<h1 align="center">Holy Quran</h1>
 
 **The Quran app that listens to you.** Read aloud and get word-by-word feedback, track your progress, and listen offline — free, no ads.
 
@@ -37,7 +43,7 @@
 
 | Reading | Recitation | Statistics |
 |---|---|---|
-| ![Reading](https://quran-58c7cd.gitlab.io/images/h2.webp) | ![Recitation](https://quran-58c7cd.gitlab.io/images/h4.webp) | ![Statistics](https://quran-58c7cd.gitlab.io/images/h3.webp) |
+| ![Reading](https://quran-58c7cd.gitlab.io/images/h2.webp) | ![Recitation](https://quran-58c7cd.gitlab.io/images/h4.webp) | ![Statistics](https://quran-58c7cd.gitlab.io/images/m5.webp) |
 
 ## 🎤 AI recitation check — how it works
 
