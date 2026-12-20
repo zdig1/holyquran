@@ -3390,6 +3390,14 @@
     direction: rtl;
   }
 
+  .recite-word-err-value--missing {
+    font-family: inherit !important;
+    font-size: var(--text-lg);
+    font-style: italic;
+    font-weight: 600;
+    color: var(--text-light);
+  }
+
   .recite-word-err-arrow {
     font-size: var(--text-lg);
     color: var(--text-lighter);

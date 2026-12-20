@@ -237,9 +237,7 @@
     "offline_resume": "▶ استئناف",
     "offline_download_auto": "تحميل تلقائي",
     "offline_download_manual": "تحميل",
-    "offline_player_unavailable": "⚠️ المشغل غير متاح",
-    "download_complete": "✅ تم التحميل",
-    "download_in_progress": "⏳ تحميل آخر قيد التنفيذ"
+    "offline_player_unavailable": "⚠️ المشغل غير متاح"
   },
   "memorize": {
     "in_progress": "التكرار قيد التشغيل",
@@ -280,6 +278,7 @@
     "stop": "إيقاف",
     "hide": "إخفاء الآيات",
     "show": "إظهار الآيات",
+    "collapse": "تصغير",
     "options": "خيارات الاستظهار",
     "strict": "الصرامة",
     "easy": "سهل",
@@ -318,7 +317,18 @@
     "word_err_expected": "الصواب",
     "word_err_heard": "نطقك",
     "word_err_retry": "إعادة الاستظهار من الآية",
-    "word_err_close": "إغلاق"
+    "word_err_close": "إغلاق",
+    "word_err_missing": "لم تُسمع",
+    "word_err_missing_desc": "لم تُسمع هذه الكلمة أثناء القراءة — قد تكون تجاوزتها.",
+    "word_err_sub_desc": "نُطق «{heard}» بدلًا من «{exp}».",
+    "word_err_del_desc": "لم يُسمع «{exp}» في هذه الكلمة.",
+    "word_err_ins_desc": "سُمع صوت زائد «{heard}» في هذه الكلمة.",
+    "snd_a": "الفتحة",
+    "snd_i": "الكسرة",
+    "snd_u": "الضمة",
+    "snd_aa": "مدّ الألف",
+    "snd_ii": "مدّ الياء",
+    "snd_uu": "مدّ الواو"
   },
   "settings": {
     "section_general": "🛠️ عام",
@@ -423,6 +433,8 @@
     "theme_day": "☀️ تم تفعيل الوضع الفاتح",
     "theme_night": "🌙 تم تفعيل الوضع الداكن",
     "theme_sepia": "📜 تم تفعيل الوضع البني",
-    "press_back_again": "↩️ اضغط مرة أخرى للخروج"
+    "press_back_again": "↩️ اضغط مرة أخرى للخروج",
+    "download_complete": "✅ تم التحميل",
+    "download_in_progress": "⏳ تحميل آخر قيد التنفيذ"
   }
 }

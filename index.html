@@ -3,6 +3,20 @@
 
 <head>
     <meta charset="UTF-8">
+
+<!-- ---------- Sécurité (CSP) ---------- -->
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self';
+        script-src 'self';
+        style-src 'self' 'unsafe-inline';
+        img-src 'self' data: blob:;
+        connect-src 'self' http://127.0.0.1:* http://localhost:* ws://127.0.0.1:* ws://localhost:* https://quran-58c7cd.gitlab.io https://everyayah.com;
+        media-src 'self' https://everyayah.com blob:;
+        object-src 'none';
+        frame-src 'none';
+        base-uri 'self';
+        form-action 'none';">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Holy Quran</title>
     <meta name="description"
@@ -13,18 +27,6 @@
     <link rel="icon" href="./media/icon-192.png" type="image/png">
     <meta name="format-detection" content="telephone=no">
 
-    <!-- ---------- Sécurité (CSP) ---------- -->
-    <meta http-equiv="Content-Security-Policy" content="
-        default-src 'self';
-        script-src 'self' 'unsafe-inline' https://web.quranlab.ai https://web2.quranlab.ai https://*.tajweedformer.com blob:;
-        style-src 'self' 'unsafe-inline';
-        img-src 'self' data: blob:;
-        connect-src 'self' http://127.0.0.1:* http://localhost:* ws://127.0.0.1:* ws://localhost:* https://quran-58c7cd.gitlab.io https://everyayah.com https://web.quranlab.ai https://web2.quranlab.ai https://*.tajweedformer.com https://api.quranlab.ai https://*.r2.cloudflarestorage.com;
-        media-src 'self' https://everyayah.com blob:;
-        object-src 'none';
-        frame-src https://web.quranlab.ai https://web2.quranlab.ai https://*.tajweedformer.com;
-        base-uri 'self';
-        form-action 'none';">
 </head>
 
 <body>
