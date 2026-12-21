@@ -209,12 +209,11 @@
     "sleep_cancelled": "Timer cancelled",
     "sleep_stopped": "Playback stopped by timer",
     "minutes": "min",
+    "downloaded": "Downloaded",
     "download_surah": "Download surah",
     "download_resume": "Resume",
     "download_pin": "Pin surah",
-    "downloaded_delete": "Downloaded — delete",
     "manage_downloads": "Manage downloads",
-    "confirm_delete_download": "Delete this surah's download?",
     "offline_downloads": "Audio downloads",
     "offline_empty": "No downloads",
     "offline_verses": "verses",
@@ -231,12 +230,8 @@
     "offline_delete_reciter": "Delete all downloads of « {name} » ?",
     "offline_confirm_auto": "Delete all auto downloads?",
     "offline_confirm_all": "Delete all audio downloads?",
-    "offline_downloading": "⏳ {mode}{name}: {done} / {total}",
-    "offline_paused": "⏸ Paused « {name} »: {done} / {total}",
     "offline_pause": "⏸ Pause",
     "offline_resume": "▶ Resume",
-    "offline_download_auto": "Auto download",
-    "offline_download_manual": "Download",
     "offline_player_unavailable": "⚠️ Player unavailable"
   },
   "memorize": {
@@ -388,6 +383,11 @@
     "idgham_wo_ghunnah": "Idgham without ghunna",
     "idgham_mutajanisayn": "Idgham mutajanisayn",
     "idgham_mutaqaribayn": "Idgham mutaqaribayn"
+  },
+  "khatm": {
+    "button": "Du'a for completing the Quran",
+    "title": "Du'a for completing the Quran",
+    "text": "O Allah, have mercy on me through the Quran; make it for me a guide, a light, a direction and a mercy.\n\nO Allah, remind me of what I have forgotten of it, teach me what I have not known of it, grant me its recitation during the hours of the night and the ends of the day, and make it an argument in my favour, O Lord of the worlds.\n\nO Allah, set right my religion, which is the safeguard of all my affairs; set right my worldly life, in which is my livelihood; set right my hereafter, to which I will return; make life an increase for me in every good, and death a rest for me from every evil.\n\nO Allah, make the best of my life its end, the best of my deeds their conclusion, and the best of my days the day I meet You.\n\nO Allah, I ask You for a pleasant life, an upright death, and a return that is neither shameful nor disgraceful.\n\nO Allah, I ask You for the best of requests, the best of supplication, the best of success, the best of knowledge, the best of action, the best of reward, the best of life and the best of death. Make me steadfast, make my scales heavy, make my faith true, raise my rank, accept my prayer, forgive my sins, and I ask You for the highest ranks of Paradise.\n\nO Allah, I ask You for that which makes Your mercy certain, that which secures Your forgiveness, safety from every sin, the gain of every good deed, success in attaining Paradise and salvation from the Fire.\n\nO Allah, make the outcome of all our affairs good, and protect us from the disgrace of this world and the punishment of the hereafter.\n\nO Allah, grant us such fear of You as stands between us and disobeying You, and such obedience to You as brings us to Your Paradise, and such certainty as makes the calamities of this world easy for us to bear. Let us enjoy our hearing, our sight and our strength as long as You keep us alive, and make them our inheritors. Grant us redress against those who wronged us, help us against those who are hostile to us, do not make our trial in our religion, do not make this world our greatest concern or the limit of our knowledge, and do not give power over us to one who has no mercy on us.\n\nO Allah, leave no sin of ours unforgiven, no worry unrelieved, no debt unpaid, and no need of this world and the next unfulfilled, O Most Merciful of the merciful.\n\nOur Lord, grant us good in this world and good in the hereafter, and protect us from the punishment of the Fire. May Allah send blessings upon our Prophet Muhammad, his family and his best companions, and grant them abundant peace."
   },
   "about": {
     "title": "The Holy Quran",

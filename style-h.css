@@ -1992,23 +1992,34 @@
     margin: 0;
   }
 
+  /* Barre de progression commune (gestionnaire, audio hors ligne, Quran Lab) */
+  .download-progress-bar,
+  .offline-bar,
+  .recite-dl-bar {
+    height: 8px;
+    background: var(--border);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+  }
+
+  .download-progress-fill,
+  .offline-bar span,
+  .recite-dl-fill {
+    display: block;
+    height: 100%;
+    background: var(--primary);
+    transition: width 0.2s ease;
+  }
+
   .download-progress-bar {
     flex: 0 1 44px;
     width: 44px;
     min-width: 24px;
     max-width: 52px;
-    height: 6px;
-    background: var(--surface-alt);
-    border: var(--border-default);
-    border-radius: 3px;
-    overflow: hidden;
   }
 
   .download-progress-fill {
-    height: 100%;
     width: 0;
-    background: var(--primary);
-    transition: width 0.2s ease;
   }
 
   .download-progress-pct {
@@ -2017,7 +2028,7 @@
     white-space: nowrap;
     flex-shrink: 0;
     margin-inline-start: 0;
-    opacity: 0.85;
+    color: var(--text-light);
   }
 
   .downloads-item> :last-child {
@@ -2441,10 +2452,10 @@
     border-radius: var(--radius-full);
   }
 
-  .audio-sleep-pill.active {
-    color: var(--on-primary);
-    background: var(--primary);
+  .audio-sleep-pill.is-done {
+    color: var(--primary);
     border-color: var(--primary);
+    pointer-events: none;
   }
 
   /* Boutons Audio */
@@ -2875,17 +2886,35 @@
     display: none;
   }
 
-  .offline-job-head {
+  .offline-job-main {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
+  }
+
+  .offline-job-name {
+    min-width: 0;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .offline-line {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    width: 100%;
+    min-width: 0;
   }
 
-  .offline-job-text {
-    min-width: 0;
-    text-align: start;
+  .offline-line.sub {
+    min-height: 1.4rem;
+  }
+
+  .offline-row-actions {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
   }
 
   .offline-job.is-paused .offline-bar span {
@@ -2921,17 +2950,6 @@
 
   .offline-bar {
     width: 100%;
-    height: 8px;
-    overflow: hidden;
-    background: var(--surface-alt);
-    border-radius: var(--radius-full);
-  }
-
-  .offline-bar span {
-    display: block;
-    height: 100%;
-    background: var(--active-green);
-    transition: width 0.2s ease;
   }
 
   .offline-bar.mini {
@@ -2978,6 +2996,7 @@
     min-width: 0;
     display: flex;
     flex-direction: column;
+    gap: 2px;
   }
 
   .offline-row-name {
@@ -3008,7 +3027,8 @@
 
   .offline-del,
   .offline-play,
-  .offline-resume {
+  .offline-resume,
+  .offline-icon-btn {
     background: none;
     border: none;
     padding: 4px;
@@ -3045,6 +3065,14 @@
 
   .offline-reciter-block:not([open]) .offline-reciter-head::before {
     content: "◂";
+  }
+
+  .offline-reciter-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
   }
 
   .offline-reciter-name {
@@ -3452,17 +3480,10 @@
 
   .recite-dl-bar {
     width: 100%;
-    height: 8px;
-    border-radius: 4px;
-    background: var(--surface-alt);
-    overflow: hidden;
   }
 
   .recite-dl-fill {
-    height: 100%;
     width: 0;
-    background: var(--primary);
-    transition: width 0.2s;
   }
 
   .recite-dl-note {
@@ -3939,6 +3960,28 @@
     .toast {
       max-width: min(80%, 32rem);
     }
+  }
+
+  /* Du'a de fin de khatma */
+  .khatm-dua {
+    white-space: pre-line;
+    line-height: 1.9;
+    font-size: var(--text-md);
+    color: var(--text);
+    text-align: start;
+    padding: var(--space-sm) 0;
+  }
+
+  .khatm-dua-ar {
+    font-family: var(--font-quran-arabic);
+    font-size: var(--text-xl);
+    line-height: 2.2;
+    text-align: center;
+  }
+
+  /* L'emoji ne doit pas être retourné en LTR comme les flèches */
+  html[dir="ltr"] .footer-next.is-khatm .footer-arrow {
+    transform: none;
   }
 
   /* Cibles tactiles minimales */

@@ -209,12 +209,11 @@
     "sleep_cancelled": "Minuterie désactivée",
     "sleep_stopped": "Lecture arrêtée par le minuteur",
     "minutes": "min",
+    "downloaded": "Téléchargée",
     "download_surah": "Télécharger la sourate",
     "download_resume": "Reprendre",
     "download_pin": "Épingler",
-    "downloaded_delete": "Téléchargée — supprimer",
     "manage_downloads": "Gérer les téléchargements",
-    "confirm_delete_download": "Supprimer le téléchargement de cette sourate ?",
     "offline_downloads": "Téléchargements audio",
     "offline_empty": "Aucun téléchargement",
     "offline_verses": "versets",
@@ -231,12 +230,8 @@
     "offline_delete_reciter": "Supprimer tous les téléchargements de « {name} » ?",
     "offline_confirm_auto": "Supprimer tous les téléchargements automatiques ?",
     "offline_confirm_all": "Supprimer tous les téléchargements audio ?",
-    "offline_downloading": "⏳ {mode}{name} : {done} / {total}",
-    "offline_paused": "⏸ En pause « {name} » : {done} / {total}",
     "offline_pause": "⏸ Pause",
     "offline_resume": "▶ Reprendre",
-    "offline_download_auto": "Téléchargement auto",
-    "offline_download_manual": "Téléchargement",
     "offline_player_unavailable": "⚠️ Lecteur indisponible"
   },
   "memorize": {
@@ -388,6 +383,11 @@
     "idgham_wo_ghunnah": "Idgham sans ghunna",
     "idgham_mutajanisayn": "Idgham mutajanisayn",
     "idgham_mutaqaribayn": "Idgham mutaqaribayn"
+  },
+  "khatm": {
+    "button": "Du'a de fin de khatma",
+    "title": "Du'a de fin de khatma",
+    "text": "Ô Allah, fais-moi miséricorde par le Coran ; fais-en pour moi un guide, une lumière, une direction et une miséricorde.\n\nÔ Allah, rappelle-moi ce que j'en ai oublié, enseigne-moi ce que j'en ai ignoré, accorde-moi de le réciter aux heures de la nuit et aux extrémités du jour, et fais-en un argument en ma faveur, ô Seigneur des mondes.\n\nÔ Allah, améliore ma religion, sauvegarde de toutes mes affaires ; améliore ma vie ici-bas, où se trouve ma subsistance ; améliore mon au-delà, vers lequel je retournerai ; fais de la vie un surcroît de tout bien pour moi, et de la mort un repos de tout mal.\n\nÔ Allah, fais que le meilleur de ma vie soit sa fin, le meilleur de mes œuvres leur conclusion, et le meilleur de mes jours le jour où je te rencontrerai.\n\nÔ Allah, je te demande une vie agréable, une mort droite et un retour sans honte ni déshonneur.\n\nÔ Allah, je te demande le meilleur de ce que l'on demande, le meilleur de l'invocation, de la réussite, de la science, de l'action, de la récompense, de la vie et de la mort. Affermis-moi, alourdis ma balance, rends ma foi véritable, élève mon rang, accepte ma prière, pardonne mes fautes, et je te demande les degrés les plus élevés du Paradis.\n\nÔ Allah, je te demande ce qui rend ta miséricorde certaine, ce qui assure ton pardon, la préservation de tout péché, le gain de tout bien, la victoire du Paradis et le salut du Feu.\n\nÔ Allah, rends bonne l'issue de toutes nos affaires, et protège-nous de l'humiliation de ce monde et du châtiment de l'au-delà.\n\nÔ Allah, accorde-nous de ta crainte ce qui nous sépare de ta désobéissance, de ton obéissance ce qui nous mène à ton Paradis, et de la certitude ce qui allège pour nous les épreuves de ce monde. Fais-nous jouir de notre ouïe, de notre vue et de notre force tant que tu nous fais vivre, et fais-en notre héritier. Accorde-nous réparation contre celui qui nous a lésés, secours-nous contre ceux qui nous sont hostiles, ne place pas notre épreuve dans notre religion, ne fais pas de ce monde notre plus grand souci ni le terme de notre savoir, et ne donne pas pouvoir sur nous à celui qui n'a pas de pitié pour nous.\n\nÔ Allah, ne laisse subsister pour nous aucun péché sans le pardonner, aucun souci sans le dissiper, aucune dette sans l'acquitter, aucun besoin de ce monde et de l'au-delà sans le combler, ô Le plus miséricordieux des miséricordieux.\n\nSeigneur, accorde-nous une belle part ici-bas et une belle part dans l'au-delà, et protège-nous du châtiment du Feu. Qu'Allah prie sur notre Prophète Muhammad, sur sa famille et ses meilleurs compagnons, et le salue d'un salut abondant."
   },
   "about": {
     "title": "Le Saint Coran",

@@ -307,6 +307,15 @@
       return { verses, bytes, auto, surahs: [...bySurah.values()].sort((x, y) => x.s - y.s) };
     }
 
+    surahBytes(rec, s) {
+      let bytes = 0;
+      for (const [k, info] of this.idx) {
+        const p = parseKey(k);
+        if (p.rec === rec && p.s === s) bytes += info.z || 0;
+      }
+      return bytes;
+    }
+
     reciters() {
       const map = new Map();
       for (const [k, info] of this.idx) {
@@ -365,18 +374,26 @@
       const playable = total && r.count >= total;
       const resumable = total && r.manual > 0 && r.count < total;
       const ayahUnit = t("offline_verses");
+      // En cours : « 4 / 7 » ; terminé : le total seul
+      const countText = playable ? String(total) : autoOnly ? String(r.count) : `${r.count} / ${total || "?"}`;
       return `
       <div class="offline-row" data-rec="${rec}" data-surah="${r.s}">
-      <div class="offline-row-main">
-        <span class="offline-row-name">${r.s}. ${surahName(r.s)}</span>
-        <span class="offline-row-meta">${autoOnly ? String(r.count) : `${r.count} / ${total || "?"}`} ${ayahUnit} • <bdi dir="ltr">${fmtBytes(r.bytes)}</bdi></span>
-        ${total && !autoOnly ? `<div class="offline-bar mini"><span style="width:${Math.round((r.count / total) * 100)}%"></span></div>` : ""}
-      </div>
-      <span class="offline-tag${autoOnly ? " auto" : ""}">${tag}</span>
-      ${resumable ? `<button type="button" class="offline-resume" data-act="download" data-rec="${rec}" data-surah="${r.s}" aria-label="${t("offline_resume")}">⬇️</button>` : ""}
-      ${playable ? `<button type="button" class="offline-play" data-act="play" data-rec="${rec}" data-surah="${r.s}" aria-label="${UIKit.t("audio.play")}">▶️</button>` : ""}
-      <button type="button" class="offline-del" data-act="del-surah" data-rec="${rec}" data-surah="${r.s}" aria-label="${UIKit.t("common.delete")}">🗑️</button>
-    </div>`;
+        <div class="offline-row-main">
+          <div class="offline-line">
+            <span class="offline-row-name">${r.s}. ${surahName(r.s)}</span>
+            <span class="offline-row-actions">
+              ${resumable ? `<button type="button" class="offline-resume" data-act="download" data-rec="${rec}" data-surah="${r.s}" aria-label="${t("offline_resume")}">⬇️</button>` : ""}
+              ${playable ? `<button type="button" class="offline-play" data-act="play" data-rec="${rec}" data-surah="${r.s}" aria-label="${UIKit.t("audio.play")}">▶️</button>` : ""}
+              <button type="button" class="offline-del" data-act="del-surah" data-rec="${rec}" data-surah="${r.s}" aria-label="${UIKit.t("common.delete")}">🗑️</button>
+            </span>
+          </div>
+          <div class="offline-line sub">
+            <span class="offline-tag${autoOnly ? " auto" : ""}">${tag}</span>
+            <span class="offline-row-meta"><bdi dir="ltr" class="offline-count">${countText}</bdi> ${ayahUnit} • <bdi dir="ltr">${fmtBytes(r.bytes)}</bdi></span>
+          </div>
+          ${total && !autoOnly ? `<div class="offline-bar mini"><span style="width:${Math.round((r.count / total) * 100)}%"></span></div>` : ""}
+        </div>
+      </div>`;
     }
 
     _remoteRows(rec, downloadedSurahs) {
@@ -386,13 +403,19 @@
         .filter((su) => !downloadedSurahs.has(su.s_id))
         .map(
           (su) => `
-                <div class="offline-row" data-rec="${rec}" data-surah="${su.s_id}">
-            <div class="offline-row-main">
+        <div class="offline-row" data-rec="${rec}" data-surah="${su.s_id}">
+          <div class="offline-row-main">
+            <div class="offline-line">
               <span class="offline-row-name">${su.s_id}. ${surahName(su.s_id)}</span>
+              <span class="offline-row-actions">
+                <button type="button" class="offline-resume" data-act="download" data-rec="${rec}" data-surah="${su.s_id}" aria-label="${UIKit.t("common.download")}">⬇️</button>
+              </span>
+            </div>
+            <div class="offline-line sub">
               <span class="offline-row-meta">${String(su.verses_count)} ${ayahUnit}</span>
             </div>
-            <button type="button" class="offline-resume" data-act="download" data-rec="${rec}" data-surah="${su.s_id}" aria-label="${UIKit.t("common.download")}">⬇️</button>
-          </div>`,
+          </div>
+        </div>`,
         );
       if (!rows.length) return "";
       return `
@@ -423,9 +446,16 @@
           return `
 <details class="offline-reciter-block" data-key="${r.rec}"${r.rec === active ? " open" : ""}>
             <summary class="offline-reciter-head">
-              <span class="offline-reciter-name">${reciterName(r.rec)}${r.rec === active ? ` <span class="offline-tag">${t("offline_current")}</span>` : ""}</span>
-              <span class="offline-row-meta">${String(r.verses)} ${ayahUnit} • ${fmtBytes(r.bytes)}</span>
-              <button type="button" class="offline-del" data-act="del-rec" data-rec="${r.rec}" aria-label="${t("offline_delete_reciter", { name: reciterName(r.rec) })}">🗑️</button>
+              <div class="offline-reciter-main">
+                <div class="offline-line">
+                  <span class="offline-reciter-name">${reciterName(r.rec)}</span>
+                  <button type="button" class="offline-del" data-act="del-rec" data-rec="${r.rec}" aria-label="${t("offline_delete_reciter", { name: reciterName(r.rec) })}">🗑️</button>
+                </div>
+                <div class="offline-line sub">
+                  ${r.rec === active ? `<span class="offline-tag">${t("offline_current")}</span>` : "<span></span>"}
+                  <span class="offline-row-meta"><bdi dir="ltr">${fmtBytes(r.bytes)}</bdi></span>
+                </div>
+              </div>
             </summary>
             <div class="offline-list">${sum.surahs.map((row) => this._surahRow(r.rec, row)).join("")}</div>
             ${r.rec === active ? this._remoteRows(r.rec, new Set(sum.surahs.map((x) => x.s))) : ""}
@@ -546,40 +576,36 @@
       if (el.dataset.state !== state) {
         el.dataset.state = state;
         el.innerHTML = `
-        <div class="offline-job-head">
-          <div class="offline-job-text"></div>
-          ${state === "running"
-            ? `<button type="button" class="offline-btn compact" id="offlineCancel">${t("offline_pause")}</button>`
-            : `<button type="button" class="offline-btn compact" id="offlineResume" data-act="download">${t("offline_resume")}</button>`}
+        <div class="offline-job-main">
+          <div class="offline-line">
+            <span class="offline-job-name"></span>
+            ${state === "running"
+              ? `<button type="button" class="offline-icon-btn" id="offlineCancel" aria-label="${t("offline_pause")}">⏸</button>`
+              : `<button type="button" class="offline-icon-btn" id="offlineResume" data-act="download" aria-label="${t("offline_resume")}">▶️</button>`}
+          </div>
+          <div class="offline-line sub">
+            <span class="offline-tag"></span>
+            <span class="offline-row-meta"></span>
+          </div>
         </div>
         <div class="offline-bar"><span></span></div>`;
         el.querySelector("#offlineCancel")?.addEventListener("click", () => this.store.cancel());
       }
 
-      let text, pct;
-      if (job) {
-        const sName = job.surah ? surahName(job.surah) : "";
-        pct = job.total ? Math.round((job.done / job.total) * 100) : 0;
-        const modeLabel = t(job.mode === MODE_AUTO ? "offline_download_auto" : "offline_download_manual");
-        text = t("offline_downloading", {
-          mode: modeLabel,
-          name: sName ? ` «${sName}»` : "",
-          done: String(job.done),
-          total: String(job.total),
-        });
-      } else {
-        const pName = surahName(paused.surah);
-        pct = Math.round((paused.done / paused.total) * 100);
-        text = t("offline_paused", {
-          name: pName,
-          done: String(paused.done),
-          total: String(paused.total)
-        });
+      const cur = job || paused;
+      const isAuto = job?.mode === MODE_AUTO;
+      const pct = cur.total ? Math.round((cur.done / cur.total) * 100) : 0;
+      const bytes = cur.surah ? this.store.surahBytes(cur.rec, cur.surah) : 0;
+      const tag = el.querySelector(".offline-tag");
+      el.querySelector(".offline-job-name").textContent = `⏳ ${cur.surah ? `${cur.surah}. ${surahName(cur.surah)}` : t("offline_downloads")}`;
+      tag.textContent = t(isAuto ? "offline_auto" : "offline_manual");
+      tag.classList.toggle("auto", isAuto);
+      el.querySelector(".offline-row-meta").innerHTML = `<bdi dir="ltr">${cur.done} / ${cur.total}</bdi> • <bdi dir="ltr">${fmtBytes(bytes)}</bdi>`;
+      if (!job) {
         const resume = el.querySelector("#offlineResume");
         resume.dataset.rec = paused.rec;
         resume.dataset.surah = paused.surah;
       }
-      el.querySelector(".offline-job-text").innerHTML = text;
       el.querySelector(".offline-bar span").style.width = `${pct}%`;
     }
 
@@ -612,4 +638,4 @@
     toastResult: (res, opts) => manager.toastResult(res, opts),
     _store: store,
   };
-})();
+})();

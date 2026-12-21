@@ -360,8 +360,8 @@ Object.assign(OverlayManager.prototype, {
       if (percent !== null && percent !== undefined && total > 0) {
         fill.style.width = `${percent}%`;
         bar.classList.remove("indeterminate");
-        // Affichage : "59 % (2.3 Mo)"
-        pct.textContent = `${percent} % (${UIKit.formatBytes(total)})`;
+        // Affichage : "59% · 2.3 Mo".
+        pct.textContent = `\u2066${percent}% · ${UIKit.formatBytes(total)}\u2069`;
       } else {
         // Si la taille totale est inconnue (serveur sans Content-Length)
         fill.style.width = "100%";

@@ -22,9 +22,23 @@
       "bundled": false
     },
     {
+      "code": "ar_e3rab",
+      "lang": "ar",
+      "label": "العربية - إعراب الآيات",
+      "type": "tafsir",
+      "bundled": false
+    },
+    {
       "code": "ar_jalalayn",
       "lang": "ar",
       "label": "العربية - الجلالين",
+      "type": "tafsir",
+      "bundled": false
+    },
+    {
+      "code": "ar_katheer",
+      "lang": "ar",
+      "label": "العربية - إبن كثير",
       "type": "tafsir",
       "bundled": false
     },
@@ -43,6 +57,13 @@
       "bundled": false
     },
     {
+      "code": "ar_qortoby",
+      "lang": "ar",
+      "label": "العربية - القرطبي",
+      "type": "tafsir",
+      "bundled": false
+    },
+    {
       "code": "ar_saadi",
       "lang": "ar",
       "label": "العربية - السعدي",
@@ -53,6 +74,27 @@
       "code": "ar_surainfo",
       "lang": "ar",
       "label": "بطاقة تعريف السور",
+      "type": "tafsir",
+      "bundled": false
+    },
+    {
+      "code": "ar_tabary",
+      "lang": "ar",
+      "label": "العربية - الطبري",
+      "type": "tafsir",
+      "bundled": false
+    },
+    {
+      "code": "ar_tanweer",
+      "lang": "ar",
+      "label": "العربية - التحرير والتنوير",
+      "type": "tafsir",
+      "bundled": false
+    },
+    {
+      "code": "ar_waseet",
+      "lang": "ar",
+      "label": "العربية -  الوسيط لطنطاوي",
       "type": "tafsir",
       "bundled": false
     },

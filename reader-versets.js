@@ -609,7 +609,7 @@ class QuranReader {
     );
     // 4. Réciter  🎙
     actions.appendChild(
-      this._actionButton("verse-recite-btn",  "🎤", "verse.recite_aria", () =>
+      this._actionButton("verse-recite-btn", "🎤", "verse.recite_aria", () =>
         window.recite?.startVerse(verset.s, verset.a),
       ),
     );
@@ -989,14 +989,26 @@ class QuranReader {
 
     setNav("prevSurahBtn", "prevSurahLabel", "prevSurahArrow", s - 1, "→");
     setNav("nextSurahBtn", "nextSurahLabel", "nextSurahArrow", s + 1, "←");
+
+    // Après An-Nâs : le bouton « suivant » ouvre le du'a de fin de khatma
+    const nextBtn = document.getElementById("nextSurahBtn");
+    if (nextBtn) {
+      const isLast = s === 114;
+      nextBtn.classList.toggle("is-khatm", isLast);
+      if (isLast) {
+        nextBtn.disabled = false;
+        document.getElementById("nextSurahLabel").textContent = UIKit.t("khatm.button");
+        document.getElementById("nextSurahArrow").textContent = "🤲";
+      }
+      nextBtn.setAttribute("aria-label", UIKit.t(isLast ? "khatm.button" : "footer.next_surah"));
+    }
   }
 
   _setupFooterNavigation() {
     const prevBtn = document.getElementById("prevSurahBtn");
     const nextBtn = document.getElementById("nextSurahBtn");
     const onPrev = () => this.goToPrevSourate();
-    const onNext = () => this.goToNextSourate();
-
+    const onNext = () => nextBtn?.classList.contains("is-khatm") ? this._showKhatmDua() : this.goToNextSourate();
     prevBtn?.addEventListener("click", onPrev);
     nextBtn?.addEventListener("click", onNext);
 
@@ -1006,8 +1018,17 @@ class QuranReader {
     };
   }
 
-  // ---------- Swipe ----------
+  // Du'a de fin de khatma (texte dans la section « khatm » des fichiers de langue)
+  _showKhatmDua() {
+    const box = UIKit.miniOverlay("khatmOverlay");
+    const text = UIKit.el("div", "khatm-dua", UIKit.t("khatm.text"));
+    text.dir = UIKit.isRTL() ? "rtl" : "ltr";
+    if (this._uiLang() === "ar") text.classList.add("khatm-dua-ar");
+    box.body.replaceChildren(text);
+    box.open(UIKit.t("khatm.title"));
+  }
 
+  // ---------- Swipe ----------
   _setupSwipeNavigation() {
     const el = this._scrollEl;
     if (!el) return;
