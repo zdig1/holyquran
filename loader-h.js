@@ -11,7 +11,7 @@
 
   const modules = [
     "./ui-kit-h.js",
-    "./core.js",
+    "./core-h.js",
     "./calculator-h.js",
     "./reader-versets.js",
     "./overlays-h.js",

@@ -15,6 +15,13 @@
       "bundled": false
     },
     {
+      "code": "ar_katheer",
+      "lang": "ar",
+      "label": "العربية - إبن كثير",
+      "type": "tafsir",
+      "bundled": false
+    },
+    {
       "code": "ar_baghawy",
       "lang": "ar",
       "label": "العربية - البغوي",
@@ -22,9 +29,9 @@
       "bundled": false
     },
     {
-      "code": "ar_e3rab",
+      "code": "ar_tanweer",
       "lang": "ar",
-      "label": "العربية - إعراب الآيات",
+      "label": "العربية - التحرير والتنوير",
       "type": "tafsir",
       "bundled": false
     },
@@ -36,9 +43,23 @@
       "bundled": false
     },
     {
-      "code": "ar_katheer",
+      "code": "ar_saadi",
       "lang": "ar",
-      "label": "العربية - إبن كثير",
+      "label": "العربية - السعدي",
+      "type": "tafsir",
+      "bundled": false
+    },
+    {
+      "code": "ar_tabary",
+      "lang": "ar",
+      "label": "العربية - الطبري",
+      "type": "tafsir",
+      "bundled": false
+    },
+    {
+      "code": "ar_qortoby",
+      "lang": "ar",
+      "label": "العربية - القرطبي",
       "type": "tafsir",
       "bundled": false
     },
@@ -57,16 +78,16 @@
       "bundled": false
     },
     {
-      "code": "ar_qortoby",
+      "code": "ar_waseet",
       "lang": "ar",
-      "label": "العربية - القرطبي",
+      "label": "العربية -  الوسيط لطنطاوي",
       "type": "tafsir",
       "bundled": false
     },
     {
-      "code": "ar_saadi",
+      "code": "ar_e3rab",
       "lang": "ar",
-      "label": "العربية - السعدي",
+      "label": "إعراب الآيات",
       "type": "tafsir",
       "bundled": false
     },
@@ -74,27 +95,6 @@
       "code": "ar_surainfo",
       "lang": "ar",
       "label": "بطاقة تعريف السور",
-      "type": "tafsir",
-      "bundled": false
-    },
-    {
-      "code": "ar_tabary",
-      "lang": "ar",
-      "label": "العربية - الطبري",
-      "type": "tafsir",
-      "bundled": false
-    },
-    {
-      "code": "ar_tanweer",
-      "lang": "ar",
-      "label": "العربية - التحرير والتنوير",
-      "type": "tafsir",
-      "bundled": false
-    },
-    {
-      "code": "ar_waseet",
-      "lang": "ar",
-      "label": "العربية -  الوسيط لطنطاوي",
       "type": "tafsir",
       "bundled": false
     },
@@ -115,7 +115,7 @@
     {
       "code": "en_surainfo",
       "lang": "en",
-      "label": "English - surah infos",
+      "label": "English - Surah Infos",
       "type": "tafsir",
       "bundled": false
     },
@@ -150,7 +150,7 @@
     {
       "code": "id_surainfo",
       "lang": "id",
-      "label": "Indonesia - surah infos",
+      "label": "Indonesia - Surah Infos",
       "type": "tafsir",
       "bundled": false
     },
@@ -164,7 +164,7 @@
     {
       "code": "it_surainfo",
       "lang": "it",
-      "label": "Italiano - surah infos",
+      "label": "Italiano - Surah Infos",
       "type": "tafsir",
       "bundled": false
     },
@@ -192,7 +192,7 @@
     {
       "code": "ta_surainfo",
       "lang": "ta",
-      "label": "Tamil - surah infos",
+      "label": "Tamil - Surah Infos",
       "type": "tafsir",
       "bundled": false
     },
@@ -213,7 +213,7 @@
     {
       "code": "ur_surainfo",
       "lang": "ur",
-      "label": "اردو - surah infos",
+      "label": "اردو - Surah Infos",
       "type": "tafsir",
       "bundled": false
     },
