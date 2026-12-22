@@ -257,7 +257,9 @@
     "repeat_locked": "Indisponible pendant la mémorisation",
     "settings": "Réglages de répétition",
     "edit": "Modifier les réglages",
-    "invalid": "Plage invalide"
+    "invalid": "Plage invalide",
+    "auto_confirm": "Télécharger {n} versets ?",
+    "downloads": "📥 Téléchargements (auto, supprimés après 15 jours)"
   },
   "recite": {
     "from": "Du verset",

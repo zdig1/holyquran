@@ -345,7 +345,6 @@
     open() {
       const om = window.overlayManager;
       if (!om) return;
-      om.closeMenu?.();
       const overlay = om.lazyLoadOverlay("offline");
       if (!overlay?.content) return;
       this.root = overlay.content;
@@ -389,7 +388,7 @@
           </div>
           <div class="offline-line sub">
             <span class="offline-tag${autoOnly ? " auto" : ""}">${tag}</span>
-            <span class="offline-row-meta"><bdi dir="ltr" class="offline-count">${countText}</bdi> ${ayahUnit} • <bdi dir="ltr">${fmtBytes(r.bytes)}</bdi></span>
+            <span class="offline-row-meta"><span class="offline-count">${countText}</span> ${ayahUnit} • ${fmtBytes(r.bytes)}</span>
           </div>
           ${total && !autoOnly ? `<div class="offline-bar mini"><span style="width:${Math.round((r.count / total) * 100)}%"></span></div>` : ""}
         </div>
@@ -453,7 +452,7 @@
                 </div>
                 <div class="offline-line sub">
                   ${r.rec === active ? `<span class="offline-tag">${t("offline_current")}</span>` : "<span></span>"}
-                  <span class="offline-row-meta"><bdi dir="ltr">${fmtBytes(r.bytes)}</bdi></span>
+                  <span class="offline-row-meta">${fmtBytes(r.bytes)}</span>
                 </div>
               </div>
             </summary>
@@ -526,7 +525,7 @@
           const player = window.quranAudio;
           if (!player) return toast(t("offline_player_unavailable"));
           const om = window.overlayManager;
-          for (let i = 0; om?.currentOverlay && i < 5; i++) om.closeOverlay(om.currentOverlay);
+          om?.closeMenu?.();
           player.setReciter(rec);
           player.playSurahContinuous(surah, 1);
         } else if (act === "download") {
@@ -580,8 +579,8 @@
           <div class="offline-line">
             <span class="offline-job-name"></span>
             ${state === "running"
-              ? `<button type="button" class="offline-icon-btn" id="offlineCancel" aria-label="${t("offline_pause")}">⏸</button>`
-              : `<button type="button" class="offline-icon-btn" id="offlineResume" data-act="download" aria-label="${t("offline_resume")}">▶️</button>`}
+            ? `<button type="button" class="offline-icon-btn" id="offlineCancel" aria-label="${t("offline_pause")}">⏸️</button>`
+            : `<button type="button" class="offline-icon-btn" id="offlineResume" data-act="download" aria-label="${t("offline_resume")}">⬇️</button>`}
           </div>
           <div class="offline-line sub">
             <span class="offline-tag"></span>
@@ -600,7 +599,7 @@
       el.querySelector(".offline-job-name").textContent = `⏳ ${cur.surah ? `${cur.surah}. ${surahName(cur.surah)}` : t("offline_downloads")}`;
       tag.textContent = t(isAuto ? "offline_auto" : "offline_manual");
       tag.classList.toggle("auto", isAuto);
-      el.querySelector(".offline-row-meta").innerHTML = `<bdi dir="ltr">${cur.done} / ${cur.total}</bdi> • <bdi dir="ltr">${fmtBytes(bytes)}</bdi>`;
+      el.querySelector(".offline-row-meta").textContent = `${cur.done} / ${cur.total} • ${fmtBytes(bytes)}`;
       if (!job) {
         const resume = el.querySelector("#offlineResume");
         resume.dataset.rec = paused.rec;
@@ -610,8 +609,9 @@
     }
 
     toastResult(res, { busy = false } = {}) {
-      const toast = window.quranApp?.showToast;
-      if (!toast) return;
+      const app = window.quranApp;
+      if (!app?.showToast) return;
+      const toast = (m) => app.showToast(m);
       if (res === "ok") toast(UIKit.t("toasts.download_complete") || "✅");
       else if (res === "fail") toast(UIKit.t("toasts.download_failed"));
       else if (res === "busy" && busy) toast(UIKit.t("toasts.download_in_progress") || "⏳");
@@ -638,4 +638,4 @@
     toastResult: (res, opts) => manager.toastResult(res, opts),
     _store: store,
   };
-})();
+})();

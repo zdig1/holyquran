@@ -2454,7 +2454,9 @@
 
   .audio-sleep-pill.is-done {
     color: var(--primary);
-    border-color: var(--primary);
+    background: var(--primary-light);
+    border-color: transparent;
+    font-weight: 600;
     pointer-events: none;
   }
 

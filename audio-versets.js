@@ -982,7 +982,24 @@ class QuranAudioPlayer {
     this.currentSurah = cfg.from.s;
     this.currentAyah = cfg.from.a;
     this._play();
+    this._autoCacheRange(cfg.from, cfg.to);
     this.showBar();
+  }
+
+  async _autoCacheRange(from, to) {
+    const rec = this.reciter?.id;
+    const n = this._memSpan(from, to);
+    if (!rec || n <= 0 || !this.offline || !navigator.onLine) return;
+    const list = [];
+    let { s, a } = from;
+    for (let i = 0; i < n; i++) {
+      list.push({ s, a });
+      if (a < UIKit.totalAyahsOf(s)) a++;
+      else { s++; a = 1; }
+    }
+    if (!this.offline.status(rec, list).missing.length) return;
+    if (n > 60 && !(await UIKit.confirm(UIKit.t("memorize.auto_confirm", { n })))) return;
+    this.offline.download(rec, list, "auto");
   }
 
   _memInfo() {
@@ -1124,17 +1141,16 @@ class QuranAudioPlayer {
         updateSummary();
       });
     });
-
+    const dlBtn = UIKit.el("button", "mem-edit-btn", UIKit.t("memorize.downloads"));
+    dlBtn.type = "button";
+    dlBtn.addEventListener("click", () => this.offline?.openManager());
     const label = (t) => UIKit.el("div", "mem-label", t);
     const wrapper = UIKit.el("div", "mem-overlay-body");
     wrapper.append(
       label(UIKit.t("memorize.start_point")),
       pairs.from.row,
       label(UIKit.t("memorize.end_point")),
-      pairs.to.row,
-      summary,
-      editBtn,
-      go,
+      pairs.to.row, summary, editBtn, go, dlBtn,
     );
     overlay.content.replaceChildren(wrapper);
     updateSummary();
@@ -1673,7 +1689,7 @@ class QuranAudioPlayer {
 
   _surahOfflineState() {
     const rec = this.reciter?.id;
-    const s = this.currentSurah;
+    const s = this._uiPosition().surah;
     const count = UIKit.totalAyahsOf(s);
     if (!rec || !s || !count || !this.offline) return null;
     const list = this.offline.surahList(s, count);
