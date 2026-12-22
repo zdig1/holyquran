@@ -333,64 +333,43 @@ Object.assign(OverlayManager.prototype, {
   _pickerRemoteRow(item, onDownload) {
     const row = UIKit.el("div", "settings-row picker-row");
     const label = UIKit._labelBlock(item.label);
+    label.classList.add("dl-label");
 
-    const progressWrap = UIKit.el("div", "download-progress");
-    progressWrap.style.display = "none";
-
-    const bar = UIKit.el("div", "download-progress-bar");
-    const fill = UIKit.el("div", "download-progress-fill");
-    bar.appendChild(fill);
-
-    const pct = UIKit.el("span", "download-progress-pct", "0%");
-    progressWrap.append(bar, pct);
+    const progress = UIKit.progressBlock();
+    progress.root.hidden = true;
+    label.append(progress.root);
 
     const dl = UIKit.el("button", "action-icon download-content-btn", "⬇️");
     dl.type = "button";
 
-    const progressKey = item.code;
-
     const onProgress = (e) => {
-      if (e.detail.code !== progressKey) return;
-      progressWrap.style.display = "";
-
+      if (e.detail.code !== item.code) return;
       const total = e.detail.total || 0;
       const percent = e.detail.percent;
-
-      // Barre de progression
       if (percent !== null && percent !== undefined && total > 0) {
-        fill.style.width = `${percent}%`;
-        bar.classList.remove("indeterminate");
-        // Affichage : "59% · 2.3 Mo".
-        pct.textContent = `\u2066${percent}% · ${UIKit.formatBytes(total)}\u2069`;
+        progress.update(percent, `\u2066${percent}%\u2069 · ${UIKit.formatBytes(total)}`);
       } else {
-        // Si la taille totale est inconnue (serveur sans Content-Length)
-        fill.style.width = "100%";
-        bar.classList.add("indeterminate");
-        pct.textContent = "…";
+        progress.update(0, "…");
       }
     };
 
     dl.addEventListener("click", async () => {
       window.addEventListener(APP_EVENTS.downloadProgress, onProgress);
-      dl.disabled = true;
-      dl.textContent = "⏳";
-      progressWrap.style.display = "";
-      bar.classList.remove("indeterminate");
-      fill.style.width = "0%";
-      pct.textContent = "…";
+      dl.hidden = true;
+      progress.root.hidden = false;
+      progress.update(0, "…");
       try {
         await onDownload();
       } catch {
-        dl.disabled = false;
-        dl.textContent = "⬇️";
-        progressWrap.style.display = "none";
+        dl.hidden = false;
+        progress.root.hidden = true;
         this._toastDownloadError();
       } finally {
         window.removeEventListener(APP_EVENTS.downloadProgress, onProgress);
       }
     });
 
-    row.append(label, progressWrap, dl);
+    row.append(label, dl);
     return row;
   },
 

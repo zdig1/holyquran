@@ -521,6 +521,29 @@ class UIKit {
     return `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, "0")}`;
   }
 
+  static progressBlock() {
+    const root = UIKit.el("div", "dl-progress is-waiting");
+    const spinner = UIKit.el("div", "dl-spinner");
+    const line = UIKit.el("div", "dl-line");
+    const info = UIKit.el("span", "dl-info");
+    const action = UIKit.el("span", "dl-action");
+    const bar = UIKit.el("div", "dl-bar");
+    const fill = UIKit.el("span");
+    line.append(info, action);
+    bar.append(fill);
+    root.append(spinner, line, bar);
+    return {
+      root,
+      action,
+      update(pct, text) {
+        const v = Math.max(0, Math.min(100, Math.round(pct)));
+        fill.style.width = `${v}%`;
+        info.textContent = text;
+        root.classList.toggle("is-waiting", v === 0);
+      },
+    };
+  }
+
   static formatBytes(bytes) {
     const n = Number(bytes);
     const isAr = (window.quranApp?.getSetting?.("langue") || "ar") === "ar";
@@ -697,7 +720,7 @@ class UIKit {
   // ---------- Swipe ----------
 
   static onSwipe(el, { onNext, onPrev, threshold = 70, cooldown = 0 } = {}) {
-    if (!el) return () => {};
+    if (!el) return () => { };
     let startX = 0;
     let startY = 0;
     let valid = false;

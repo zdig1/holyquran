@@ -1732,7 +1732,7 @@ class QuranAudioPlayer {
     btn?.classList.toggle("is-done", !!st && st.have > 0 && st.have === st.total && st.manual === st.total);
     if (!st || st.have === 0) label.textContent = `⬇️ ${UIKit.t("audio.download_surah")}`;
     else if (st.have < st.total) label.textContent = `⬇️ ${UIKit.t("audio.download_resume")} (${st.have} / ${st.total})`;
-    else if (st.manual < st.total) label.textContent = `📌 ${UIKit.t("audio.download_pin")}`;
+    else if (st.manual < st.total) label.textContent = `💾 ${UIKit.t("audio.download_pin")}`;
     else label.textContent = `✅ ${UIKit.t("audio.downloaded")}`;
   }
 

@@ -1764,27 +1764,18 @@ class ReciteUI {
     let finished = false;
 
     const wrap = UIKit.el("div", "recite-dl");
-    const spinner = UIKit.el("div", "recite-dl-spinner");
     const model = UIKit.el("div", "recite-dl-model", T("recite.dl_model"));
-    const pct = UIKit.el(
-      "div",
-      "recite-dl-pct",
-      dlText(0),
-    );
-    const bar = UIKit.el("div", "recite-dl-bar");
-    const fill = UIKit.el("div", "recite-dl-fill");
-    bar.appendChild(fill);
+    const dl = UIKit.progressBlock();
+    dl.update(0, dlText(0));
     const note = UIKit.el("div", "recite-dl-note", T("recite.help_download"));
-
-    wrap.append(spinner, model, pct, bar, note);
+    wrap.append(model, dl.root, note);
     box.body.replaceChildren(wrap);
     box.open(T("recite.dl_title"));
 
     const update = (p) => {
       if (finished) return;
       const v = Math.max(0, Math.min(100, Math.round(p)));
-      pct.textContent = dlText(v);
-      fill.style.width = v + "%";
+      dl.update(v, dlText(v));
     };
 
     const onProgress = (e) => {

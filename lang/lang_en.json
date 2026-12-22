@@ -212,7 +212,7 @@
     "downloaded": "Downloaded",
     "download_surah": "Download surah",
     "download_resume": "Resume",
-    "download_pin": "Pin surah",
+    "download_pin": "Keep download",
     "manage_downloads": "Manage downloads",
     "offline_downloads": "Audio downloads",
     "offline_empty": "No downloads",
@@ -257,7 +257,9 @@
     "repeat_locked": "Unavailable during memorization",
     "settings": "Repeat settings",
     "edit": "Edit settings",
-    "invalid": "Invalid range"
+    "invalid": "Invalid range",
+    "auto_confirm": "Download {n} verses?",
+    "downloads": "📥 Downloads (auto, deleted after 15 days)"
   },
   "recite": {
     "from": "From verse",
@@ -293,7 +295,7 @@
     "err_storage": "Storage is full; free some space and try again.",
     "dl_title": "Preparing recitation",
     "dl_model": "Quran recognition model",
-    "dl_progress": "⏳ Downloading... {pct}%",
+    "dl_progress": "Downloading... {pct}%",
     "dl_ready": "✅ Model ready",
     "help_title": "Instructions",
     "help_ok": "The word appears in green if pronounced correctly.",

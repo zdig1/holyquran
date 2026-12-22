@@ -1983,54 +1983,6 @@
     color: var(--text);
   }
 
-  .download-progress {
-    flex: 0 1 auto;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    min-width: 0;
-    margin: 0;
-  }
-
-  /* Barre de progression commune (gestionnaire, audio hors ligne, Quran Lab) */
-  .download-progress-bar,
-  .offline-bar,
-  .recite-dl-bar {
-    height: 8px;
-    background: var(--border);
-    border-radius: var(--radius-full);
-    overflow: hidden;
-  }
-
-  .download-progress-fill,
-  .offline-bar span,
-  .recite-dl-fill {
-    display: block;
-    height: 100%;
-    background: var(--primary);
-    transition: width 0.2s ease;
-  }
-
-  .download-progress-bar {
-    flex: 0 1 44px;
-    width: 44px;
-    min-width: 24px;
-    max-width: 52px;
-  }
-
-  .download-progress-fill {
-    width: 0;
-  }
-
-  .download-progress-pct {
-    font-size: 0.72rem;
-    line-height: 1.1;
-    white-space: nowrap;
-    flex-shrink: 0;
-    margin-inline-start: 0;
-    color: var(--text-light);
-  }
-
   .downloads-item> :last-child {
     flex-shrink: 0;
   }
@@ -2888,13 +2840,6 @@
     display: none;
   }
 
-  .offline-job-main {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    width: 100%;
-  }
-
   .offline-job-name {
     min-width: 0;
     font-weight: 700;
@@ -2917,10 +2862,6 @@
     display: flex;
     align-items: center;
     flex-shrink: 0;
-  }
-
-  .offline-job.is-paused .offline-bar span {
-    background: var(--text-lighter);
   }
 
   .offline-btn {
@@ -2952,6 +2893,17 @@
 
   .offline-bar {
     width: 100%;
+    height: 8px;
+    background: var(--border);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+  }
+
+  .offline-bar span {
+    display: block;
+    height: 100%;
+    background: var(--primary);
+    transition: width 0.2s ease;
   }
 
   .offline-bar.mini {
@@ -3450,6 +3402,78 @@
     color: var(--primary);
   }
 
+  .dl-progress {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .dl-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: var(--text-sm);
+    color: var(--text-light);
+  }
+
+  .dl-bar {
+    height: 8px;
+    background: var(--border);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+  }
+
+  .dl-bar span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--primary);
+    transition: width 0.2s ease;
+  }
+
+  .dl-spinner {
+    display: none;
+    align-self: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border: 3px solid var(--border);
+    border-top-color: var(--primary);
+    border-radius: var(--radius-full);
+    animation: spin 1s linear infinite;
+  }
+
+  .dl-progress.is-waiting .dl-spinner {
+    display: block;
+  }
+
+  .dl-progress[hidden],
+  .download-content-btn[hidden] {
+    display: none;
+  }
+
+  .dl-label {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .dl-label .dl-progress {
+    margin-top: 6px;
+  }
+
+  .offline-job>.offline-line {
+    width: 100%;
+  }
+
+  .offline-job.is-paused .dl-spinner {
+    display: none;
+  }
+
+  .offline-job.is-paused .dl-bar span {
+    background: var(--text-lighter);
+  }
+
   /* Mini-overlay de téléchargement du modèle */
   .recite-dl {
     display: flex;
@@ -3460,32 +3484,10 @@
     text-align: center;
   }
 
-  .recite-dl-spinner {
-    width: 1.6rem;
-    height: 1.6rem;
-    border: 3px solid var(--border);
-    border-top-color: var(--primary);
-    border-radius: var(--radius-full);
-    animation: spin 1s linear infinite;
-  }
-
   .recite-dl-model {
     font-size: var(--text-md);
     font-weight: 700;
     color: var(--text);
-  }
-
-  .recite-dl-pct {
-    font-size: var(--text-sm);
-    color: var(--text-light);
-  }
-
-  .recite-dl-bar {
-    width: 100%;
-  }
-
-  .recite-dl-fill {
-    width: 0;
   }
 
   .recite-dl-note {

@@ -572,40 +572,36 @@
       el.hidden = false;
 
       const state = job ? "running" : "paused";
+      const cur = job || paused;
+
       if (el.dataset.state !== state) {
         el.dataset.state = state;
         el.innerHTML = `
-        <div class="offline-job-main">
-          <div class="offline-line">
-            <span class="offline-job-name"></span>
-            ${state === "running"
-            ? `<button type="button" class="offline-icon-btn" id="offlineCancel" aria-label="${t("offline_pause")}">⏸️</button>`
-            : `<button type="button" class="offline-icon-btn" id="offlineResume" data-act="download" aria-label="${t("offline_resume")}">⬇️</button>`}
-          </div>
-          <div class="offline-line sub">
-            <span class="offline-tag"></span>
-            <span class="offline-row-meta"></span>
-          </div>
-        </div>
-        <div class="offline-bar"><span></span></div>`;
+    <div class="offline-line">
+      <span class="offline-job-name"></span>
+      <span class="offline-tag"></span>
+    </div>`;
+        this._jobBlock = UIKit.progressBlock();
+        this._jobBlock.action.innerHTML = state === "running"
+          ? `<button type="button" class="offline-icon-btn" id="offlineCancel" aria-label="${t("offline_pause")}">⏸️</button>`
+          : `<button type="button" class="offline-icon-btn" id="offlineResume" data-act="download" aria-label="${t("offline_resume")}">⬇️</button>`;
+        el.append(this._jobBlock.root);
         el.querySelector("#offlineCancel")?.addEventListener("click", () => this.store.cancel());
       }
 
-      const cur = job || paused;
       const isAuto = job?.mode === MODE_AUTO;
-      const pct = cur.total ? Math.round((cur.done / cur.total) * 100) : 0;
+      const pct = cur.total ? (cur.done / cur.total) * 100 : 0;
       const bytes = cur.surah ? this.store.surahBytes(cur.rec, cur.surah) : 0;
       const tag = el.querySelector(".offline-tag");
-      el.querySelector(".offline-job-name").textContent = `⏳ ${cur.surah ? `${cur.surah}. ${surahName(cur.surah)}` : t("offline_downloads")}`;
+      el.querySelector(".offline-job-name").textContent = cur.surah ? `${cur.surah}. ${surahName(cur.surah)}` : t("offline_downloads");
       tag.textContent = t(isAuto ? "offline_auto" : "offline_manual");
       tag.classList.toggle("auto", isAuto);
-      el.querySelector(".offline-row-meta").textContent = `${cur.done} / ${cur.total} • ${fmtBytes(bytes)}`;
       if (!job) {
         const resume = el.querySelector("#offlineResume");
         resume.dataset.rec = paused.rec;
         resume.dataset.surah = paused.surah;
       }
-      el.querySelector(".offline-bar span").style.width = `${pct}%`;
+      this._jobBlock.update(pct, `${cur.done} / ${cur.total} • ${fmtBytes(bytes)}`);
     }
 
     toastResult(res, { busy = false } = {}) {
