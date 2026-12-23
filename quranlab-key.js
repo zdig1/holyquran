@@ -1,1 +1,0 @@
-window.QURANLAB_KEY = "TA_CLE";
