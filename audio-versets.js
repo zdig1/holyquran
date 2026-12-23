@@ -1551,7 +1551,6 @@ class QuranAudioPlayer {
           ${btn("nextAyahBtn", audioIcon("nextAyah"), "audio.next_ayah")}
           ${btn("audioNextSurahBtn", audioIcon("nextSurah"), "audio.next_surah")}
           ${btn("repeatBtn", this._repeatIconHtml(24), `audio.${this._repeatKey()}`)}
-          ${btn("overlaySpeedBtn", this._rateLabel(), "audio.speed", " speed-btn")}
         </div>
 
           <div class="audio-current-info">
