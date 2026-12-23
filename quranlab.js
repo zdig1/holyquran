@@ -1,6 +1,5 @@
 // www/quranlab.js
-window.QURANLAB_KEY = "qlk_v1_kpommvynlzou_053gurx1-B32LSsTaQTsjo";
-// Couche d'intégration TajweedFormer V4 pour Tahfiz v1.0.0 (Cordova + Preview PC)
+
 const QuranSDKState = Object.freeze({
   UNINITIALIZED: "UNINITIALIZED",
   LOADING: "LOADING",
