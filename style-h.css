@@ -2404,12 +2404,9 @@
     border-radius: var(--radius-full);
   }
 
-  .audio-sleep-pill.is-done {
-    color: var(--primary);
-    background: var(--primary-light);
-    border-color: transparent;
-    font-weight: 600;
-    pointer-events: none;
+  .offline-del-word {
+    color: var(--error, #c62828);
+    font-weight: 700;
   }
 
   /* Boutons Audio */

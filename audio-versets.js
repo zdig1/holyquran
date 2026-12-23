@@ -1705,9 +1705,11 @@ class QuranAudioPlayer {
     const st = this._surahOfflineState();
     if (!st) return;
 
-    // Sourate déjà téléchargée : simple état, la suppression se fait dans le gestionnaire
-    if (st.have === st.total && st.manual === st.total) return;
-    if (st.missing.length && !navigator.onLine) {
+    if (st.have === st.total && st.manual === st.total) {
+      const name = window.quranCalculator?.getSurah?.(st.s)?.name || st.s;
+      if (await UIKit.confirm(UIKit.t("audio.offline_delete_surah", { name }))) off.removeSurah(st.rec, st.s);
+      return;
+    } if (st.missing.length && !navigator.onLine) {
       window.quranApp?.showToast(UIKit.t("toasts.no_connection"));
       return;
     }
@@ -1722,18 +1724,18 @@ class QuranAudioPlayer {
     const job = this.offline.job;
     btn?.classList.toggle("is-progress", !!job);
     if (job) {
-      btn?.classList.remove("is-done");
       label.textContent = `⏸ ${job.done} / ${job.total}`;
       btn?.style.setProperty("--p", `${job.total ? Math.round((job.done / job.total) * 100) : 0}%`);
       return;
     }
     const st = this._surahOfflineState();
-    btn?.classList.toggle("is-done", !!st && st.have > 0 && st.have === st.total && st.manual === st.total);
     if (!st || st.have === 0) label.textContent = `⬇️ ${UIKit.t("audio.download_surah")}`;
     else if (st.have < st.total) label.textContent = `⬇️ ${UIKit.t("audio.download_resume")} (${st.have} / ${st.total})`;
     else if (st.manual < st.total) label.textContent = `💾 ${UIKit.t("audio.download_pin")}`;
-    else label.textContent = `✅ ${UIKit.t("audio.downloaded")}`;
-  }
+else {
+  label.textContent = `${UIKit.t("audio.downloaded")} / `;
+  label.append(UIKit.el("span", "offline-del-word", UIKit.t("common.delete")));
+}  }
 
   _initMusicControls() {
     if (this._musicControlsInitDone && this._musicControlsReady) return;
