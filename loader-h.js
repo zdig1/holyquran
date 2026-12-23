@@ -21,8 +21,8 @@
     "./audio-offline-h.js",
     "./audio-versets.js",
     "./stats-h.js",
-    "./quranlab-key.js",
-    "./quranlab.js",
+    "./recite-k.js",
+    "./recite.js",
     "./version.js",
   ];
 
