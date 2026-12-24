@@ -519,10 +519,10 @@ class QuranReader {
     const badge = UIKit.el("span", "verse-badge");
     if (UIKit.isRTL()) {
       badge.setAttribute("dir", "rtl");
-      badge.innerHTML = `<bdi>${verset.s}</bdi>:<bdi>${verset.a}</bdi>`;   // 255:2
+      badge.innerHTML = `<bdi>${verset.s}</bdi>:<bdi>${verset.a}</bdi>`;
     } else {
       badge.setAttribute("dir", "ltr");
-      badge.textContent = `${verset.s}:${verset.a}`;                        // 2:255
+      badge.textContent = `${verset.s}:${verset.a}`;
     }
     rightGroup.appendChild(badge);
 

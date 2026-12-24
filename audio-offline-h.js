@@ -373,7 +373,6 @@
       const playable = total && r.count >= total;
       const resumable = total && r.manual > 0 && r.count < total;
       const ayahUnit = t("offline_verses");
-      // En cours : « 4 / 7 » ; terminé : le total seul
       const countText = playable ? String(total) : autoOnly ? String(r.count) : `${r.count} / ${total || "?"}`;
       return `
       <div class="offline-row" data-rec="${rec}" data-surah="${r.s}">

@@ -544,7 +544,7 @@ class QuranAudioPlayer {
     this.isPlaying = false;
     this._updateUI();
     this._checkOnline(a.src).then((online) => {
-      if (this.isPlaying) return; // l'utilisateur a relancé entre-temps
+      if (this.isPlaying) return; 
       this._notifyError(online ? "audio_error" : "no_connection");
     });
   }
