@@ -105,14 +105,6 @@ class StatsManager {
     });
     this._trimHistory(data.rub3);
     this._trimHistory(data.time);
-
-    // Migration unique : anciennes valeurs en hizb -> ربع (x4)
-    if (p.unit !== 2) {
-      Object.keys(data.rub3).forEach((k) => (data.rub3[k] = this._round2((Number(data.rub3[k]) || 0) * 4)));
-      data.rub3Set = {};
-      data.session.lastRoub3 = null;
-    }
-    data.unit = 2;
     return data;
   }
 
@@ -871,7 +863,6 @@ class StatsManager {
       app: window.APP_ID,
       appName: window.APP_NAME,
       version: window.APP_VERSION,
-      unit: 2,
       exportedAt: new Date().toISOString(),
       goals: { daily: this.data.goals.daily },
       rub3: this.data.rub3,
@@ -883,12 +874,11 @@ class StatsManager {
   importData(importedStats, merge = false) {
     if (!importedStats) return;
     if (importedStats.goals?.daily !== undefined) this.data.goals.daily = importedStats.goals.daily;
-    const mul = importedStats.unit === 2 ? 1 : 4; // anciennes sauvegardes : hizb -> ربع
 
     if (merge) {
       if (importedStats.rub3) {
         for (const [date, val] of Object.entries(importedStats.rub3)) {
-          this.data.rub3[date] = Math.max(this.data.rub3[date] || 0, this._round2((Number(val) || 0) * mul));
+          this.data.rub3[date] = Math.max(this.data.rub3[date] || 0, this._round2(Number(val) || 0));
         }
       }
       if (importedStats.time) {
@@ -902,7 +892,7 @@ class StatsManager {
     } else {
       if (importedStats.rub3) {
         this.data.rub3 = Object.fromEntries(
-          Object.entries(importedStats.rub3).map(([d, v]) => [d, this._round2((Number(v) || 0) * mul)]),
+          Object.entries(importedStats.rub3).map(([d, v]) => [d, this._round2(Number(v) || 0)]),
         );
       }
       if (importedStats.time) this.data.time = importedStats.time;
