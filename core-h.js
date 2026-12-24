@@ -286,7 +286,7 @@ class QuranApp {
       lecture: { suivreAudio: true },
       audio: { reciter: null, pinnedReciters: [], repeat: 0, rate: 1, wakeLock: true },
       recherche: { filtresParDefaut: [] },
-      memorize: { perVerse: 3, passes: 1, pause: 0 },
+      memorize: { perVerse: 1, passes: 1, pause: 0 },
     };
 
     this.NOTIFICATION_DURATION = 2000;
