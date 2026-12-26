@@ -544,7 +544,7 @@ class QuranAudioPlayer {
     this.isPlaying = false;
     this._updateUI();
     this._checkOnline(a.src).then((online) => {
-      if (this.isPlaying) return; 
+      if (this.isPlaying) return;
       this._notifyError(online ? "audio_error" : "no_connection");
     });
   }
@@ -1146,11 +1146,13 @@ class QuranAudioPlayer {
     dlBtn.addEventListener("click", () => this.offline?.openManager());
     const label = (t) => UIKit.el("div", "mem-label", t);
     const wrapper = UIKit.el("div", "mem-overlay-body");
+    const optsRow = UIKit.el("div", "mem-opts-row");
+    optsRow.append(editBtn, summary);
     wrapper.append(
       label(UIKit.t("memorize.start_point")),
       pairs.from.row,
       label(UIKit.t("memorize.end_point")),
-      pairs.to.row, summary, editBtn, go, dlBtn,
+      pairs.to.row, optsRow, go, dlBtn,
     );
     overlay.content.replaceChildren(wrapper);
     updateSummary();
@@ -1732,10 +1734,11 @@ class QuranAudioPlayer {
     if (!st || st.have === 0) label.textContent = `⬇️ ${UIKit.t("audio.download_surah")}`;
     else if (st.have < st.total) label.textContent = `⬇️ ${UIKit.t("audio.download_resume")} (${st.have} / ${st.total})`;
     else if (st.manual < st.total) label.textContent = `💾 ${UIKit.t("audio.download_pin")}`;
-else {
-  label.textContent = `${UIKit.t("audio.downloaded")} / `;
-  label.append(UIKit.el("span", "offline-del-word", UIKit.t("common.delete")));
-}  }
+    else {
+      label.textContent = `${UIKit.t("audio.downloaded")} / `;
+      label.append(UIKit.el("span", "offline-del-word", UIKit.t("common.delete")));
+    }
+  }
 
   _initMusicControls() {
     if (this._musicControlsInitDone && this._musicControlsReady) return;

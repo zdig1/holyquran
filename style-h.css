@@ -1991,6 +1991,7 @@
 /* ========== 08. OVERLAYS ========== */
 
 @layer overlays {
+
   :is(.overlay, .menu-overlay) {
     position: fixed;
     inset: 0;
@@ -2274,7 +2275,10 @@
     box-shadow: var(--shadow-focus);
   }
 
+  /* ==================== FEUILLES ET RÈGLES COMMUNES ==================== */
+
   /* ---------- FEUILLES BAS (Audio / Mémorisation / Récitation) ---------- */
+
 
   #audioOverlay,
   #memorizeOverlay,
@@ -2303,8 +2307,16 @@
   #reciteOverlay .overlay-body {
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
-    padding-bottom: calc(var(--space-lg) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(1.6rem + env(safe-area-inset-bottom, 0px));
     position: relative;
+  }
+
+  :is(#audioOverlay, #memorizeOverlay, #reciteOverlay) :is(.audio-body, .mem-overlay-body, .audio-offline-row, .mem-edit-btn:last-child, .mem-go:last-child) {
+    margin-bottom: 0;
+  }
+
+  :is(#audioOverlay, #memorizeOverlay, #reciteOverlay) .overlay-body>* {
+    padding-bottom: 0;
   }
 
   #audioOverlay .overlay-header,
@@ -2335,9 +2347,40 @@
     }
   }
 
+  .offline-reciter-head::-webkit-details-marker {
+    display: none;
+  }
+
+  .offline-reciter-head::before {
+    content: "▾";
+    color: var(--text-lighter);
+  }
+
+  .offline-reciter-block:not([open]) .offline-reciter-head::before {
+    content: "◂";
+  }
+
+  /* FAB réduit */
+
+  .audio-fab.recite-audio-fab.playing .audio-fab-indicator {
+    background-color: #d32f2f;
+  }
+
+  .recite-sum .mem-go {
+    max-width: none;
+  }
+
+  .recite-sum-btns .mem-go {
+    flex: 1;
+    max-width: none;
+  }
+
+  /* ==================== MODULE AUDIO ==================== */
+
   /* ---------- MODULE AUDIO / MÉMO / RÉCITATION ---------- */
 
   /* ---------- 1. CORPS AUDIO ---------- */
+
   .audio-body {
     padding: var(--space-md);
     padding-bottom: calc(var(--space-md) + env(safe-area-inset-bottom, 0px));
@@ -2359,14 +2402,14 @@
     align-items: center;
   }
 
-  .aya-pair {
-    margin-bottom: var(--space-md);
-  }
-
   :is(.audio-progress-wrap, .audio-controls, .audio-bar-controls, .mem-btn-row) {
     display: flex;
     align-items: center;
     direction: ltr;
+  }
+
+  .aya-pair {
+    margin-bottom: var(--space-md);
   }
 
   .audio-progress-wrap {
@@ -2402,24 +2445,6 @@
     background: var(--surface-alt);
     border: var(--border-default);
     border-radius: var(--radius-full);
-  }
-
-  .offline-del-word {
-    color: var(--error, #c62828);
-    font-weight: 700;
-  }
-
-  /* Boutons Audio */
-  :is(.audio-btn, .audio-bar-btn) {
-    width: var(--btn-sm);
-    height: var(--btn-sm);
-    color: var(--text);
-    border-radius: var(--radius-full);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    transition: background var(--t-fast), transform 0.1s;
   }
 
   .audio-btn svg {
@@ -2473,7 +2498,82 @@
     color: #ffffff;
   }
 
+  .audio-riwaya-info {
+    white-space: nowrap;
+  }
+
+  body:has(.footer.footer-hidden) .audio-fab,
+  body.audio-active .audio-fab {
+    bottom: calc(1.5rem + env(safe-area-inset-bottom));
+  }
+
+  .audio-fab.hidden {
+    opacity: 0;
+    transform: scale(0);
+    pointer-events: none;
+  }
+
+  .audio-fab:active {
+    transform: scale(0.9);
+  }
+
+  .audio-fab.playing .audio-fab-indicator {
+    background-color: var(--active-green);
+    animation: pulse-fab 1.4s ease-in-out infinite;
+  }
+
+  @keyframes pulse-fab {
+
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.4;
+    }
+  }
+
+  .audio-offline-row .audio-sleep-pill {
+    padding: 6px 10px;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 380px) {
+    .audio-offline-row .audio-sleep-pill {
+      padding: 6px 8px;
+      font-size: 0.8rem;
+    }
+  }
+
+  .audio-sleep-pill.is-progress {
+    background: linear-gradient(to left, var(--primary-light) var(--p, 0%), var(--surface-alt) var(--p, 0%));
+    border-color: var(--primary);
+  }
+
+  /* ==================== AUDIO HORS LIGNE ==================== */
+
+  .offline-del-word {
+    color: var(--error, #c62828);
+    font-weight: 700;
+  }
+
+  /* Boutons Audio */
+
+  :is(.audio-btn, .audio-bar-btn) {
+    width: var(--btn-sm);
+    height: var(--btn-sm);
+    color: var(--text);
+    border-radius: var(--radius-full);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background var(--t-fast), transform 0.1s;
+  }
+
   /* Infos audio & Erreurs */
+
   .audio-current-info {
     background: var(--surface-alt);
     border-radius: var(--radius-sm);
@@ -2496,10 +2596,6 @@
     width: 100%;
   }
 
-  .audio-riwaya-info {
-    white-space: nowrap;
-  }
-
   .audio-current-display {
     font-family: var(--font-arabic-ui);
     font-size: var(--text-sm);
@@ -2520,6 +2616,7 @@
   }
 
   /* Mini-barre & FAB */
+
   .audio-bar {
     position: fixed;
     left: 0;
@@ -2581,21 +2678,6 @@
     transition: transform 0.2s, opacity 0.2s, bottom 0.2s;
   }
 
-  body:has(.footer.footer-hidden) .audio-fab,
-  body.audio-active .audio-fab {
-    bottom: calc(1.5rem + env(safe-area-inset-bottom));
-  }
-
-  .audio-fab.hidden {
-    opacity: 0;
-    transform: scale(0);
-    pointer-events: none;
-  }
-
-  .audio-fab:active {
-    transform: scale(0.9);
-  }
-
   .audio-fab-icon {
     font-size: 1.5rem;
     line-height: 1;
@@ -2612,24 +2694,8 @@
     transition: background-color 0.2s;
   }
 
-  .audio-fab.playing .audio-fab-indicator {
-    background-color: var(--active-green);
-    animation: pulse-fab 1.4s ease-in-out infinite;
-  }
-
-  @keyframes pulse-fab {
-
-    0%,
-    100% {
-      opacity: 1;
-    }
-
-    50% {
-      opacity: 0.4;
-    }
-  }
-
   /* ---------- 2. MÉMORISATION ---------- */
+
   .audio-mem-display {
     display: flex;
     flex-direction: column;
@@ -2641,133 +2707,8 @@
     border-top: var(--border-default);
   }
 
-  .mem-range-line {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-sm);
-    font-weight: 700;
-    color: var(--primary);
-    font-size: var(--text-sm);
-  }
-
-  .mem-summary-line {
-    font-weight: 600;
-    color: var(--text);
-    font-size: var(--text-sm);
-    text-align: center;
-  }
-
-  .mem-progress {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-sm);
-    color: var(--text-light);
-    font-size: var(--text-sm);
-    font-weight: 600;
-    flex-wrap: wrap;
-  }
-
-  .mem-sep {
-    width: 1px;
-    height: 12px;
-    background-color: var(--border);
-    display: inline-block;
-    flex-shrink: 0;
-  }
-
-  .mem-step {
-    white-space: nowrap;
-  }
-
-  .mem-header-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-bottom: var(--space-md);
-  }
-
-  .mem-header-row .mem-label {
-    margin: 0;
-    font-weight: 600;
-  }
-
-  .mem-overlay-body .mem-summary-line {
-    margin-bottom: var(--space-md);
-  }
-
-  .mem-overlay-body .mem-progress {
-    margin: var(--space-sm) 0 var(--space-lg);
-  }
-
-  .mem-btn {
-    min-width: 100px;
-    font-size: 1.3rem;
-    line-height: 1;
-  }
-
-  .mem-btn-row {
-    gap: var(--space-md);
-    justify-content: center;
-    margin-top: var(--space-md);
-  }
-
-  .mem-overlay-body {
-    padding: var(--space-lg);
-    display: flex;
-    flex-direction: column;
-    overflow-y: auto;
-    max-height: 70vh;
-    max-height: 70dvh;
-  }
-
-  .mem-label {
-    font-size: var(--text-sm);
-    color: var(--text-light);
-    margin: var(--space-sm) 0 6px;
-  }
-
-  .mem-chips {
-    display: flex;
-    gap: var(--space-sm);
-    margin-bottom: var(--space-sm);
-  }
-
-  .mem-chip {
-    flex: 1;
-    padding: 10px 4px;
-    color: var(--text);
-    background: var(--surface-alt);
-    border: var(--border-default);
-    border-radius: var(--radius-full);
-  }
-
-  .mem-chip.active {
-    color: var(--on-primary);
-    background: var(--primary);
-    border-color: var(--primary);
-    font-weight: 600;
-  }
-
-  .mem-edit-btn {
-    display: block;
-    margin: 0 auto var(--space-md);
-    padding: 6px var(--space-md);
-    color: var(--primary);
-    font-size: var(--text-sm);
-  }
-
-  .mem-summary {
-    text-align: center;
-    color: var(--text-light);
-    font-size: var(--text-sm);
-    margin-top: var(--space-md);
-  }
-
   /* ---------- Audio hors ligne ---------- */
+
 
   .audio-offline-row {
     display: flex;
@@ -2776,18 +2717,6 @@
     justify-content: center;
     gap: 6px;
     margin: 0.4rem 0;
-  }
-
-  .audio-offline-row .audio-sleep-pill {
-    padding: 6px 10px;
-    white-space: nowrap;
-  }
-
-  @media (max-width: 380px) {
-    .audio-offline-row .audio-sleep-pill {
-      padding: 6px 8px;
-      font-size: 0.8rem;
-    }
   }
 
   .offline-wrap {
@@ -2877,6 +2806,10 @@
     min-height: 36px;
     font-size: var(--text-sm);
     white-space: nowrap;
+  }
+
+  .offline-reciter-block .offline-list {
+    padding: 8px;
   }
 
   .offline-btn.danger {
@@ -3005,19 +2938,6 @@
     background: var(--surface-alt);
   }
 
-  .offline-reciter-head::-webkit-details-marker {
-    display: none;
-  }
-
-  .offline-reciter-head::before {
-    content: "▾";
-    color: var(--text-lighter);
-  }
-
-  .offline-reciter-block:not([open]) .offline-reciter-head::before {
-    content: "◂";
-  }
-
   .offline-reciter-main {
     flex: 1;
     min-width: 0;
@@ -3030,10 +2950,6 @@
     flex: 1;
     font-weight: 700;
     color: var(--text);
-  }
-
-  .offline-reciter-block .offline-list {
-    padding: 8px;
   }
 
   .offline-remote {
@@ -3064,14 +2980,252 @@
     align-items: stretch;
   }
 
-  .audio-sleep-pill.is-progress {
-    background: linear-gradient(to left, var(--primary-light) var(--p, 0%), var(--surface-alt) var(--p, 0%));
-    border-color: var(--primary);
+  .dl-progress {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
   }
+
+  .dl-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: var(--text-sm);
+    color: var(--text-light);
+  }
+
+  .dl-bar {
+    height: 8px;
+    background: var(--border);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+  }
+
+  .dl-bar span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--primary);
+    transition: width 0.2s ease;
+  }
+
+  .dl-spinner {
+    display: none;
+    align-self: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border: 3px solid var(--border);
+    border-top-color: var(--primary);
+    border-radius: var(--radius-full);
+    animation: spin 1s linear infinite;
+  }
+
+  .dl-progress.is-waiting .dl-spinner {
+    display: block;
+  }
+
+  .dl-progress[hidden],
+  .download-content-btn[hidden] {
+    display: none;
+  }
+
+  .dl-label {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .dl-label .dl-progress {
+    margin-top: 6px;
+  }
+
+  .offline-job>.offline-line {
+    width: 100%;
+  }
+
+  .offline-job.is-paused .dl-spinner {
+    display: none;
+  }
+
+  .offline-job.is-paused .dl-bar span {
+    background: var(--text-lighter);
+  }
+
+  /* ==================== MÉMORISATION ==================== */
+
+  /* ---------- Feuille ---------- */
+  #memorizeOverlay .overlay-body {
+    padding-bottom: calc(0.25rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .mem-overlay-body {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-lg);
+    overflow-y: auto;
+    max-height: 70vh;
+    max-height: 70dvh;
+  }
+
+  /* ---------- Libellés et options ---------- */
+  .mem-label {
+    font-size: var(--text-sm);
+    color: var(--text-light);
+    margin: var(--space-sm) 0 6px;
+  }
+
+  .mem-chips {
+    display: flex;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-sm);
+  }
+
+  .mem-chip {
+    flex: 1;
+    padding: 10px 4px;
+    color: var(--text);
+    background: var(--surface-alt);
+    border: var(--border-default);
+    border-radius: var(--radius-full);
+  }
+
+  .mem-chip.active {
+    color: var(--on-primary);
+    background: var(--primary);
+    border-color: var(--primary);
+    font-weight: 600;
+  }
+
+  /* ---------- Ligne réglages + résumé ---------- */
+  .mem-opts-row {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .mem-summary {
+    text-align: center;
+    color: var(--text-light);
+    font-size: var(--text-sm);
+    margin-top: var(--space-md);
+  }
+
+  .mem-opts-row .mem-summary {
+    width: auto;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* ---------- Zones cliquables ---------- */
+  .mem-edit-btn {
+    display: block;
+    margin: 0 auto var(--space-md);
+    padding: 6px var(--space-md);
+    color: var(--primary);
+    font-size: var(--text-sm);
+  }
+
+  #memorizeOverlay .mem-edit-btn {
+    width: fit-content;
+    padding: 0.35rem 0.9rem;
+    background: var(--primary-light);
+    border-radius: 2rem;
+  }
+
+  #memorizeOverlay .mem-opts-row .mem-edit-btn {
+    margin: 0;
+  }
+
+  #memorizeOverlay .mem-go+.mem-edit-btn {
+    margin-top: 0.75rem;
+  }
+
+  /* ---------- Séance en cours ---------- */
+  .mem-range-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    font-weight: 700;
+    color: var(--primary);
+    font-size: var(--text-sm);
+  }
+
+  .mem-summary-line {
+    font-weight: 600;
+    color: var(--text);
+    font-size: var(--text-sm);
+    text-align: center;
+  }
+
+  .mem-overlay-body .mem-summary-line {
+    margin-bottom: var(--space-md);
+  }
+
+  .mem-progress {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    color: var(--text-light);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    flex-wrap: wrap;
+  }
+
+  .mem-overlay-body .mem-progress {
+    margin: var(--space-sm) 0 var(--space-lg);
+  }
+
+  .mem-sep {
+    width: 1px;
+    height: 12px;
+    background-color: var(--border);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .mem-step {
+    white-space: nowrap;
+  }
+
+  .mem-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: var(--space-md);
+  }
+
+  .mem-header-row .mem-label {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .mem-btn {
+    min-width: 100px;
+    font-size: 1.3rem;
+    line-height: 1;
+  }
+
+  .mem-btn-row {
+    gap: var(--space-md);
+    justify-content: center;
+    margin-top: var(--space-md);
+  }
+
+  /* ==================== RÉCITATION ==================== */
 
   /* ---------- 3. RÉCITATION ---------- */
 
   /* Mini-barre de récitation */
+
   body.recite-active .footer {
     display: none;
   }
@@ -3198,12 +3352,8 @@
     }
   }
 
-  /* FAB réduit */
-  .audio-fab.recite-audio-fab.playing .audio-fab-indicator {
-    background-color: #d32f2f;
-  }
-
   /* Ligne Options + résumé */
+
   .recite-opts-row {
     display: flex;
     align-items: center;
@@ -3217,12 +3367,20 @@
     padding: 6px var(--space-sm);
   }
 
+  #reciteOverlay .recite-opts-row .mem-edit-btn {
+    width: fit-content;
+    padding: 0.35rem 0.9rem;
+    background: var(--primary-light);
+    border-radius: 2rem;
+  }
+
   .recite-opts-row .mem-summary {
     margin-top: 0;
     line-height: 1;
   }
 
   /* Bilan de fin de récitation */
+
   .recite-sum {
     display: flex;
     flex-direction: column;
@@ -3290,10 +3448,6 @@
     color: var(--error);
   }
 
-  .recite-sum .mem-go {
-    max-width: none;
-  }
-
   .recite-sum-btns {
     display: flex;
     gap: var(--space-sm);
@@ -3301,12 +3455,8 @@
     justify-content: center;
   }
 
-  .recite-sum-btns .mem-go {
-    flex: 1;
-    max-width: none;
-  }
-
   /* Fenêtre d'erreur de mot */
+
   .recite-word-err {
     display: flex;
     flex-direction: column;
@@ -3382,6 +3532,7 @@
   }
 
   /* Aide */
+
   .recite-help-row {
     display: flex;
     align-items: center;
@@ -3399,79 +3550,8 @@
     color: var(--primary);
   }
 
-  .dl-progress {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .dl-line {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    font-size: var(--text-sm);
-    color: var(--text-light);
-  }
-
-  .dl-bar {
-    height: 8px;
-    background: var(--border);
-    border-radius: var(--radius-full);
-    overflow: hidden;
-  }
-
-  .dl-bar span {
-    display: block;
-    height: 100%;
-    width: 0;
-    background: var(--primary);
-    transition: width 0.2s ease;
-  }
-
-  .dl-spinner {
-    display: none;
-    align-self: center;
-    width: 1.6rem;
-    height: 1.6rem;
-    border: 3px solid var(--border);
-    border-top-color: var(--primary);
-    border-radius: var(--radius-full);
-    animation: spin 1s linear infinite;
-  }
-
-  .dl-progress.is-waiting .dl-spinner {
-    display: block;
-  }
-
-  .dl-progress[hidden],
-  .download-content-btn[hidden] {
-    display: none;
-  }
-
-  .dl-label {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .dl-label .dl-progress {
-    margin-top: 6px;
-  }
-
-  .offline-job>.offline-line {
-    width: 100%;
-  }
-
-  .offline-job.is-paused .dl-spinner {
-    display: none;
-  }
-
-  .offline-job.is-paused .dl-bar span {
-    background: var(--text-lighter);
-  }
-
   /* Mini-overlay de téléchargement du modèle */
+
   .recite-dl {
     display: flex;
     flex-direction: column;
@@ -3504,6 +3584,7 @@
   }
 
   /* Surlignage des versets */
+
   .verse-card.recite-current {
     outline: 2px solid var(--primary);
     background: var(--primary-light);
