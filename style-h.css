@@ -2375,6 +2375,19 @@
     max-width: none;
   }
 
+  /* ---------- Textes cliquables (audio, mémorisation, récitation, statistiques) ---------- */
+  :where(.audio-sleep-pill, .mem-edit-btn, .stats-undo-btn, .stats-reset-btn, .about-mail) {
+    padding: 6px 14px;
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 400;
+    color: var(--text);
+    background: var(--surface-alt);
+    border: var(--border-default);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+  }
+
   /* ==================== MODULE AUDIO ==================== */
 
   /* ---------- MODULE AUDIO / MÉMO / RÉCITATION ---------- */
@@ -2439,12 +2452,6 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 6px 14px;
-    font-size: var(--text-sm);
-    color: var(--text);
-    background: var(--surface-alt);
-    border: var(--border-default);
-    border-radius: var(--radius-full);
   }
 
   .audio-btn svg {
@@ -3124,17 +3131,8 @@
   /* ---------- Zones cliquables ---------- */
   .mem-edit-btn {
     display: block;
-    margin: 0 auto var(--space-md);
-    padding: 6px var(--space-md);
-    color: var(--primary);
-    font-size: var(--text-sm);
-  }
-
-  #memorizeOverlay .mem-edit-btn {
     width: fit-content;
-    padding: 0.35rem 0.9rem;
-    background: var(--primary-light);
-    border-radius: 2rem;
+    margin: 0 auto var(--space-md);
   }
 
   #memorizeOverlay .mem-opts-row .mem-edit-btn {
@@ -3364,14 +3362,6 @@
 
   .recite-opts-row .mem-edit-btn {
     margin: 0;
-    padding: 6px var(--space-sm);
-  }
-
-  #reciteOverlay .recite-opts-row .mem-edit-btn {
-    width: fit-content;
-    padding: 0.35rem 0.9rem;
-    background: var(--primary-light);
-    border-radius: 2rem;
   }
 
   .recite-opts-row .mem-summary {
@@ -4076,6 +4066,12 @@
     align-items: center;
     min-height: 2.25rem;
   }
+
+  .about-mail {
+    display: inline-block;
+    margin-top: 0.5rem;
+    text-decoration: none;
+  }
 }
 
 /* ========== 11. STATS & KHATMA ========== */
@@ -4593,12 +4589,6 @@
     flex-direction: column;
     align-items: center;
     gap: var(--space-xs);
-  }
-
-  :is(.stats-reset-btn, .stats-undo-btn) {
-    font-size: var(--text-sm);
-    font-weight: 600;
-    padding: 6px;
   }
 
   .stats-reset-btn {

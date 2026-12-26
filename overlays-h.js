@@ -1185,7 +1185,7 @@ class OverlayManager {
 
     <p class="about-footer">
       ${UIKit.esc(UIKit.t("about.copyright"))}<br>
-      <a href="mailto:zdig1.0@gmail.com?subject=holy%20quran&body=App%20Version:%20${encodeURIComponent(appVersion)}%0A---%0A%0A">📧 GDZ</a> 🍉
+      <a class="about-mail" href="mailto:zdig1.0@gmail.com?subject=holy%20quran&body=App%20Version:%20${encodeURIComponent(appVersion)}%0A---%0A%0A">📧 GDZ 🍉</a>
     </p>
   </div>`;
 
