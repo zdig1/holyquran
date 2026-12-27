@@ -517,50 +517,33 @@ class OverlayManager {
     this._filterSurahs(document.getElementById("surahSearchInput")?.value || "");
   }
 
-  // Filtre la liste des sourates selon la saisie (numéro ou nom normalisé)
   _filterSurahs(raw = "") {
     const container = this.overlays.surahs?.content;
     const calc = window.quranCalculator;
     if (!container || !calc) return;
 
-    // Normalise : diacritiques retirés, préfixe "سوره" retiré, chiffres arabes → latins
-    const norm = (txt) => {
-      const stripped = UIKit.stripArabic(String(txt ?? "").toLowerCase());
-      return stripped.replace(/^سوره\s+/, "").trim();
-    };
-
-    // Chiffres arabes/indiens → latins
-    const toLatin = (s) =>
-      String(s).replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 1632));
-
-    const q = norm(toLatin(raw));
-    const isNumber = /^\d+$/.test(q);
+    const kept = UIKit.filterSurahs(raw);          // liste filtrée (mêmes règles)
+    const keptIds = new Set(kept.map((s) => Number(s.s_id)));
 
     let shown = 0;
     container.querySelectorAll('.item-container[data-type="surah"]').forEach((el) => {
       const id = Number(el.dataset.id);
-      const ok =
-        !q ||
-        (isNumber
-          ? String(id).startsWith(String(Number(q)))
-          : norm(calc.getSurah(id)?.name || "").includes(q));
+      const ok = keptIds.has(id);
       el.style.display = ok ? "" : "none";
       if (ok && el.closest(".surah-section-all")) shown++;
     });
 
-    // Masque la section épinglée quand on filtre (évite les doublons)
     const pinned = container.querySelector(".surah-section-pinned");
-    if (pinned) pinned.style.display = q ? "none" : "";
+    if (pinned) pinned.style.display = raw.trim() ? "none" : "";
 
-    // Message "aucun résultat"
     let empty = container.querySelector(".surah-empty");
     if (!empty) {
       empty = UIKit.el("div", "surah-empty", UIKit.t("overlays.surahs.no_results"));
       container.appendChild(empty);
     }
-    empty.style.display = q && !shown ? "" : "none";
+    empty.style.display = raw.trim() && !shown ? "" : "none";
 
-    if (q) container.scrollTop = 0;
+    if (raw.trim()) container.scrollTop = 0;
   }
 
   // ---------- Juz / Hizb ----------
@@ -976,7 +959,6 @@ class OverlayManager {
     const cur = window.quranApp?.getCurrentPosition?.() || { sourate: 1, aya: 1 };
     const pos = { s: cur.sourate || 1, a: cur.aya || 1 };
 
-    const toLatin = (s) => String(s).replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 1632);
     const totalAyahs = (s) =>
       (window.quranCalculator?.getTotalAyahs?.(s)) ||
       (window.quranCalculator?.getSurah?.(s)?.verses_count) ||
@@ -990,7 +972,7 @@ class OverlayManager {
       return `${s}. ${name}`.trim();
     };
 
-    // ── Rangée : bouton sourate + input ayah ──
+    // ── Bouton Sourate ──
     const sBtn = UIKit.el("button", "custom-select-btn");
     sBtn.type = "button";
     const sVal = UIKit.el("span", "custom-select-val");
@@ -998,56 +980,47 @@ class OverlayManager {
     const sWrap = UIKit.el("div", "custom-select");
     sWrap.appendChild(sBtn);
 
-    const ayaField = UIKit.el("input", "search-input");
-    ayaField.type = "tel";
-    ayaField.inputMode = "numeric";
-    ayaField.pattern = "[0-9]*";
-    ayaField.style.textAlign = "center";
+    // ── Bouton Ayah (ouvre le picker hybride) ──
+    const ayaBtn = UIKit.el("button", "custom-select-btn");
+    ayaBtn.type = "button";
+    const ayaVal = UIKit.el("span", "custom-select-val");
+    ayaBtn.append(ayaVal, UIKit.el("span", "custom-select-arrow", "▾"));
+    const ayaWrap = UIKit.el("div", "custom-select");
+    ayaWrap.appendChild(ayaBtn);
 
     const pairRow = UIKit.el("div", "aya-pair");
-    pairRow.append(sWrap, ayaField);
+    pairRow.append(sWrap, ayaWrap);
 
     const go = UIKit.el("button", "btn go-to-btn", UIKit.t("overlays.go_to_ayah.go"));
     go.type = "button";
 
     const refresh = () => {
-      const maxAya = totalAyahs(pos.s) || 1;
       sVal.textContent = surahLabel(pos.s);
-      ayaField.placeholder =
-        typeof UIKit.isRTL === "function" && UIKit.isRTL()
-          ? `${maxAya}-1`
-          : `1-${maxAya}`;
-      ayaField.value = String(pos.a);
+      ayaVal.textContent = `${UIKit.t("common.ayah")} ${pos.a}`;
     };
     refresh();
 
     sBtn.addEventListener("click", () => {
-      UIKit.surahPicker("goSurahPicker", UIKit.t("common.surah"), pos.s, (val) => {
+      UIKit.surahPickerSearchable("goSurahPicker", UIKit.t("common.surah"), pos.s, (val) => {
         pos.s = val;
         pos.a = 1;
         refresh();
       });
     });
 
-    ayaField.addEventListener("focus", () => ayaField.select?.());
-    ayaField.addEventListener("input", () => {
-      const maxAya = totalAyahs(pos.s) || 1;
-      const v = parseInt(toLatin(ayaField.value), 10);
-      if (Number.isInteger(v) && v >= 1 && v <= maxAya) pos.a = v;
-    });
-    ayaField.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") { e.preventDefault(); go.click(); }
+    ayaBtn.addEventListener("click", () => {
+      UIKit.ayahPickerSearchable("goAyahPicker", UIKit.t("common.ayah"), pos.s, pos.a, (val) => {
+        pos.a = val;
+        refresh();
+      });
     });
 
     go.addEventListener("click", () => {
       const maxAya = totalAyahs(pos.s) || 1;
-      const a = parseInt(toLatin(ayaField.value), 10);
-      if (!Number.isInteger(a) || a < 1 || a > maxAya) {
-        window.quranApp?.showToast(`⚠️ ${1}-${maxAya}`);
-        ayaField.focus();
+      if (!Number.isInteger(pos.a) || pos.a < 1 || pos.a > maxAya) {
+        window.quranApp?.showToast(`⚠️ 1-${maxAya}`);
         return;
       }
-      pos.a = a;
       window.quranApp?.goToVerse(pos.s, pos.a, { forceRender: true, scrollToAya: true });
       this.closeOverlay("goTo");
     });

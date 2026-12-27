@@ -984,71 +984,187 @@ class UIKit {
     UIKit.picker(id, title, items, current, onSelect);
   }
 
-  static surahPickerSearchable(id, title, current, onSelect) {
-    const box = UIKit.miniOverlay(id);
-    const surahs = window.quranCalculator?.getAllSurahs?.() || [];
-    const calc = window.quranCalculator;
-
+  // Filtre une liste de sourates selon une requête (nom normalisé ou numéro)
+  // Retourne un tableau de { s_id, name } filtré
+  static filterSurahs(query, surahs = null) {
+    const list = surahs || window.quranCalculator?.getAllSurahs?.() || [];
+    const toLatin = (s) =>
+      String(s).replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 1632));
     const norm = (txt) => {
       const stripped = UIKit.stripArabic(String(txt ?? "").toLowerCase());
       return stripped.replace(/^سوره\s+/, "").trim();
     };
-    const toLatin = (s) =>
-      String(s).replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 1632));
 
+    const q = norm(toLatin(query));
+    if (!q) return list;
+    const isNumber = /^\d+$/.test(q);
+
+    return list.filter((s) => {
+      const id = Number(s.s_id);
+      return isNumber
+        ? String(id).startsWith(String(Number(q)))
+        : norm(UIKit.surahName(id) || s.name || "").includes(q);
+    });
+  }
+  // ---------- Picker "searchable" générique ----------
+  static _searchablePicker(id, title, opts) {
+    const box = UIKit.miniOverlay(id);
+    const {
+      items,
+      current,
+      filter,
+      inputType = "search",
+      placeholder = "",
+      rtlPlaceholder = null,
+      validate = null,
+      onSelect,
+    } = opts;
+
+    const lang = window.quranApp?.getSetting?.("langue") || "ar";
+    const rtl = UIKit.isRtlLang(lang);
     const search = UIKit.el("input", "search-input");
-    search.type = "search";
-    search.placeholder = UIKit.t("overlays.surahs.search_placeholder") || "بحث عن سورة";
+    search.type = inputType;
+    if (inputType === "tel") {
+      search.inputMode = "numeric";
+      search.pattern = "[0-9]*";
+    }
+    search.placeholder = rtl && rtlPlaceholder ? rtlPlaceholder : placeholder;
     search.autocomplete = "off";
-    search.setAttribute("enterkeyhint", "search");
+    search.setAttribute("enterkeyhint", inputType === "tel" ? "go" : "search");
+    search.style.flexShrink = "0";
+    search.style.textAlign = rtl ? "right" : "left";
     search.style.marginBottom = "8px";
 
     const list = UIKit.el("div");
+    list.style.overflowY = "auto";
+    list.style.flex = "1 1 auto";
+    list.style.minHeight = "0";
 
     const renderList = (raw) => {
-      const q = norm(toLatin(raw));
-      const isNumber = /^\d+$/.test(q);
-      const filtered = !q
-        ? surahs
-        : surahs.filter((s) => {
-          const id = Number(s.s_id);
-          return isNumber
-            ? String(id).startsWith(String(Number(q)))
-            : norm(UIKit.surahName(id) || s.name || "").includes(q);
-        });
+      const q = String(raw ?? "");
+      const filtered = !q ? items : items.filter((it) => filter(q, it));
 
       list.replaceChildren(
-        ...filtered.map((s) =>
-          UIKit.optionRow(`${s.s_id}. ${UIKit.surahName(s.s_id) || s.name}`, {
-            current: String(s.s_id) === String(current),
+        ...filtered.map((it) =>
+          UIKit.optionRow(it.label, {
+            current: String(it.value) === String(current),
             onClick: () => {
-              onSelect(s.s_id);
+              onSelect(it.value);
               box.close();
             },
           }),
         ),
       );
 
-      if (filtered.length === 0) {
+      if (!filtered.length) {
         list.appendChild(
           UIKit.el("p", "empty-message", UIKit.t("overlays.surahs.no_results")),
         );
       }
     };
 
+    const trySelectFromInput = () => {
+      const raw = search.value;
+      if (!raw) return;
+      if (typeof validate === "function") {
+        const res = validate(raw);
+        if (!res?.ok) {
+          if (res?.message) UIKit.toast(res.message, res.vars || null);
+          search.focus();
+          return;
+        }
+        onSelect(res.value);
+        box.close();
+        return;
+      }
+      const hit = items.find((it) => String(it.value) === String(raw).trim());
+      if (hit) {
+        onSelect(hit.value);
+        box.close();
+      }
+    };
+
     renderList("");
     search.addEventListener("input", () => renderList(search.value));
     search.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") search.blur();
+      if (e.key === "Enter") {
+        e.preventDefault();
+        trySelectFromInput();
+      }
     });
 
-    box.body.replaceChildren(search, list);
+    const wrap = UIKit.el("div");
+    wrap.style.display = "flex";
+    wrap.style.flexDirection = "column";
+    wrap.style.maxHeight = "60dvh";
+    wrap.append(search, list);
+
+    box.body.style.overflow = "visible";
+    box.body.replaceChildren(wrap);
     box.open(title);
 
     afterRender(() => {
-      const selected = box.body.querySelector(".choice-current");
-      if (selected) UIKit.centerIn(box.body, selected, 1 / 3);
+      const selected = list.querySelector(".choice-current");
+      if (selected) UIKit.centerIn(list, selected, 1 / 3);
       search.focus();
+    });
+  }
+
+  static surahPickerSearchable(id, title, current, onSelect) {
+    const surahs = window.quranCalculator?.getAllSurahs?.() || [];
+    const items = surahs.map((s) => ({
+      value: s.s_id,
+      label: `${s.s_id}. ${UIKit.surahName(s.s_id)}`,
+    }));
+
+    const filter = (raw, it) => {
+      // On filtre sur la liste complète (via UIKit.filterSurahs), puis on garde l'item s'il y figure
+      const kept = UIKit.filterSurahs(raw);
+      return kept.some((s) => Number(s.s_id) === Number(it.value));
+    };
+
+    UIKit._searchablePicker(id, title, {
+      items,
+      current,
+      filter,
+      inputType: "search",
+      placeholder: UIKit.t("overlays.surahs.search_placeholder") || "بحث عن سورة",
+      onSelect,
+    });
+  }
+
+  static ayahPickerSearchable(id, title, surahId, current, onSelect) {
+    const label = UIKit.t("common.ayah");
+    const total = UIKit.totalAyahsOf(surahId) || 1;
+    const items = Array.from({ length: total }, (_, i) => ({
+      value: i + 1,
+      label: `${label} ${i + 1}`,
+    }));
+    const toLatin = (s) =>
+      String(s).replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 1632));
+
+    const filterItems = (raw, it) => {
+      const q = toLatin(raw).trim();
+      const isNumber = /^\d+$/.test(q);
+      if (!isNumber) return true;
+      return String(it.value).startsWith(q);
+    };
+
+    UIKit._searchablePicker(id, title, {
+      items,
+      current,
+      filter: filterItems,
+      inputType: "tel",
+      placeholder: `${label} 1-${total}`,
+      rtlPlaceholder: `${label} ${total}-1`,
+      validate: (raw) => {
+        const n = parseInt(toLatin(raw), 10);
+        if (!Number.isInteger(n) || n < 1 || n > total) {
+          return { ok: false, message: "toasts.invalid_ayah", vars: { max: total } };
+        }
+        return { ok: true, value: n };
+      },
+      onSelect,
     });
   }
 
