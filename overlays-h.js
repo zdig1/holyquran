@@ -959,71 +959,14 @@ class OverlayManager {
     const cur = window.quranApp?.getCurrentPosition?.() || { sourate: 1, aya: 1 };
     const pos = { s: cur.sourate || 1, a: cur.aya || 1 };
 
-    const totalAyahs = (s) =>
-      (window.quranCalculator?.getTotalAyahs?.(s)) ||
-      (window.quranCalculator?.getSurah?.(s)?.verses_count) ||
-      0;
+const { row: pairRow } = UIKit.ayaPair("go", pos, "", null);
 
-    const surahLabel = (s) => {
-      const name =
-        window.quranReader?.getSurahName?.(s) ||
-        window.quranCalculator?.getSurah?.(s)?.name ||
-        "";
-      return `${s}. ${name}`.trim();
-    };
-
-    // ── Bouton Sourate ──
-    const sBtn = UIKit.el("button", "custom-select-btn");
-    sBtn.type = "button";
-    const sVal = UIKit.el("span", "custom-select-val");
-    sBtn.append(sVal, UIKit.el("span", "custom-select-arrow", "▾"));
-    const sWrap = UIKit.el("div", "custom-select");
-    sWrap.appendChild(sBtn);
-
-    // ── Bouton Ayah (ouvre le picker hybride) ──
-    const ayaBtn = UIKit.el("button", "custom-select-btn");
-    ayaBtn.type = "button";
-    const ayaVal = UIKit.el("span", "custom-select-val");
-    ayaBtn.append(ayaVal, UIKit.el("span", "custom-select-arrow", "▾"));
-    const ayaWrap = UIKit.el("div", "custom-select");
-    ayaWrap.appendChild(ayaBtn);
-
-    const pairRow = UIKit.el("div", "aya-pair");
-    pairRow.append(sWrap, ayaWrap);
-
-    const go = UIKit.el("button", "btn go-to-btn", UIKit.t("overlays.go_to_ayah.go"));
-    go.type = "button";
-
-    const refresh = () => {
-      sVal.textContent = surahLabel(pos.s);
-      ayaVal.textContent = `${UIKit.t("common.ayah")} ${pos.a}`;
-    };
-    refresh();
-
-    sBtn.addEventListener("click", () => {
-      UIKit.surahPickerSearchable("goSurahPicker", UIKit.t("common.surah"), pos.s, (val) => {
-        pos.s = val;
-        pos.a = 1;
-        refresh();
-      });
-    });
-
-    ayaBtn.addEventListener("click", () => {
-      UIKit.ayahPickerSearchable("goAyahPicker", UIKit.t("common.ayah"), pos.s, pos.a, (val) => {
-        pos.a = val;
-        refresh();
-      });
-    });
-
-    go.addEventListener("click", () => {
-      const maxAya = totalAyahs(pos.s) || 1;
-      if (!Number.isInteger(pos.a) || pos.a < 1 || pos.a > maxAya) {
-        window.quranApp?.showToast(`⚠️ 1-${maxAya}`);
-        return;
-      }
-      window.quranApp?.goToVerse(pos.s, pos.a, { forceRender: true, scrollToAya: true });
-      this.closeOverlay("goTo");
-    });
+const go = UIKit.el("button", "btn go-to-btn", UIKit.t("overlays.go_to_ayah.go"));
+go.type = "button";
+go.addEventListener("click", () => {
+  window.quranApp?.goToVerse(pos.s, pos.a, { forceRender: true, scrollToAya: true });
+  this.closeOverlay("goTo");
+});
 
     const wrapper = UIKit.el("div", "mem-overlay-body");
     wrapper.append(pairRow, go);

@@ -975,14 +975,7 @@ class UIKit {
     container.scrollTo({ top: Math.max(0, top), behavior: "auto" });
   }
 
-  static surahPicker(id, title, current, onSelect) {
-    const surahs = window.quranCalculator?.getAllSurahs?.() || [];
-    const items = surahs.map((s) => ({
-      value: s.s_id,
-      label: `${s.s_id}. ${UIKit.surahName(s.s_id)}`,
-    }));
-    UIKit.picker(id, title, items, current, onSelect);
-  }
+
 
   // Filtre une liste de sourates selon une requête (nom normalisé ou numéro)
   // Retourne un tableau de { s_id, name } filtré
@@ -1020,8 +1013,7 @@ class UIKit {
       onSelect,
     } = opts;
 
-    const lang = window.quranApp?.getSetting?.("langue") || "ar";
-    const rtl = UIKit.isRtlLang(lang);
+    const rtl = document.documentElement.dir === "rtl";
     const search = UIKit.el("input", "search-input");
     search.type = inputType;
     if (inputType === "tel") {
@@ -1077,7 +1069,7 @@ class UIKit {
         box.close();
         return;
       }
-      const hit = items.find((it) => String(it.value) === String(raw).trim());
+      const hit = items.find((it) => filter(raw, it));
       if (hit) {
         onSelect(hit.value);
         box.close();
@@ -1110,17 +1102,20 @@ class UIKit {
     });
   }
 
-  static surahPickerSearchable(id, title, current, onSelect) {
+  static surahPicker(id, title, current, onSelect) {
     const surahs = window.quranCalculator?.getAllSurahs?.() || [];
     const items = surahs.map((s) => ({
       value: s.s_id,
       label: `${s.s_id}. ${UIKit.surahName(s.s_id)}`,
     }));
 
+    let lastRaw, keptIds;
     const filter = (raw, it) => {
-      // On filtre sur la liste complète (via UIKit.filterSurahs), puis on garde l'item s'il y figure
-      const kept = UIKit.filterSurahs(raw);
-      return kept.some((s) => Number(s.s_id) === Number(it.value));
+      if (raw !== lastRaw) {
+        lastRaw = raw;
+        keptIds = new Set(UIKit.filterSurahs(raw).map((s) => Number(s.s_id)));
+      }
+      return keptIds.has(Number(it.value));
     };
 
     UIKit._searchablePicker(id, title, {
@@ -1133,7 +1128,7 @@ class UIKit {
     });
   }
 
-  static ayahPickerSearchable(id, title, surahId, current, onSelect) {
+  static ayahPicker(id, title, surahId, current, onSelect) {
     const label = UIKit.t("common.ayah");
     const total = UIKit.totalAyahsOf(surahId) || 1;
     const items = Array.from({ length: total }, (_, i) => ({
@@ -1156,7 +1151,6 @@ class UIKit {
       filter: filterItems,
       inputType: "tel",
       placeholder: `${label} 1-${total}`,
-      rtlPlaceholder: `${label} ${total}-1`,
       validate: (raw) => {
         const n = parseInt(toLatin(raw), 10);
         if (!Number.isInteger(n) || n < 1 || n > total) {
@@ -1166,16 +1160,6 @@ class UIKit {
       },
       onSelect,
     });
-  }
-
-  static ayahPicker(id, title, surahId, current, onSelect) {
-    const label = UIKit.t("common.ayah");
-    const total = UIKit.totalAyahsOf(surahId) || 1;
-    const items = Array.from({ length: total }, (_, i) => ({
-      value: i + 1,
-      label: `${label} ${i + 1}`,
-    }));
-    UIKit.picker(id, title, items, current, onSelect);
   }
 
   static selectHtml(id, value) {

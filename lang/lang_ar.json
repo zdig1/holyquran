@@ -435,6 +435,7 @@
     "theme_sepia": "📜 تم تفعيل الوضع البني",
     "press_back_again": "↩️ اضغط مرة أخرى للخروج",
     "download_complete": "✅ تم التحميل",
-    "download_in_progress": "⏳ تحميل آخر قيد التنفيذ"
+    "download_in_progress": "⏳ تحميل آخر قيد التنفيذ",
+    "invalid_ayah": "⚠️ 1-{max}"
   }
 }

@@ -435,7 +435,8 @@
     "theme_sepia": "📜 Thème sépia activé",
     "press_back_again": "↩️ Appuyez à nouveau pour quitter",
     "download_complete": "✅ Téléchargé",
-    "download_in_progress": "⏳ Un téléchargement est déjà en cours"
+    "download_in_progress": "⏳ Un téléchargement est déjà en cours",
+    "invalid_ayah": "⚠️ 1-{max}"
   },
   "surahs": {
     "1": {
