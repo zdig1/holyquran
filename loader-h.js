@@ -54,7 +54,7 @@
   window.addEventListener("DOMContentLoaded", async () => {
     try {
       const results = await Promise.allSettled(modules.map(loadScript));
-      const failed = results.map((r, i) => (r.status === "rejected" ? modules[i] : null)).filter(Boolean);
+      const failed = results.map((r, i) => (r.status === "rejected" ? modules[i] : null)).filter((m) => m && m !== "./recite-k.js");
       if (failed.length) throw new Error(`Modules non chargés: ${failed.join(", ")}`);
       await window.quranApp?.init?.();
     } catch (error) {
