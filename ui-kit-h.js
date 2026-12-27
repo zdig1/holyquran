@@ -984,6 +984,74 @@ class UIKit {
     UIKit.picker(id, title, items, current, onSelect);
   }
 
+  static surahPickerSearchable(id, title, current, onSelect) {
+    const box = UIKit.miniOverlay(id);
+    const surahs = window.quranCalculator?.getAllSurahs?.() || [];
+    const calc = window.quranCalculator;
+
+    const norm = (txt) => {
+      const stripped = UIKit.stripArabic(String(txt ?? "").toLowerCase());
+      return stripped.replace(/^سوره\s+/, "").trim();
+    };
+    const toLatin = (s) =>
+      String(s).replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 1632));
+
+    const search = UIKit.el("input", "search-input");
+    search.type = "search";
+    search.placeholder = UIKit.t("overlays.surahs.search_placeholder") || "بحث عن سورة";
+    search.autocomplete = "off";
+    search.setAttribute("enterkeyhint", "search");
+    search.style.marginBottom = "8px";
+
+    const list = UIKit.el("div");
+
+    const renderList = (raw) => {
+      const q = norm(toLatin(raw));
+      const isNumber = /^\d+$/.test(q);
+      const filtered = !q
+        ? surahs
+        : surahs.filter((s) => {
+          const id = Number(s.s_id);
+          return isNumber
+            ? String(id).startsWith(String(Number(q)))
+            : norm(UIKit.surahName(id) || s.name || "").includes(q);
+        });
+
+      list.replaceChildren(
+        ...filtered.map((s) =>
+          UIKit.optionRow(`${s.s_id}. ${UIKit.surahName(s.s_id) || s.name}`, {
+            current: String(s.s_id) === String(current),
+            onClick: () => {
+              onSelect(s.s_id);
+              box.close();
+            },
+          }),
+        ),
+      );
+
+      if (filtered.length === 0) {
+        list.appendChild(
+          UIKit.el("p", "empty-message", UIKit.t("overlays.surahs.no_results")),
+        );
+      }
+    };
+
+    renderList("");
+    search.addEventListener("input", () => renderList(search.value));
+    search.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") search.blur();
+    });
+
+    box.body.replaceChildren(search, list);
+    box.open(title);
+
+    afterRender(() => {
+      const selected = box.body.querySelector(".choice-current");
+      if (selected) UIKit.centerIn(box.body, selected, 1 / 3);
+      search.focus();
+    });
+  }
+
   static ayahPicker(id, title, surahId, current, onSelect) {
     const label = UIKit.t("common.ayah");
     const total = UIKit.totalAyahsOf(surahId) || 1;

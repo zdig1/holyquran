@@ -973,10 +973,22 @@ class OverlayManager {
     const container = this.overlays.goTo?.content;
     if (!container || !window.quranCalculator) return;
 
-    const cur = window.quranApp?.getCurrentPosition() || { sourate: 1, aya: 1 };
-    const pos = { s: cur.sourate, a: cur.aya };
+    const cur = window.quranApp?.getCurrentPosition?.() || { sourate: 1, aya: 1 };
+    const pos = { s: cur.sourate || 1, a: cur.aya || 1 };
+
     const toLatin = (s) => String(s).replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 1632);
-    const maxAya = () => UIKit.totalAyahsOf(pos.s) || 1;
+    const totalAyahs = (s) =>
+      (window.quranCalculator?.getTotalAyahs?.(s)) ||
+      (window.quranCalculator?.getSurah?.(s)?.verses_count) ||
+      0;
+
+    const surahLabel = (s) => {
+      const name =
+        window.quranReader?.getSurahName?.(s) ||
+        window.quranCalculator?.getSurah?.(s)?.name ||
+        "";
+      return `${s}. ${name}`.trim();
+    };
 
     // ── Rangée : bouton sourate + input ayah ──
     const sBtn = UIKit.el("button", "custom-select-btn");
@@ -999,8 +1011,12 @@ class OverlayManager {
     go.type = "button";
 
     const refresh = () => {
-      sVal.textContent = `${pos.s}. ${UIKit.surahName(pos.s)}`;
-      ayaField.placeholder = `1-${maxAya()}`;
+      const maxAya = totalAyahs(pos.s) || 1;
+      sVal.textContent = surahLabel(pos.s);
+      ayaField.placeholder =
+        typeof UIKit.isRTL === "function" && UIKit.isRTL()
+          ? `${maxAya}-1`
+          : `1-${maxAya}`;
       ayaField.value = String(pos.a);
     };
     refresh();
@@ -1015,17 +1031,19 @@ class OverlayManager {
 
     ayaField.addEventListener("focus", () => ayaField.select?.());
     ayaField.addEventListener("input", () => {
+      const maxAya = totalAyahs(pos.s) || 1;
       const v = parseInt(toLatin(ayaField.value), 10);
-      if (Number.isInteger(v) && v >= 1 && v <= maxAya()) pos.a = v;
+      if (Number.isInteger(v) && v >= 1 && v <= maxAya) pos.a = v;
     });
     ayaField.addEventListener("keydown", (e) => {
       if (e.key === "Enter") { e.preventDefault(); go.click(); }
     });
 
     go.addEventListener("click", () => {
+      const maxAya = totalAyahs(pos.s) || 1;
       const a = parseInt(toLatin(ayaField.value), 10);
-      if (!Number.isInteger(a) || a < 1 || a > maxAya()) {
-        window.quranApp?.showToast(`⚠️ ${1}-${maxAya()}`);
+      if (!Number.isInteger(a) || a < 1 || a > maxAya) {
+        window.quranApp?.showToast(`⚠️ ${1}-${maxAya}`);
         ayaField.focus();
         return;
       }
