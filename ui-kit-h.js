@@ -1098,7 +1098,6 @@ class UIKit {
     afterRender(() => {
       const selected = list.querySelector(".choice-current");
       if (selected) UIKit.centerIn(list, selected, 1 / 3);
-      search.focus();
     });
   }
 
