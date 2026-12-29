@@ -10,7 +10,7 @@ const BUNDLED_LANGS = new Set(["ar", "en", "fr"]);
 const ARABIC_FALLBACK_LANGS = new Set(["so", "ku", "pr"]);
 
 const APP_REMOTE_ROOT = "https://quran-58c7cd.gitlab.io";
-const APP_URL = `${APP_REMOTE_ROOT}/recite.html`;
+const APP_URL = `${APP_REMOTE_ROOT}/holyquran.html`;
 
 const THEMES = ["light", "dark", "sepia"];
 const THEME_TO_DATASET = { light: "day", dark: "night", sepia: "sepia" };
